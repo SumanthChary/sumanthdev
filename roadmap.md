@@ -54,3 +54,4 @@
 - **Don't promise what isn't shown.** No ad-management or traffic claims until there's a case study for it.
 - **Label illustrations.** Concept art always says "Concept" until it's replaced by a real screenshot.
 - **Prices are public, contracts are not.** Keep the "from" prices and the scope/exclusions visible. Client-specific prices and quote documents stay private unless that client agrees. The ₹18,000 starter tier is the one most likely to read as 'budget' to higher-paying clients — revisit it if enquiries skew low-budget.
+- **Prices are "starting at", in the visitor's currency.** Edit the numbers in `src/data/site.ts` (`from: { INR, USD }`); cards, the WhatsApp message, search-engine data and `llms.txt` follow. India (Asia/Kolkata timezone or an -IN language) sees ₹, everyone else $, and a ₹/$ switch lets anyone change it. USD figures are a judgement call ($199 / $499 / $849) — adjust to taste.

@@ -21,9 +21,8 @@ export const addOns = [
 export const packages = [
   {
     name: "Landing page that sells",
-    price: "from ₹18,000",
-    short: "₹18k",
-    priceFrom: 18000,
+    /** "starting at" prices — edit the numbers here and the whole site follows */
+    from: { INR: 18000, USD: 199 },
     slug: "landing-page",
     label: "Pages",
     time: "5–7 days",
@@ -37,9 +36,8 @@ export const packages = [
   },
   {
     name: "Online store",
-    price: "from ₹45,000",
-    short: "₹45k",
-    priceFrom: 45000,
+    /** "starting at" prices — edit the numbers here and the whole site follows */
+    from: { INR: 45000, USD: 499 },
     slug: "online-store",
     label: "Stores",
     time: "2–3 weeks",
@@ -54,9 +52,8 @@ export const packages = [
   },
   {
     name: "AI product or automation",
-    price: "from ₹75,000",
-    short: "₹75k",
-    priceFrom: 75000,
+    /** "starting at" prices — edit the numbers here and the whole site follows */
+    from: { INR: 75000, USD: 849 },
     slug: "ai-product",
     label: "AI products",
     time: "3–5 weeks",

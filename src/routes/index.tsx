@@ -13,6 +13,7 @@ import {
 } from "@/components/SiteChrome";
 import { getProject, projects } from "@/data/projects";
 import { AVAILABILITY, addOns, faqs, packages } from "@/data/site";
+import { formatMoney, useCurrency, type Currency } from "@/lib/currency";
 import { GITHUB_URL, featuredRepos, langColor, repos } from "@/data/github";
 import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
@@ -119,18 +120,18 @@ export const Route = createFileRoute("/")({
               url: `${SITE}/`,
               provider: { "@id": `${SITE}/#person` },
               areaServed: ["IN", "US"],
-              priceRange: "₹18,000+",
+              priceRange: `From ${formatMoney(packages[0]!.from.USD, "USD")} / ${formatMoney(packages[0]!.from.INR, "INR")}`,
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
                 name: "Fixed-price builds",
                 itemListElement: packages.map((pk) => ({
                   "@type": "Offer",
                   itemOffered: { "@type": "Service", name: pk.name, description: pk.for },
-                  priceSpecification: {
+                  priceSpecification: (["INR", "USD"] as const).map((cur) => ({
                     "@type": "PriceSpecification",
-                    minPrice: pk.priceFrom,
-                    priceCurrency: "INR",
-                  },
+                    minPrice: pk.from[cur],
+                    priceCurrency: cur,
+                  })),
                 })),
               },
             },
@@ -1010,7 +1011,50 @@ function About() {
 }
 
 /** Money talk, up front — the section most freelancers hide. */
+/** Small ₹ / $ switch for the pricing section — detected from the visitor, changeable by them. */
+function CurrencyToggle({
+  currency,
+  onChange,
+}: {
+  currency: Currency;
+  onChange: (c: Currency) => void;
+}) {
+  const options: { value: Currency; label: string }[] = [
+    { value: "INR", label: "₹ INR" },
+    { value: "USD", label: "$ USD" },
+  ];
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-3">
+      <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-brown-soft">
+        Show prices in
+      </span>
+      <div
+        role="group"
+        aria-label="Currency"
+        className="inline-flex rounded-full border border-border-strong p-0.5"
+      >
+        {options.map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            aria-pressed={currency === o.value}
+            onClick={() => onChange(o.value)}
+            className={`rounded-full px-3.5 py-1.5 font-mono text-[0.66rem] uppercase tracking-[0.08em] transition-colors duration-300 ${
+              currency === o.value
+                ? "bg-foreground text-background"
+                : "text-brown hover:text-primary"
+            }`}
+          >
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Investment() {
+  const [currency, setCurrency] = useCurrency();
   return (
     <section id="investment" className="border-t border-border-strong py-[clamp(64px,9vw,110px)]">
       <div className="wrap">
@@ -1025,6 +1069,7 @@ function Investment() {
             Starting points, so you know in ten seconds whether we're a fit. After one short call
             you get a fixed quote in writing — and that's the price you pay.
           </p>
+          <CurrencyToggle currency={currency} onChange={setCurrency} />
         </Reveal>
 
         <div className="grid gap-5 lg:grid-cols-3">
@@ -1036,7 +1081,12 @@ function Investment() {
                 }`}
               >
                 <h3 className="text-[1.35rem] leading-tight">{p.name}</h3>
-                <p className="mt-3 font-serif text-[2rem] leading-none text-primary">{p.price}</p>
+                <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-brown-soft">
+                  Starting at
+                </p>
+                <p className="mt-1 font-serif text-[2.2rem] leading-none text-primary">
+                  {formatMoney(p.from[currency], currency)}
+                </p>
                 <p className="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-brown-soft">
                   Typically {p.time}
                 </p>
@@ -1058,7 +1108,7 @@ function Investment() {
                 </ul>
                 <a
                   href={whatsappLink(
-                    `Hi Sumanth, I saw your portfolio and I'm interested in the "${p.name}" build (${p.price}). Here's what I have in mind: `,
+                    `Hi Sumanth, I saw your portfolio and I'm interested in the "${p.name}" build (starting at ${formatMoney(p.from[currency], currency)}). Here's what I have in mind: `,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

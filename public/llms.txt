@@ -6,9 +6,9 @@ Site: https://sumanthdev.me/
 Contact: sumanthcharyy@gmail.com · WhatsApp +91 81252 28079 · 30-minute call: https://calendly.com/sumanthcharyy/30min
 
 ## What he builds (fixed price, quoted in writing after one call)
-- Landing page that sells — from ₹18,000, typically 5–7 days
-- Online store (custom storefront, Shopify backend) — from ₹45,000, typically 2–3 weeks
-- AI product or automation (working v1 with auth, payments, AI) — from ₹75,000, typically 3–5 weeks
+- Landing page that sells — starting at $199 (₹18,000 in India), typically 5–7 days
+- Online store (custom storefront, Shopify backend) — starting at $499 (₹45,000 in India), typically 2–3 weeks
+- AI product or automation (working v1 with auth, payments, AI) — starting at $849 (₹75,000 in India), typically 3–5 weeks
 
 ## Work (each has a case study)
 - PostPro AI — LinkedIn voice-matching writer, live: https://postproai.app — https://sumanthdev.me/work/postpro-ai
