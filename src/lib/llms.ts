@@ -33,7 +33,7 @@ Terms: 50% to start, 50% at go-live; if the first version isn't loved it is revi
 
 
 ## Open source and playable
-- Claude skills (MIT): typeset-resume (the free skill behind Galley), launch-check, pitch-pack, india-mode, exam-mode: https://github.com/SumanthChary
+- Claude skills (MIT): typeset-resume (the free skill behind Galley Resume), launch-check, pitch-pack, india-mode, exam-mode: https://github.com/SumanthChary
 - Glass Smash: webcam hand-tracking game: https://glass-smash.vercel.app
 - Do Nothing Sloth: 3D browser game: https://lazy-sloth.vercel.app
 - Services and prices for local businesses: ${SITE_URL}/services

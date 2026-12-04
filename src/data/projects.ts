@@ -268,7 +268,7 @@ export const projects: Project[] = [
     slug: "galley-resume",
     seoTitle: "Galley Resume: AI resume builder, ATS-friendly",
     seoDescription:
-      "Galley is an AI resume builder with one carefully typeset, ATS-friendly template and an AI that edits it with you. Designed and built by Sumanth Chary.",
+      "Galley Resume is an AI resume builder with one carefully typeset, ATS-friendly template and an AI that edits it with you. Designed and built by Sumanth Chary.",
     index: "03",
     title: "Galley Resume",
     titleLead: "Galley",
@@ -285,7 +285,7 @@ export const projects: Project[] = [
     liveUrl: "https://galleyresume.com",
     category: "SaaS product",
     brief:
-      "Galley started with one frustration: I couldn't find a resume builder with taste. So I made one good design, and an AI that edits it with you.",
+      "Galley Resume started with one frustration: I couldn't find a resume builder with taste. So I made one good design, and an AI that edits it with you.",
     approach:
       "One template, on purpose. The same typesetting is also free and open source as typeset-resume, a Claude skill. The product and the skill share one design.  Instead of a gallery of mediocre layouts, the design effort went into a single page, well typeset, so it looks like someone cared. The AI works alongside you rather than writing for you, and a free ATS check shows how a resume reads to applicant-tracking systems before you send it.",
     result:

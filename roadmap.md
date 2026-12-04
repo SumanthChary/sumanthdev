@@ -22,7 +22,7 @@
 - [x] Case study rewritten around hand tracking, verified against the app's source (MediaPipe HandLandmarker, index-finger gesture, One Euro filter, dwell click, PNG/WebM export, in-browser)
 - [x] "What it does" grid and a live smoothing demo that uses the app's real filter constants
 
-## Shipped (Galley + Luffy)
+## Shipped (Galley Resume + Luffy)
 - [x] Galley Resume added as case study 03 (copy taken from its landing page)
 - [x] Luffy no longer runs backwards: the sprite sheet's row 2 is a left-facing run, and the code was mirroring it again
 
@@ -67,12 +67,11 @@
 
 ## Next — needs material from you
 - [ ] Demo videos: drop `<slug>-reel.mp4` (H.264, muted, 10–20 s, ≤ 4 MB) into `src/assets/media` — e.g. `postpro-ai-reel.mp4`, `galley-resume-reel.mp4`, `flipscan-ai-reel.mp4`. The case study opens with it automatically
-- [ ] Numbers to show: PostPro users/MRR, Galley sales, LegalDeep sale figure (or a range), Sri Vastrika orders
+- [ ] Numbers to show: PostPro users/MRR, Galley Resume sales, LegalDeep sale figure (or a range), Sri Vastrika orders
 - [ ] More testimonials (a line from Darren Gill would be the strongest)
 - [ ] Add a GITHUB_TOKEN (read-only, no scopes) in Vercel env vars to lift GitHub's 60-requests/hour limit
 
 ## SEO
-- [ ] **Point sumanthdev.me at Vercel** (Vercel says it has no DNS records): at your registrar add `A @ 216.198.79.1` (or `CNAME www → cname.vercel-dns.com`), wait for Vercel to show it valid, then set `VITE_SITE_URL=https://sumanthdev.me` in Vercel and redeploy. Every canonical, sitemap and share URL switches over. Finally make sumanthchary.vercel.app a 308 redirect to sumanthdev.me in Vercel → Domains
 - [ ] Verify the site in Google Search Console and Bing Webmaster Tools, submit /sitemap.xml
-- [ ] Link the site from: GitHub profile + every repo's homepage field, X bio, LinkedIn, Peerlist, the Galley / PostPro footers ("Built by Sumanth Chary"), each Claude skill's README
+- [ ] Link the site from: GitHub profile + every repo's homepage field, X bio, LinkedIn, Peerlist, the Galley Resume / PostPro footers ("Built by Sumanth Chary"), each Claude skill's README
 - [x] One canonical address (SITE_URL), generated sitemap / robots / llms.txt, per-page titles and descriptions, h1 with name + role, Person / ItemList / Article / WebApplication / ProfessionalService structured data

@@ -16,7 +16,7 @@ export const skills = [
     line: "Resumes that look like someone cared: honest bullets, an ATS check, no hidden text.",
     image: typesetResume,
     url: `${GH}/typeset-resume`,
-    note: "The free skill behind Galley",
+    note: "The free skill behind Galley Resume",
   },
   {
     name: "launch-check",

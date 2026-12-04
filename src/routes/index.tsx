@@ -29,7 +29,7 @@ const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
 const TITLE = "Sumanth Chary · Indie Hacker & AI Product Builder";
 const DESCRIPTION =
-  "Indie hacker and AI product builder. I design, build and ship AI products and MVPs end to end. Built and sold LegalDeep AI; PostPro AI and Galley are live.";
+  "Indie hacker and AI product builder. I design, build and ship AI products and MVPs end to end. Sold LegalDeep AI; PostPro AI and Galley Resume are live.";
 
 export const Route = createFileRoute("/")({
   // runs on the server for the first request, so the pricing renders in the right currency
@@ -338,7 +338,7 @@ function Hero() {
           >
             I design, build and ship AI products end to end: the interface, the backend, payments
             and the first users. I built LegalDeep AI and sold it in October 2026. PostPro AI and
-            Galley are live right now.
+            Galley Resume are live right now.
           </p>
           <p
             className="animate-fade-rise mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-brown"
@@ -875,7 +875,7 @@ function About() {
             <p className="m-0 text-[1.05rem] leading-[1.75] text-brown">
               I'm Sumanth, 19, an indie hacker. I build products end to end: design the interface,
               wire up the backend, connect payments, then find the people who'll use them. LegalDeep
-              AI sold. PostPro AI and Galley are live. Client work gets the same habits.
+              AI sold. PostPro AI and Galley Resume are live. Client work gets the same habits.
             </p>
           </div>
         </Reveal>
