@@ -7,7 +7,6 @@ import vastrikaHome from "@/assets/media/vastrika-home.webp";
 import vastrikaArrivals from "@/assets/media/vastrika-arrivals.webp";
 import vastrikaProduct from "@/assets/media/vastrika-product.webp";
 import vastrikaLogo from "@/assets/media/vastrika-logo.webp";
-import { addOns } from "./site";
 import flipscanHero from "@/assets/media/flipscan-hero.webp";
 import flipscanScan from "@/assets/media/flipscan-scan.webp";
 import flipscanSplash from "@/assets/media/flipscan-splash.webp";
@@ -29,6 +28,14 @@ const airwritePhotos = Object.entries(
 )
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
   .map(([, src]) => src as string);
+
+/** What the Sri Vastrika quote left out — a record of that engagement, independent of today's offers. */
+const vastrikaNotIncluded = [
+  { name: "Marketing", note: "Instagram & Facebook ads, campaign management" },
+  { name: "Ongoing SEO", note: "Monthly content, backlinks, rank tracking" },
+  { name: "GEO", note: "Optimising for AI assistants and AI search" },
+  { name: "Monthly care", note: "Product updates, small fixes, store upkeep" },
+];
 
 export type GalleryItem = { label: string; size: string; src?: string; fit?: "cover" | "contain" };
 
@@ -212,7 +219,7 @@ export const projects: Project[] = [
           ],
         },
       ],
-      separate: addOns,
+      separate: vastrikaNotIncluded,
     },
     hero: vastrikaHome,
     gallery: [

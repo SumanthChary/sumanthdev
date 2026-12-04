@@ -423,7 +423,7 @@ function CaseStudy() {
           <div className="max-w-[48ch]">
             <p className="mono-label m-0 text-primary">Want something like this?</p>
             <p className="m-0 mt-2.5 font-serif text-[clamp(1.4rem,2.6vw,1.8rem)] leading-snug text-foreground">
-              One call, a fixed price, a live link in about two weeks.
+              A free Leak Report first. Then a fixed price, written down before we start.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

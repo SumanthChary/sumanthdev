@@ -12,8 +12,9 @@ import {
   whatsappLink,
 } from "@/components/SiteChrome";
 import { getProject, projects } from "@/data/projects";
-import { AVAILABILITY, addOns, faqs, packages } from "@/data/site";
-import { formatMoney, useCurrency } from "@/lib/currency";
+import { AVAILABILITY, faqs, offers } from "@/data/site";
+import { PricingSection } from "@/components/PricingSection";
+import { formatMoney, startingAmount } from "@/lib/currency";
 import { getVisitorCountry } from "@/lib/country.functions";
 import { GITHUB_URL, featuredRepos, langColor, repos } from "@/data/github";
 import face from "@/assets/media/sumanth-face.webp";
@@ -124,18 +125,20 @@ export const Route = createFileRoute("/")({
               url: `${SITE}/`,
               provider: { "@id": `${SITE}/#person` },
               areaServed: ["IN", "US"],
-              priceRange: `From ${formatMoney(packages[0]!.from.USD, "USD")} / ${formatMoney(packages[0]!.from.INR, "INR")}`,
+              priceRange: `From ${formatMoney(startingAmount(offers[0]!, "USD"), "USD")} / ${formatMoney(startingAmount(offers[0]!, "INR"), "INR")}`,
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
-                name: "Fixed-price builds",
-                itemListElement: packages.map((pk) => ({
+                name: "Fixed-price offers",
+                itemListElement: offers.map((o) => ({
                   "@type": "Offer",
-                  itemOffered: { "@type": "Service", name: pk.name, description: pk.for },
-                  priceSpecification: (["INR", "USD"] as const).map((cur) => ({
-                    "@type": "PriceSpecification",
-                    minPrice: pk.from[cur],
-                    priceCurrency: cur,
-                  })),
+                  itemOffered: { "@type": "Service", name: o.name, description: o.tagline },
+                  priceSpecification: (["INR", "USD"] as const)
+                    .filter((cur) => startingAmount(o, cur) > 0)
+                    .map((cur) => ({
+                      "@type": "PriceSpecification",
+                      minPrice: startingAmount(o, cur),
+                      priceCurrency: cur,
+                    })),
                 })),
               },
             },
@@ -195,6 +198,7 @@ function FaceBadge({ className }: { className?: string }) {
 }
 
 function Home() {
+  const { country } = Route.useLoaderData();
   return (
     <>
       <SiteNav />
@@ -207,7 +211,7 @@ function Home() {
         <Skills />
         <About />
         <Process />
-        <Investment />
+        <PricingSection country={country} />
         <Faq />
         <ContactSection />
       </main>
@@ -540,17 +544,21 @@ function Skills() {
 }
 
 const steps = [
-  ["01", "One call", "20–30 minutes. What you sell, who buys it, what's in the way."],
+  [
+    "01",
+    "A free Leak Report",
+    "One page: what I saw on your site or listing, why it costs you customers, and the exact fix steps — in 24 hours.",
+  ],
   ["02", "Fixed scope & price", "Written down before anything starts. No hourly surprises."],
   [
     "03",
-    "Live in ~2 weeks",
-    "You get a real URL early and watch it improve — no big reveal at the end.",
+    "See it, then go live",
+    "50% to start, 50% at go-live — you see the work before the second payment.",
   ],
   [
     "04",
-    "After launch",
-    "Two weeks of fixes included. Ongoing SEO, GEO, ads and monthly care are optional add-ons — never bundled in.",
+    "Month-to-month after",
+    "Care and automation plans are month-to-month. Cancel any time and keep your site, domain and data.",
   ],
 ];
 
@@ -1007,130 +1015,6 @@ function About() {
                 </li>
               ))}
             </ul>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/** Money talk, up front — the section most freelancers hide. */
-function Investment() {
-  const { country } = Route.useLoaderData();
-  const currency = useCurrency(country);
-  return (
-    <section id="investment" className="border-t border-border-strong py-[clamp(64px,9vw,110px)]">
-      <div className="wrap">
-        <Reveal className="mb-10 max-w-[54ch]">
-          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            What it costs
-          </p>
-          <h2 className="mt-3.5 text-[clamp(1.9rem,4vw,2.8rem)]">
-            Priced before we start. Never by the hour.
-          </h2>
-          <p className="mt-4 text-[0.98rem] leading-relaxed text-brown">
-            Starting points, so you know in ten seconds whether we're a fit. After one short call
-            you get a fixed quote in writing — and that's the price you pay.
-          </p>
-        </Reveal>
-
-        <div className="grid gap-5 lg:grid-cols-3">
-          {packages.map((p, i) => (
-            <Reveal key={p.name} delay={i * 90}>
-              <article
-                className={`glow-card flex h-full flex-col rounded-xl border p-6 transition-colors duration-300 hover:border-primary sm:p-7 ${
-                  p.featured ? "border-primary/50 bg-frame/60" : "border-border"
-                }`}
-              >
-                <h3 className="text-[1.35rem] leading-tight">{p.name}</h3>
-                <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-brown-soft">
-                  Starting at
-                </p>
-                <p className="mt-1 font-serif text-[2.2rem] leading-none text-primary">
-                  {formatMoney(p.from[currency], currency)}
-                </p>
-                <p className="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-brown-soft">
-                  Typically {p.time}
-                </p>
-                <p className="mt-4 text-[0.92rem] leading-relaxed text-brown">{p.for}</p>
-                {p.featured && (
-                  <span className="mt-4 w-fit rounded-full bg-primary px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-primary-foreground">
-                    Proven — see Sri Vastrika
-                  </span>
-                )}
-                <ul className="m-0 mt-5 flex flex-1 list-none flex-col gap-2 border-t border-border p-0 pt-5 text-[0.88rem] leading-snug text-foreground">
-                  {p.includes.map((it) => (
-                    <li
-                      key={it}
-                      className="relative pl-4 before:absolute before:left-0 before:top-[0.6em] before:h-px before:w-2 before:bg-primary before:content-['']"
-                    >
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={whatsappLink(
-                    `Hi Sumanth, I saw your portfolio and I'm interested in the "${p.name}" build (starting at ${formatMoney(p.from[currency], currency)}). Here's what I have in mind: `,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`btn-shine mt-6 rounded-full px-5 py-3 text-center font-mono text-[0.7rem] uppercase tracking-[0.05em] transition-colors duration-300 ${
-                    p.featured
-                      ? "bg-foreground text-background hover:bg-primary"
-                      : "border border-border-strong text-foreground hover:border-primary hover:text-primary"
-                  }`}
-                >
-                  Discuss this build ↗
-                </a>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal className="mt-6 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
-          {[
-            ["Payments", "50% to start, 50% on launch. Bigger builds split into milestones."],
-            ["Ownership", "Code, domain, accounts — all in your name. No lock-in, ever."],
-            ["After launch", "Two weeks of fixes included. Then monthly care only if you want it."],
-          ].map(([k, v]) => (
-            <div key={k} className="bg-background p-6">
-              <p className="m-0 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-primary">
-                {k}
-              </p>
-              <p className="mt-2 text-[0.92rem] leading-relaxed text-brown">{v}</p>
-            </div>
-          ))}
-        </Reveal>
-
-        <Reveal className="mt-6 rounded-xl border border-border p-6">
-          <p className="m-0 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-primary">
-            Available separately — whenever you're ready
-          </p>
-          <ul className="m-0 mt-4 grid list-none gap-x-8 gap-y-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {addOns.map((a) => (
-              <li key={a.name} className="text-[0.9rem] leading-snug">
-                <span className="block text-foreground">{a.name}</span>
-                <span className="mt-0.5 block text-brown">{a.note}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal className="mt-6 flex flex-col gap-4 rounded-xl border border-dashed border-frame-border bg-frame/50 p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="m-0 max-w-[62ch] text-[0.92rem] leading-relaxed text-brown">
-            These are starting points, not sealed quotes. The final number depends on scope, rounds
-            of changes and timeline — you'll get an exact figure, in writing, after one 30-minute
-            call.
-          </p>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <a
-              href={CALENDLY}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shine rounded-full bg-foreground px-6 py-3 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-background transition-colors duration-300 hover:bg-primary"
-            >
-              Get an exact quote ↗
-            </a>
           </div>
         </Reveal>
       </div>
