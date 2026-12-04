@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ImageFrame } from "@/components/ImageFrame";
 import { Reveal } from "@/components/Reveal";
 import { ShareRow } from "@/components/ShareRow";
+import { SITE_URL } from "@/lib/site-url";
 import { Tilt } from "@/components/Tilt";
 import { CaseGallery } from "@/components/CaseGallery";
 import { SmoothingDemo } from "@/components/SmoothingDemo";
@@ -16,12 +17,12 @@ export const Route = createFileRoute("/work/$slug")({
     return project;
   },
   head: ({ params, loaderData }) => {
-    const SITE = "https://sumanthdev.me";
+    const SITE = SITE_URL;
     const url = `${SITE}/work/${params.slug}`;
     const title = loaderData
-      ? `${loaderData.title} · ${loaderData.category} case study · Sumanth Chary`
+      ? `${loaderData.seoTitle} · Sumanth Chary`
       : "Case study · Sumanth Chary";
-    const description = loaderData?.description ?? "Case study by Sumanth Chary.";
+    const description = loaderData?.seoDescription ?? "Case study by Sumanth Chary.";
     const image = loaderData ? `${SITE}/og/${params.slug}.jpg` : `${SITE}/og-cover.jpg`;
     return {
       meta: [
@@ -34,7 +35,10 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:url", content: url },
         { property: "og:site_name", content: "Sumanth Chary" },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:site", content: "@SumanthChary07" },
         { name: "twitter:creator", content: "@SumanthChary07" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
         ...(image
           ? [
               { property: "og:image", content: image },
@@ -55,17 +59,29 @@ export const Route = createFileRoute("/work/$slug")({
               type: "application/ld+json",
               children: JSON.stringify({
                 "@context": "https://schema.org",
-                "@type": "CreativeWork",
-                name: loaderData.title,
+                "@type": "Article",
                 headline: title,
                 description,
                 url,
+                mainEntityOfPage: url,
                 ...(image ? { image } : {}),
-                keywords: loaderData.stack,
-                creator: {
+                keywords: `${loaderData.title}, ${loaderData.stack}, Sumanth Chary, case study`,
+                author: {
                   "@type": "Person",
+                  "@id": `${SITE}/#person`,
                   name: "Sumanth Chary",
                   url: `${SITE}/`,
+                },
+                about: {
+                  "@type": loaderData.client ? "WebSite" : "WebApplication",
+                  name: loaderData.title,
+                  description: loaderData.description,
+                  url: loaderData.liveUrl ?? url,
+                  ...(loaderData.repo ? { sameAs: loaderData.repo } : {}),
+                  ...(loaderData.client
+                    ? {}
+                    : { applicationCategory: "BusinessApplication", operatingSystem: "Web" }),
+                  creator: { "@id": `${SITE}/#person` },
                 },
               }),
             },
@@ -112,7 +128,9 @@ function CaseStudy() {
             Case study · {p.index} / {String(projects.length).padStart(2, "0")}
           </p>
           <h1 className="mt-4 text-[clamp(2.6rem,6vw,5rem)] leading-[1.05]">
-            {p.titleLead} <em className="italic text-primary">{p.titleAccent}</em>
+            {p.titleLead}
+            {p.title.includes(" ") ? " " : ""}
+            <em className="italic text-primary">{p.titleAccent}</em>
           </h1>
         </div>
 
@@ -430,7 +448,7 @@ function CaseStudy() {
 
         <Reveal className="pb-16 text-center sm:pb-20">
           <p className="mono-label mb-4 text-brown-soft">Share this case study</p>
-          <ShareRow url={`https://sumanthdev.me/work/${p.slug}`} title={p.title} />
+          <ShareRow url={`${SITE_URL}/work/${p.slug}`} title={p.title} />
         </Reveal>
 
         <Reveal className="mb-16 flex flex-col gap-5 rounded-xl border border-primary/40 bg-frame/60 p-6 sm:mb-24 sm:flex-row sm:items-center sm:justify-between sm:p-8">

@@ -70,3 +70,9 @@
 - [ ] Numbers to show: PostPro users/MRR, Galley sales, LegalDeep sale figure (or a range), Sri Vastrika orders
 - [ ] More testimonials (a line from Darren Gill would be the strongest)
 - [ ] Add a GITHUB_TOKEN (read-only, no scopes) in Vercel env vars to lift GitHub's 60-requests/hour limit
+
+## SEO
+- [ ] **Point sumanthdev.me at Vercel** (Vercel says it has no DNS records): at your registrar add `A @ 216.198.79.1` (or `CNAME www → cname.vercel-dns.com`), wait for Vercel to show it valid, then set `VITE_SITE_URL=https://sumanthdev.me` in Vercel and redeploy. Every canonical, sitemap and share URL switches over. Finally make sumanthchary.vercel.app a 308 redirect to sumanthdev.me in Vercel → Domains
+- [ ] Verify the site in Google Search Console and Bing Webmaster Tools, submit /sitemap.xml
+- [ ] Link the site from: GitHub profile + every repo's homepage field, X bio, LinkedIn, Peerlist, the Galley / PostPro footers ("Built by Sumanth Chary"), each Claude skill's README
+- [x] One canonical address (SITE_URL), generated sitemap / robots / llms.txt, per-page titles and descriptions, h1 with name + role, Person / ItemList / Article / WebApplication / ProfessionalService structured data

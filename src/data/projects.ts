@@ -90,6 +90,10 @@ export type Project = {
   concept?: { src: string; caption: string; heading?: string };
   /** optional closing full-width image */
   closing?: { src: string; caption: string };
+  /** search-result title (the case-study page appends " · Case study by Sumanth Chary") */
+  seoTitle: string;
+  /** search-result description, ~150 characters */
+  seoDescription: string;
   /** demo video for the case-study hero (filled from *-reel files) */
   video?: string;
   /** a real line from the client, shown on the home page and the case study */
@@ -127,6 +131,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "postpro-ai",
+    seoTitle: "PostPro AI: AI LinkedIn post writer that sounds like you",
+    seoDescription:
+      "How Sumanth Chary designed, built and runs PostPro AI, an AI LinkedIn post generator that matches your writing voice. Live at postproai.app.",
     index: "01",
     title: "PostPro AI",
     titleLead: "PostPro",
@@ -161,6 +168,9 @@ export const projects: Project[] = [
   },
   {
     slug: "sri-vastrika",
+    seoTitle: "Sri Vastrika: custom Shopify store for a saree brand",
+    seoDescription:
+      "A custom-designed Shopify storefront for an Indian sarees and nighties label: brand, logo, store build and on-page SEO by Sumanth Chary. Live at srivastrika.store.",
     index: "02",
     title: "Sri Vastrika",
     titleLead: "Sri",
@@ -256,33 +266,40 @@ export const projects: Project[] = [
   },
   {
     slug: "galley-resume",
+    seoTitle: "Galley Resume: AI resume builder, ATS-friendly",
+    seoDescription:
+      "Galley is an AI resume builder with one carefully typeset, ATS-friendly template and an AI that edits it with you. Designed and built by Sumanth Chary.",
     index: "03",
     title: "Galley Resume",
     titleLead: "Galley",
     titleAccent: "Resume",
     description: "Resume builder with taste: one good design and an AI that edits it with you.",
     tag: "SaaS Product",
-    status: "Launched",
+    status: "Live",
     live: true,
     tint: "--cover-galley",
     role: "Design, development",
     stack: "Web app · AI editing · open-source Claude skill",
     repo: "https://github.com/SumanthChary/typeset-resume",
-    statusLong: "Launched · free to try, $9 once or $29 for life",
+    statusLong: "Live at galleyresume.com",
+    liveUrl: "https://galleyresume.com",
     category: "SaaS product",
     brief:
       "Galley started with one frustration: I couldn't find a resume builder with taste. So I made one good design, and an AI that edits it with you.",
     approach:
       "One template, on purpose. The same typesetting is also free and open source as typeset-resume, a Claude skill. The product and the skill share one design.  Instead of a gallery of mediocre layouts, the design effort went into a single page, well typeset, so it looks like someone cared. The AI works alongside you rather than writing for you, and a free ATS check shows how a resume reads to applicant-tracking systems before you send it.",
     result:
-      "Launched with simple pricing: free to try with no account, then $9 once or $29 for life. No subscription.",
+      "Live at galleyresume.com: free to try with no account, then $9 once or $29 for life. No subscription.",
     quote: "A resume should look like someone cared.",
     hero: galleyHero,
-    heroCaption: "Galley's landing page. Free to try, no account.",
+    heroCaption: "galleyresume.com: free to try, no account.",
     gallery: [],
   },
   {
     slug: "legaldeep-ai",
+    seoTitle: "LegalDeep AI: AI contract risk analyzer, built and sold",
+    seoDescription:
+      "LegalDeep AI flags risky contract clauses inline, next to the text. Founded, built and sold by indie hacker Sumanth Chary; acquired in October 2026.",
     index: "04",
     title: "LegalDeep AI",
     titleLead: "LegalDeep",
@@ -333,6 +350,9 @@ export const projects: Project[] = [
   },
   {
     slug: "airwrite",
+    seoTitle: "AirWrite: draw in the air with webcam hand tracking",
+    seoDescription:
+      "AirWrite turns your index finger into a pen using MediaPipe hand tracking and a One Euro filter. Try the live smoothing demo; open source on GitHub.",
     index: "05",
     title: "AirWrite",
     titleLead: "Air",
@@ -394,6 +414,9 @@ export const projects: Project[] = [
   },
   {
     slug: "flipscan-ai",
+    seoTitle: "FlipScan AI: sneaker resale price estimator app",
+    seoDescription:
+      "FlipScan AI scans a sneaker and estimates its resale price from comparable sales. A mobile-first SaaS product designed and built by Sumanth Chary.",
     index: "06",
     title: "FlipScan AI",
     titleLead: "FlipScan",

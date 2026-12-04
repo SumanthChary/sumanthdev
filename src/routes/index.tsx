@@ -19,16 +19,17 @@ import { WorkWithMe } from "@/components/WorkWithMe";
 import { formatMoney, startingAmount } from "@/lib/currency";
 import { getVisitorCountry } from "@/lib/country.functions";
 import { GITHUB_URL } from "@/data/github";
+import { SITE_URL } from "@/lib/site-url";
 import { OpenSource, PlayShelf } from "@/components/Shelves";
 import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
 import { HeroStage } from "@/components/HeroStage";
 
-const SITE = "https://sumanthdev.me";
+const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
 const TITLE = "Sumanth Chary · Indie Hacker & AI Product Builder";
 const DESCRIPTION =
-  "Founder who ships AI products end to end: design, code, payments, growth. Built & sold LegalDeep AI, runs PostPro AI, ships client stores. See the work and case studies.";
+  "Indie hacker and AI product builder. I design, build and ship AI products and MVPs end to end. Built and sold LegalDeep AI; PostPro AI and Galley are live.";
 
 export const Route = createFileRoute("/")({
   // runs on the server for the first request, so the pricing renders in the right currency
@@ -41,9 +42,8 @@ export const Route = createFileRoute("/")({
       {
         name: "keywords",
         content:
-          "Sumanth Chary, Sumanth Dev, indie AI product builder, AI SaaS developer India, AI agents developer, freelance web developer India, GEO SEO, Shopify storefront developer, Vertex AI, Lovable developer",
+          "Sumanth Chary, Sumanth Dev, sumanthdev, indie hacker, AI product builder, hire AI developer, AI MVP developer, AI agent developer, freelance AI developer, SaaS developer for hire, Claude skills, PostPro AI, Galley Resume, LegalDeep AI, AirWrite",
       },
-      { name: "geo.region", content: "IN" },
       { name: "author", content: "Sumanth Chary" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: TITLE },
@@ -87,7 +87,8 @@ export const Route = createFileRoute("/")({
                 areaServed: "IN",
                 availableLanguage: ["English", "Telugu", "Hindi"],
               },
-              jobTitle: "Indie AI Product Builder",
+              jobTitle: "Indie hacker & AI product builder",
+              description: DESCRIPTION,
               address: {
                 "@type": "PostalAddress",
                 addressCountry: "IN",
@@ -95,21 +96,23 @@ export const Route = createFileRoute("/")({
               worksFor: { "@type": "Organization", name: "Independent" },
               homeLocation: { "@type": "Place", name: "India" },
               knowsAbout: [
-                "AI SaaS development",
+                "AI product development",
+                "MVP development",
                 "AI agents and automations",
+                "Claude skills",
                 "UI/UX design",
-                "Product management",
-                "Business analysis",
-                "Data analysis",
-                "Generative engine optimization",
+                "Full-stack web development",
+                "SaaS",
+                "Hand tracking and computer vision (MediaPipe)",
+                "three.js and WebGL",
+                "Shopify storefronts",
                 "SEO",
-                "Full-stack engineering",
-                "Vertex AI prompt design",
               ],
               sameAs: [
                 "https://x.com/SumanthChary07",
                 "https://www.linkedin.com/in/sumanthchary",
                 GITHUB_URL,
+                "https://peerlist.io/sumanthdev",
               ],
             },
             {
@@ -152,6 +155,17 @@ export const Route = createFileRoute("/")({
                 "@type": "Question",
                 name: q,
                 acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+            {
+              "@type": "ItemList",
+              "@id": `${SITE}/#work`,
+              name: "Selected work by Sumanth Chary",
+              itemListElement: projects.map((p, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: p.title,
+                url: `${SITE}/work/${p.slug}`,
               })),
             },
             {
@@ -306,18 +320,18 @@ function Hero() {
       <div className="wrap grid w-full items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
         {/* headline and CTAs come first on every screen, mobile visitors read before they scroll */}
         <div>
-          <p
-            className="animate-fade-rise mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']"
+          <h1
+            className="animate-fade-rise mono-label m-0 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']"
             style={{ animationDelay: "0.05s" }}
           >
-            Indie hacker · Designer · Engineer · 19 · India
-          </p>
-          <h1 className="mb-7 mt-5 text-[clamp(2.5rem,6vw,4.8rem)] leading-[1.06]">
+            Sumanth Chary · Indie hacker · Designer · 19
+          </h1>
+          <p className="mb-7 mt-5 font-serif text-[clamp(2.5rem,6vw,4.8rem)] leading-[1.06] tracking-[-0.01em] text-foreground">
             {heroWords.map((w) => word(w))}
             <br />
             {heroWords2.map((w) => word(w))}
             {word("sell.", true)}
-          </h1>
+          </p>
           <p
             className="animate-fade-rise mb-9 max-w-[44ch] text-[clamp(1rem,1.5vw,1.12rem)] leading-[1.65] text-brown"
             style={{ animationDelay: "0.5s" }}
@@ -367,7 +381,7 @@ function Hero() {
                     Sumanth Chary
                   </p>
                   <p className="m-0 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-brown-soft">
-                    India · <IstClock />
+                    <IstClock />
                   </p>
                 </div>
               </div>
@@ -859,10 +873,9 @@ function About() {
           <div className="mt-8 flex items-center gap-4">
             <FaceBadge className="size-12 shrink-0" />
             <p className="m-0 text-[1.05rem] leading-[1.75] text-brown">
-              I'm Sumanth, 19, an indie hacker from India. I build products end to end: design the
-              interface, wire up the backend, connect payments, then find the people who'll use
-              them. LegalDeep AI sold. PostPro AI and Galley are live. Client work gets the same
-              habits.
+              I'm Sumanth, 19, an indie hacker. I build products end to end: design the interface,
+              wire up the backend, connect payments, then find the people who'll use them. LegalDeep
+              AI sold. PostPro AI and Galley are live. Client work gets the same habits.
             </p>
           </div>
         </Reveal>
