@@ -9,7 +9,7 @@ export const LINKEDIN = "linkedin.com/in/sumanthchary";
 export const PHONE = "+91 8125228079";
 export const PHONE_RAW = "+918125228079";
 export const WHATSAPP = "https://wa.me/918125228079";
-/** WhatsApp deep link with the message already typed — one tap from "interested" to "sent". */
+/** WhatsApp deep link with the message already typed, one tap from "interested" to "sent". */
 export const whatsappLink = (text: string) => `${WHATSAPP}?text=${encodeURIComponent(text)}`;
 export const CALENDLY = "https://calendly.com/sumanthcharyy/30min";
 
@@ -157,7 +157,6 @@ export function SiteNav() {
       {open && (
         <nav
           aria-label="Mobile sections"
-          data-lenis-prevent
           className="flex max-h-[calc(100svh-5rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-border px-[clamp(20px,4vw,56px)] pb-8 pt-4 md:hidden"
         >
           {navLinks.map((l) => (
@@ -200,7 +199,7 @@ export function ContactSection() {
           Have something worth shipping?
         </h2>
         <p className="mb-8 max-w-[46ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
-          Tell me what you want built. Grab a 30-minute call on my calendar, or message me — I reply
+          Tell me what you want built. Grab a 30-minute call on my calendar, or message me. I reply
           within a day, usually the same evening IST, and you always talk to me, not an agency
           account manager.
         </p>
@@ -238,7 +237,7 @@ export function ContactSection() {
               rel="noopener noreferrer"
               className="tap-area text-on-dark-muted hover:text-primary"
             >
-              @{X_HANDLE} — X / Twitter
+              @{X_HANDLE} · X / Twitter
             </a>
             <a
               href={`https://www.${LINKEDIN}`}

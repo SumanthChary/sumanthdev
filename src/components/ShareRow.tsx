@@ -3,10 +3,10 @@ import { useState } from "react";
 const btn =
   "rounded-full border border-border-strong px-4 py-2.5 font-mono text-[0.66rem] uppercase tracking-[0.06em] text-foreground transition-colors duration-300 hover:border-primary hover:text-primary";
 
-/** "Share this" row for case studies — native share sheet on phones, plain links elsewhere. */
+/** "Share this" row for case studies, native share sheet on phones, plain links elsewhere. */
 export function ShareRow({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
-  const text = `${title} — a case study by Sumanth Chary`;
+  const text = `${title}: a case study by Sumanth Chary`;
 
   const copy = async () => {
     try {

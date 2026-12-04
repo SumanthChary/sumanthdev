@@ -13,7 +13,6 @@ import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SmoothScroll } from "../components/SmoothScroll";
 import { CommandPalette } from "../components/CommandPalette";
 import { PointerFx } from "../components/PointerFx";
 
@@ -103,11 +102,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sumanth Chary — Indie AI Product Builder" },
+      { title: "Sumanth Chary · Indie Hacker & AI Product Builder" },
       {
         name: "description",
         content:
-          "Solo AI products shipped end-to-end — design, code and payments. Founded, built and sold LegalDeep AI. Available for client work.",
+          "Solo AI products shipped end-to-end: design, code and payments. Founded, built and sold LegalDeep AI. Available for client work.",
       },
       { name: "author", content: "Sumanth Chary" },
       { name: "theme-color", content: "#FAFAF7" },
@@ -166,12 +165,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SmoothScroll />
       <CommandPalette />
       <PointerFx />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      {/* Vercel Web Analytics — production builds only, so local and preview visits aren't counted */}
+      {/* Vercel Web Analytics, production builds only, so local and preview visits aren't counted */}
       {import.meta.env.PROD && <Analytics />}
     </QueryClientProvider>
   );

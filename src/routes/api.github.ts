@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { fetchGithub } from "@/lib/github.server";
 
-/** GET /api/github — live repos + contribution calendar, cached at the edge for an hour. */
+/** GET /api/github, live repos + contribution calendar, cached at the edge for an hour. */
 export const Route = createFileRoute("/api/github")({
   server: {
     handlers: {

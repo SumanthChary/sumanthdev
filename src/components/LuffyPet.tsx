@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import sheet from "@/assets/media/luffy-sheet.webp";
 
 /**
- * Luffy — summonable page companion built from the codex-pets `luffy-gear-5`
+ * Luffy, summonable page companion built from the codex-pets `luffy-gear-5`
  * sprite kit. 8 columns × 9 rows, each frame 96 × 104 in the downscaled sheet.
  *
  * Click the button to summon him: he sprints in from the edge, lands with a
@@ -35,7 +35,7 @@ const CLIPS: Record<ClipName, Clip> = {
 };
 /**
  * Which way each clip faces *as drawn in the sheet* (+1 right, -1 left). Row 2 ("sprint") is the
- * kit's running-LEFT row, so it must not be mirrored again when he runs left — mirroring it was
+ * kit's running-LEFT row, so it must not be mirrored again when he runs left, mirroring it was
  * making him run backwards.
  */
 const NATIVE_FACING: Partial<Record<ClipName, 1 | -1>> = { sprint: -1 };
@@ -213,7 +213,7 @@ export function LuffyPet() {
 
   const toggle = () => {
     setOn((v) => {
-      // storage can throw (private windows, blocked cookies) — the pet works without it
+      // storage can throw (private windows, blocked cookies), the pet works without it
       try {
         localStorage.setItem(STORAGE_KEY, v ? "0" : "1");
       } catch {
@@ -259,7 +259,7 @@ export function LuffyPet() {
         <div
           ref={spriteRef}
           role="img"
-          aria-label="Luffy, a pixel pirate companion, playing on the page — click him and he reacts"
+          aria-label="Luffy, a pixel pirate companion, playing on the page. Click him and he reacts"
           className="fixed left-0 top-0 z-[65] cursor-pointer touch-none select-none"
           style={{
             width: FRAME_W,

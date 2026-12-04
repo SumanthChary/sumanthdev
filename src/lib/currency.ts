@@ -61,7 +61,7 @@ function guessCurrencyFromBrowser(): Currency {
 }
 
 /**
- * The visitor's currency. With a country from the server it is decided immediately — in the
+ * The visitor's currency. With a country from the server it is decided immediately, in the
  * server-rendered HTML too, so there is no flash. Without one it starts as USD (so hydration
  * matches) and corrects itself right after mount from the browser's timezone/language.
  */

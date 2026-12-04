@@ -18,7 +18,7 @@ import airwriteHero from "@/assets/media/airwrite-hero.webp";
 
 /**
  * More photos of AirWrite in use: drop files named airwrite-photo-1.jpg, airwrite-photo-2.png …
- * into src/assets/media and they are added to the case-study gallery — no code change needed.
+ * into src/assets/media and they are added to the case-study gallery, no code change needed.
  */
 const airwritePhotos = Object.entries(
   import.meta.glob("../assets/media/airwrite-photo-*.{jpg,jpeg,png,webp}", {
@@ -29,7 +29,7 @@ const airwritePhotos = Object.entries(
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
   .map(([, src]) => src as string);
 
-/** What the Sri Vastrika quote left out — a record of that engagement, independent of today's offers. */
+/** What the Sri Vastrika quote left out, a record of that engagement, independent of today's offers. */
 const vastrikaNotIncluded = [
   { name: "Marketing", note: "Instagram & Facebook ads, campaign management" },
   { name: "Ongoing SEO", note: "Monthly content, backlinks, rank tracking" },
@@ -39,7 +39,7 @@ const vastrikaNotIncluded = [
 
 /**
  * Demo reels: drop "<slug>-reel.mp4" (or .webm) into src/assets/media and that case study opens
- * with it playing — muted, looping, poster = the hero image. No code change needed.
+ * with it playing, muted, looping, poster = the hero image. No code change needed.
  */
 const reels: Record<string, string> = Object.fromEntries(
   Object.entries(
@@ -72,7 +72,7 @@ export type Project = {
   category: string;
   brief: string;
   approach: string;
-  /** the honest outcome, in one line — no invented numbers */
+  /** the honest outcome, in one line, no invented numbers */
   result: string;
   /** optional repo link shown on the case study */
   repo?: string;
@@ -92,7 +92,7 @@ export type Project = {
   closing?: { src: string; caption: string };
   /** demo video for the case-study hero (filled from *-reel files) */
   video?: string;
-  /** a real line from the client — shown on the home page and the case study */
+  /** a real line from the client, shown on the home page and the case study */
   testimonial?: { quote: string; by: string; /** screenshot of the real message */ proof?: string };
   /** what was in scope, and what was deliberately left out (client work) */
   scope?: {
@@ -142,10 +142,10 @@ export const projects: Project[] = [
     liveUrl: "https://postproai.app",
     category: "SaaS product",
     brief:
-      "LinkedIn rewards consistent, well-written posts — but most people don't have the time or the voice for it. PostPro AI needed to sound like the person using it, not like a template generator, and needed the landing page itself to prove that in the first ten seconds.",
+      "LinkedIn rewards consistent, well-written posts, but most people don't have the time or the voice for it. PostPro AI needed to sound like the person using it, not like a template generator, and needed the landing page itself to prove that in the first ten seconds.",
     approach:
-      "Kept the interactive hero rather than swapping it for a static image — an animated voice-match score does more convincing than a screenshot ever could. Everything behind it is deliberately plain: one accent colour, one typeface pairing, and a pricing page that answers the only two questions people actually have.",
-    result: "Live at postproai.app — designed, built and run by one person, end to end.",
+      "Kept the interactive hero rather than swapping it for a static image: an animated voice-match score does more convincing than a screenshot ever could. Everything behind it is deliberately plain: one accent colour, one typeface pairing, and a pricing page that answers the only two questions people actually have.",
+    result: "Live at postproai.app. Designed, built and run by one person, end to end.",
     quote:
       "The product had to sound like you before it could sell itself. Everything else was in service of that.",
     hero: postproHero,
@@ -156,7 +156,7 @@ export const projects: Project[] = [
     ],
     closing: {
       src: postproOutput,
-      caption: "The output — same person, same topic, written in their own voice.",
+      caption: "The output: same person, same topic, written in their own voice.",
     },
   },
   {
@@ -166,8 +166,8 @@ export const projects: Project[] = [
     titleLead: "Sri",
     titleAccent: "Vastrika",
     description:
-      "Custom-designed and developed storefront for an Indian nighties & sarees label, with Shopify powering checkout, inventory and payments — live at srivastrika.store.",
-    tag: "Client — custom store build",
+      "Custom-designed and developed storefront for an Indian nighties & sarees label, with Shopify powering checkout, inventory and payments, live at srivastrika.store.",
+    tag: "Client · custom store build",
     status: "Live",
     live: true,
     tint: "--cover-vastrika",
@@ -175,13 +175,13 @@ export const projects: Project[] = [
     stack: "Custom front end · Shopify backend · Liquid",
     statusLong: "Live at srivastrika.store",
     liveUrl: "https://srivastrika.store",
-    category: "Client — e-commerce",
+    category: "Client · e-commerce",
     brief:
-      "A growing nighties and sarees label with real products and no storefront to match them. They didn't want a template store — they wanted the label to look premium in a category where most competitors look like a catalogue dump.",
+      "A growing nighties and sarees label with real products and no storefront to match them. They didn't want a template store. They wanted the label to look premium in a category where most competitors look like a catalogue dump.",
     approach:
-      "Logo first, then the storefront itself — designed and built by me, page by page, around large product photography and the client's own maroon-and-gold. Shopify sits behind it doing what it's genuinely good at: checkout, inventory, variants, COD and payments. The look is custom; the plumbing is battle-tested, so the owner runs the whole store alone.",
+      "Logo first, then the storefront itself, designed and built by me, page by page, around large product photography and the client's own maroon-and-gold. Shopify sits behind it doing what it's genuinely good at: checkout, inventory, variants, COD and payments. The look is custom; the plumbing is battle-tested, so the owner runs the whole store alone.",
     result:
-      "Live at srivastrika.store — the owner adds products and runs orders without a developer.",
+      "Live at srivastrika.store. The owner adds products and runs orders without a developer.",
     quote:
       "Premium isn't a colour palette. It's how much space you're willing to give the product.",
     client: {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
       logo: vastrikaLogo,
       delivered: [
         "Logo & brand identity",
-        "Storefront designed and coded by me — not a bought theme",
+        "Storefront designed and coded by me, not a bought theme",
         "Homepage, four collection pages, product pages, About & Contact",
         "Shopify backend: payments, shipping, inventory & variants",
         "On-page SEO: titles & meta, alt text, clean URLs, sitemap, speed pass",
@@ -211,9 +211,9 @@ export const projects: Project[] = [
         {
           title: "Website design & build",
           items: [
-            "Custom homepage — hero, brand values, collection showcase, new arrivals & combo offers, craft story, featured products, newsletter",
+            "Custom homepage: hero, brand values, collection showcase, new arrivals & combo offers, craft story, featured products, newsletter",
             "Nighties, Sarees, New Arrivals and Combo Offers pages",
-            "Product pages — image gallery, pricing, size & colour selection",
+            "Product pages: image gallery, pricing, size & colour selection",
             "About Us and Contact Us",
             "Fully responsive: mobile, tablet, desktop",
           ],
@@ -242,7 +242,7 @@ export const projects: Project[] = [
     hero: vastrikaHome,
     gallery: [
       {
-        label: "Product page — Rosewood Rose Kanchipuram",
+        label: "Product page · Rosewood Rose Kanchipuram",
         size: "Detail, care & COD",
         src: vastrikaProduct,
       },
@@ -260,7 +260,7 @@ export const projects: Project[] = [
     title: "Galley Resume",
     titleLead: "Galley",
     titleAccent: "Resume",
-    description: "Resume builder with taste — one good design and an AI that edits it with you.",
+    description: "Resume builder with taste: one good design and an AI that edits it with you.",
     tag: "SaaS Product",
     status: "Launched",
     live: true,
@@ -268,17 +268,17 @@ export const projects: Project[] = [
     role: "Design, development",
     stack: "Web app · AI editing · open-source Claude skill",
     repo: "https://github.com/SumanthChary/typeset-resume",
-    statusLong: "Launched — free to try, $9 once or $29 for life",
+    statusLong: "Launched · free to try, $9 once or $29 for life",
     category: "SaaS product",
     brief:
       "Galley started with one frustration: I couldn't find a resume builder with taste. So I made one good design, and an AI that edits it with you.",
     approach:
-      "One template, on purpose. The same typesetting is also free and open source as typeset-resume, a Claude skill — the product and the skill share one design.  Instead of a gallery of mediocre layouts, the design effort went into a single page — well typeset, so it looks like someone cared. The AI works alongside you rather than writing for you, and a free ATS check shows how a resume reads to applicant-tracking systems before you send it.",
+      "One template, on purpose. The same typesetting is also free and open source as typeset-resume, a Claude skill. The product and the skill share one design.  Instead of a gallery of mediocre layouts, the design effort went into a single page, well typeset, so it looks like someone cared. The AI works alongside you rather than writing for you, and a free ATS check shows how a resume reads to applicant-tracking systems before you send it.",
     result:
       "Launched with simple pricing: free to try with no account, then $9 once or $29 for life. No subscription.",
     quote: "A resume should look like someone cared.",
     hero: galleyHero,
-    heroCaption: "Galley's landing page — free to try, no account.",
+    heroCaption: "Galley's landing page. Free to try, no account.",
     gallery: [],
   },
   {
@@ -287,21 +287,21 @@ export const projects: Project[] = [
     title: "LegalDeep AI",
     titleLead: "LegalDeep",
     titleAccent: "AI",
-    description: "AI legal document analyzer — summarizes contracts, flags risk clauses.",
+    description: "AI legal document analyzer: summarizes contracts, flags risk clauses.",
     tag: "SaaS Product · Founded, built & sold",
     status: "Built & sold",
     live: false,
     tint: "--cover-legaldeep",
-    role: "Founder — design, development",
+    role: "Founder · design, development",
     stack: "Lovable · Supabase · Claude",
-    statusLong: "Founded, built and sold — 11 Oct 2026",
+    statusLong: "Founded, built and sold · 11 Oct 2026",
     category: "SaaS product",
     brief:
       "Small businesses sign contracts they haven't fully read. LegalDeep needed to surface the three clauses that actually matter without pretending to be a lawyer.",
     approach:
-      "A document view with inline risk flags rather than a separate report — the analysis lives where the text lives. Conservative language throughout, and every flag links back to the exact paragraph it came from.",
+      "A document view with inline risk flags rather than a separate report: the analysis lives where the text lives. Conservative language throughout, and every flag links back to the exact paragraph it came from.",
     result:
-      "Founded, built and sold — acquired by Darren Gill on 11 October 2026. A complete product taken from idea to handover, with the sale announced publicly.",
+      "Founded, built and sold. Acquired by Darren Gill on 11 October 2026. A complete product taken from idea to handover, with the sale announced publicly.",
     quote: "Confidence in a legal tool comes from restraint, not from claiming more than it knows.",
     evidence: [
       {
@@ -327,7 +327,7 @@ export const projects: Project[] = [
       heading: "The analysis view, as designed",
       src: legaldeepConcept,
       caption:
-        "The analysis view as designed — risk flags live inline, next to the paragraph they came from.",
+        "The analysis view as designed: risk flags live inline, next to the paragraph they came from.",
     },
     gallery: [],
   },
@@ -338,25 +338,25 @@ export const projects: Project[] = [
     titleLead: "Air",
     titleAccent: "Write",
     description:
-      "Hand-tracking drawing app — point your index finger at the webcam and draw in thin air. No mouse, no touchscreen.",
+      "Hand-tracking drawing app: point your index finger at the webcam and draw in thin air. No mouse, no touchscreen.",
     tag: "Experiment",
     status: "Launched",
     live: true,
     tint: "--cover-airwrite",
     role: "Design, development",
     stack: "TanStack Start · TypeScript · MediaPipe HandLandmarker · Canvas",
-    statusLong: "Launched — code on GitHub",
+    statusLong: "Launched · code on GitHub",
     category: "Experiment",
     repo: "https://github.com/SumanthChary/airwrite",
     brief:
-      "An experiment in input: what happens when the cursor is your fingertip? AirWrite tracks your hand through the webcam with MediaPipe and turns a raised index finger into a pen — no mouse, no touchscreen, nothing to hold.",
+      "An experiment in input: what happens when the cursor is your fingertip? AirWrite tracks your hand through the webcam with MediaPipe and turns a raised index finger into a pen: no mouse, no touchscreen, nothing to hold.",
     approach:
-      "Smoothing was the whole project. Raw landmark data jitters, so every point runs through a One Euro filter — heavy smoothing when your hand is slow, light when it's fast — and then a second easing pass at your screen's refresh rate, so the ink follows your hand, not the camera's frame rate. Try the demo below: it uses the app's real filter constants.",
-    result: "Launched — the full source is public on GitHub.",
+      "Smoothing was the whole project. Raw landmark data jitters, so every point runs through a One Euro filter (heavy smoothing when your hand is slow, light when it's fast) and then a second easing pass at your screen's refresh rate, so the ink follows your hand, not the camera's frame rate. Try the demo below: it uses the app's real filter constants.",
+    result: "Launched. The full source is public on GitHub.",
     quote: "Most novel interfaces fail on latency, not on the idea.",
     hero: airwriteHero,
     heroCaption:
-      "AirWrite running on a webcam — the camera feed is the canvas, the fingertip is the pen.",
+      "AirWrite running on a webcam: the camera feed is the canvas, the fingertip is the pen.",
     demo: "smoothing",
     features: [
       {
@@ -365,7 +365,7 @@ export const projects: Project[] = [
       },
       {
         title: "Hover to click",
-        note: "Every button works by holding a fingertip over it — a ring fills in 0.6 seconds, then it clicks.",
+        note: "Every button works by holding a fingertip over it: a ring fills in 0.6 seconds, then it clicks.",
       },
       {
         title: "Smooth by design",
@@ -373,7 +373,7 @@ export const projects: Project[] = [
       },
       {
         title: "A real drawing toolbox",
-        note: "Pen and eraser, colours, brush size, undo and redo, clear and pause — all controllable by hand.",
+        note: "Pen and eraser, colours, brush size, undo and redo, clear and pause, all controllable by hand.",
       },
       {
         title: "Save and record",
@@ -386,7 +386,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       ...airwritePhotos.map((src, i) => ({
-        label: `AirWrite in use — ${i + 1}`,
+        label: `AirWrite in use · ${i + 1}`,
         size: "Photo",
         src,
       })),
@@ -399,20 +399,20 @@ export const projects: Project[] = [
     titleLead: "FlipScan",
     titleAccent: "AI",
     description:
-      "Sneaker resale price estimator for the US market — scan a pair, get an instant estimate.",
+      "Sneaker resale price estimator for the US market: scan a pair, get an instant estimate.",
     tag: "SaaS Product",
     status: "Growing",
     live: false,
     tint: "--cover-flipscan",
     role: "Design, development, growth",
     stack: "Lovable · Supabase · Dodo Payments",
-    statusLong: "Growing — early users",
+    statusLong: "Growing · early users",
     category: "SaaS product",
     brief:
       "Resellers guess at pricing constantly, and a wrong guess costs either the sale or the margin. FlipScan needed to turn a photo and a few details into a defensible number, fast enough to use while standing in a thrift aisle.",
     approach:
       "Built the scan flow mobile-first with a single input step, then layered comparable listings underneath the estimate so the number always shows its work. The whole flow was designed for one-handed use in the real world, not for a demo desk.",
-    result: "Growing with early users — the estimate flow is live and iterating.",
+    result: "Growing with early users. The estimate flow is live and iterating.",
     quote: "A price is only useful if the person reading it believes where it came from.",
     hero: flipscanHero,
     galleryLayout: "phones",

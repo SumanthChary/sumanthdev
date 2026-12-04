@@ -7,7 +7,7 @@ type ImageFrameProps = {
   /** CSS gradient var name, e.g. "--cover-postpro" */
   tint?: string;
   compact?: boolean;
-  /** Real image URL — when present, renders the image instead of the placeholder */
+  /** Real image URL, when present, renders the image instead of the placeholder */
   src?: string | undefined;
 
   alt?: string;

@@ -91,7 +91,6 @@ function Heatmap({ days }: { days: Day[] }) {
       <div
         ref={scroller}
         className="-mx-1 overflow-x-auto pb-2"
-        data-lenis-prevent
         role="img"
         aria-label={`GitHub contribution calendar, ${days.length} days`}
       >
@@ -178,7 +177,7 @@ function RepoCard({ r }: { r: Repo }) {
       <span
         className={`mt-2 line-clamp-3 flex-1 text-[0.86rem] leading-snug ${blurb ? "text-brown" : "italic text-brown-soft"}`}
       >
-        {blurb ?? "No description yet — the code speaks for itself."}
+        {blurb ?? "No description yet. The code speaks for itself."}
       </span>
       <span className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-brown-soft">
         {r.language && (
@@ -255,7 +254,7 @@ export function BuiltInPublic() {
             <h2 className="mt-3.5 text-[clamp(1.9rem,4vw,2.8rem)]">The work behind the work.</h2>
             <p className="mt-3 text-[0.98rem] leading-relaxed text-brown">
               Straight from GitHub: every public repo and every day I pushed code. Client and
-              product code is private — this is the part you can read.
+              product code is private. This is the part you can read.
             </p>
           </div>
           <span className="flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-brown-soft">

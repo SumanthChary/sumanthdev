@@ -3,7 +3,7 @@ import { Reveal } from "@/components/Reveal";
 import { Tilt } from "@/components/Tilt";
 import type { GalleryItem } from "@/data/projects";
 
-/** Portrait app screenshots at natural size on a soft "device stage" — no stretching, no blur. */
+/** Portrait app screenshots at natural size on a soft "device stage", no stretching, no blur. */
 function PhoneStage({ title, items }: { title: string; items: GalleryItem[] }) {
   return (
     <Reveal className="mt-5">
@@ -23,7 +23,7 @@ function PhoneStage({ title, items }: { title: string; items: GalleryItem[] }) {
               >
                 <img
                   src={g.src}
-                  alt={`${title} — ${g.label}`}
+                  alt={`${title} · ${g.label}`}
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full rounded-[1.4rem] border border-border-strong bg-background shadow-[var(--shadow-float)] sm:rounded-[1.8rem]"
@@ -61,7 +61,7 @@ export function CaseGallery({
       label={g.label}
       size={g.size}
       src={g.src}
-      alt={`${title} — ${g.label}`}
+      alt={`${title} · ${g.label}`}
       auto
       className={cls}
     />
@@ -88,7 +88,7 @@ export function CaseGallery({
           {frame(g)}
           <figcaption className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-brown-soft">
             {g.label}
-            <span className="ml-2 normal-case tracking-[0.02em]">— {g.size}</span>
+            <span className="ml-2 normal-case tracking-[0.02em]">· {g.size}</span>
           </figcaption>
         </figure>
       ))}

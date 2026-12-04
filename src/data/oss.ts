@@ -9,11 +9,11 @@ import airwriteHero from "@/assets/media/airwrite-hero.webp";
 
 const GH = "https://github.com/SumanthChary";
 
-/** Open-source Claude skills — free, MIT, each with its own designed banner from the repo. */
+/** Open-source Claude skills, free, MIT, each with its own designed banner from the repo. */
 export const skills = [
   {
     name: "typeset-resume",
-    line: "Resumes that look like someone cared — honest bullets, an ATS check, no hidden text.",
+    line: "Resumes that look like someone cared: honest bullets, an ATS check, no hidden text.",
     image: typesetResume,
     url: `${GH}/typeset-resume`,
     note: "The free skill behind Galley",
@@ -32,13 +32,13 @@ export const skills = [
   },
   {
     name: "india-mode",
-    line: "Claude defaults to American. This makes it think Indian — ₹12,34,567, GST, UPI, Diwali.",
+    line: "Claude defaults to American. This makes it think Indian: ₹12,34,567, GST, UPI, Diwali.",
     image: indiaMode,
     url: `${GH}/india-mode`,
   },
   {
     name: "exam-mode",
-    line: "Answers written the way Indian examiners mark them — 2, 5 and 10-mark formats.",
+    line: "Answers written the way Indian examiners mark them: 2, 5 and 10-mark formats.",
     image: examMode,
     url: `${GH}/exam-mode`,
   },

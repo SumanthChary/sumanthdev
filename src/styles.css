@@ -3,7 +3,7 @@
 @import "tw-animate-css";
 
 /*
- * Portfolio design system — light, editorial, one orange accent.
+ * Portfolio design system, light, editorial, one orange accent.
  * All colors are oklch tokens. Never hardcode colors in components.
  */
 
@@ -94,7 +94,7 @@
 
   --shadow-float: 0 30px 60px -20px oklch(0.192 0.011 60 / 0.35);
 
-  /* pastel gradient blooms — decorative cards, chips and badges (never project previews) */
+  /* pastel gradient blooms, decorative cards, chips and badges (never project previews) */
   --bloom-peach: linear-gradient(135deg, oklch(0.905 0.055 45) 0%, oklch(0.965 0.028 80) 100%);
   --bloom-sun: linear-gradient(135deg, oklch(0.915 0.07 85) 0%, oklch(0.965 0.04 60) 100%);
   --bloom-rose: linear-gradient(150deg, oklch(0.925 0.055 350) 0%, oklch(0.972 0.028 312) 100%);
@@ -111,27 +111,6 @@
 
   html {
     scroll-behavior: smooth;
-  }
-
-  /* Lenis owns smooth scrolling when active — native smooth scrolling would fight it */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  html.lenis {
-    scroll-behavior: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-  .lenis.lenis-stopped {
-    overflow: clip;
-  }
-  .lenis.lenis-smooth iframe {
-    pointer-events: none;
   }
 
   section[id] {
@@ -285,7 +264,7 @@
   animation: ticker-reverse 90s linear infinite;
 }
 
-/* shine sweep on buttons — runs once per hover */
+/* shine sweep on buttons, runs once per hover */
 @utility btn-shine {
   position: relative;
   overflow: hidden;
@@ -362,7 +341,7 @@ html {
   }
 }
 
-/* soft light that follows the cursor — position is set by PointerFx */
+/* soft light that follows the cursor, position is set by PointerFx */
 @utility glow-card {
   position: relative;
 

@@ -27,7 +27,7 @@ export function PricingSection({ country }: { country: string | null }) {
             Priced before we start. Never by the hour.
           </h2>
           <p className="mt-4 text-[0.98rem] leading-relaxed text-brown">
-            Start free. Then pick a starting point — every number below is a range, and you get an
+            Start free. Then pick a starting point. Every number below is a range, and you get an
             exact fixed quote in writing before anything begins.
           </p>
         </Reveal>
@@ -224,7 +224,7 @@ export function PricingSection({ country }: { country: string | null }) {
             ))}
             <div className="flex flex-col justify-center bg-background p-6">
               <p className="m-0 text-[0.9rem] leading-relaxed text-brown">
-                I never promise revenue or a number of customers — only things I can deliver every
+                I never promise revenue or a number of customers. Only things I can deliver every
                 time.
               </p>
             </div>
@@ -233,7 +233,7 @@ export function PricingSection({ country }: { country: string | null }) {
 
         <Reveal className="mt-8 flex flex-col gap-4 rounded-xl border border-dashed border-frame-border bg-frame/50 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="m-0 max-w-[60ch] text-[0.92rem] leading-relaxed text-brown">
-            Not sure which fits? Ask for the free Leak Report — or talk it through on a 30-minute
+            Not sure which fits? Ask for the free Leak Report, or talk it through on a 30-minute
             call. You'll leave with a scope, a price and a date.
           </p>
           <div className="flex shrink-0 flex-wrap gap-3">

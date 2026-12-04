@@ -3,7 +3,7 @@ import { Reveal } from "@/components/Reveal";
 
 /**
  * Live demo of the one thing AirWrite is really about: turning jittery hand-tracking into a
- * steady line. Move the cursor over the canvas — a simulated ~30 fps camera adds landmark
+ * steady line. Move the cursor over the canvas, a simulated ~30 fps camera adds landmark
  * noise (grey), and the same filter the app uses cleans it up (orange).
  *
  * The filter and its constants are copied from AirWrite's AirCanvas.tsx:
@@ -124,7 +124,7 @@ function drawTrails(
   }
   ctx.globalAlpha = 1;
 
-  // the "pen" — only while there's a live trail
+  // the "pen", only while there's a live trail
   const head = smooth[smooth.length - 1];
   if (head && fade(head.t) > 0.4) {
     ctx.strokeStyle = ORANGE;
@@ -226,7 +226,7 @@ export function SmoothingDemo() {
         const settling = Math.hypot(target.x - display.x, target.y - display.y) > 0.25;
         display.x += (target.x - display.x) * EASE;
         display.y += (target.y - display.y) * EASE;
-        // keep inking while the pointer is here or the pen is still catching up — then let it fade
+        // keep inking while the pointer is here or the pen is still catching up, then let it fade
         if (inside || settling) smooth.push({ x: display.x, y: display.y, t: now });
       }
       raw = raw.filter((p) => now - p.t < KEEP_MS);
@@ -295,7 +295,7 @@ export function SmoothingDemo() {
 
   return (
     <Reveal className="mt-16 sm:mt-20">
-      <p className="mono-label m-0 text-brown-soft">Try it — the smoothing, live</p>
+      <p className="mono-label m-0 text-brown-soft">Try it · the smoothing, live</p>
       <h2 className="mt-3 text-[clamp(1.7rem,3.4vw,2.5rem)] leading-tight">
         Move your cursor. Watch the jitter disappear.
       </h2>
@@ -337,7 +337,7 @@ export function SmoothingDemo() {
         </p>
       </div>
       <p className="mb-0 mt-3 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-brown-soft">
-        Same constants as the app — One Euro filter, minCutoff 1.7 · β 0.012 · easing 0.45 ·
+        Same constants as the app: One Euro filter, minCutoff 1.7 · β 0.012 · easing 0.45 ·
         simulated 30 fps camera
       </p>
     </Reveal>

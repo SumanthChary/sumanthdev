@@ -4,7 +4,7 @@ import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 /**
- * Hero 3D moment — the case studies as a deck of cards in real perspective.
+ * Hero 3D moment, the case studies as a deck of cards in real perspective.
  *
  * - three.js is imported dynamically, so it never touches SSR or the first paint
  * - the pointer tilts the deck; hovering a card lifts it and slides the cards in front
@@ -122,7 +122,7 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
       try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       } catch {
-        return; // no WebGL — the CSS stack stays
+        return; // no WebGL, the CSS stack stays
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setClearColor(0x000000, 0);
@@ -303,6 +303,13 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
       };
       document.addEventListener("visibilitychange", onVis);
 
+      // ---- pause drawing while the page scrolls, so the scroll gets the main thread
+      let scrollingUntil = 0;
+      const onScroll = () => {
+        scrollingUntil = performance.now() + 140;
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+
       // ---- animation state
       const hov = new Array<number>(N).fill(0);
       const peel = new Array<number>(N).fill(0);
@@ -322,7 +329,7 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
         raf = 0;
         if (disposed || !inView || document.hidden) return;
         // the page is gliding: leave the main thread to the scroll, draw again when it settles
-        if (document.documentElement.classList.contains("lenis-scrolling")) {
+        if (now < scrollingUntil) {
           last = now;
           raf = requestAnimationFrame(frame);
           return;
@@ -421,6 +428,7 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
         wrap.removeEventListener("pointerdown", onMove);
         wrap.removeEventListener("pointerleave", onLeave);
         wrap.removeEventListener("click", onClick);
+        window.removeEventListener("scroll", onScroll);
         wrap.style.cursor = "";
         cardGeo.dispose();
         shadowGeo.dispose();
@@ -447,10 +455,10 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
     <div
       ref={wrapRef}
       role="group"
-      aria-label={`Selected work — ${cards.length} case studies`}
+      aria-label={`Selected work · ${cards.length} case studies`}
       className="relative h-[390px] w-full select-none sm:h-[520px] lg:h-[600px]"
     >
-      {/* static stack: server render, reduced motion, no WebGL — and the first paint before three loads */}
+      {/* static stack: server render, reduced motion, no WebGL, and the first paint before three loads */}
       <div
         aria-hidden="true"
         className={cn(
@@ -484,11 +492,11 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
         )}
       />
 
-      {/* label — follows whatever card is lifted */}
+      {/* label, follows whatever card is lifted */}
       <div className="pointer-events-none absolute left-0 top-0 max-w-[80%]">
         <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
           {active
-            ? `${active.index} — ${active.status}${active.concept ? " · concept" : ""}`
+            ? `${active.index} · ${active.status}${active.concept ? " · concept" : ""}`
             : touch
               ? "Tap a card to open it"
               : "Hover a card · click to open"}

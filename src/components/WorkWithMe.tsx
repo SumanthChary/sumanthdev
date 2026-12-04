@@ -39,12 +39,12 @@ export function WorkWithMe({ country }: { country: string | null }) {
                   Build something new.
                 </h3>
                 <p className="mt-3 max-w-[46ch] text-[0.96rem] leading-relaxed text-on-dark-muted">
-                  AI products and MVPs, agents that do real work, internal tools and client portals
-                  — designed, built and launched by the person who built and sold LegalDeep.
+                  AI products and MVPs, agents that do real work, internal tools and client portals,
+                  designed, built and launched by the person who built and sold LegalDeep.
                 </p>
                 <ul className="m-0 mt-6 flex list-none flex-col gap-2 p-0 text-[0.9rem] text-on-dark">
                   {[
-                    "A live link early — you watch it come together",
+                    "A live link early: you watch it come together",
                     "Fixed price per milestone, never hourly",
                     "You own the code, the domain and the data",
                   ].map((x) => (

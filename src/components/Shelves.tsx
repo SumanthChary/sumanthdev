@@ -24,7 +24,7 @@ export function PlayShelf() {
                 <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-foreground">
                   <img
                     src={g.image}
-                    alt={`${g.name} — screenshot`}
+                    alt={`${g.name} · screenshot`}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
@@ -82,7 +82,7 @@ export function OpenSource() {
             <p className={eyebrow}>Open source</p>
             <h2 className="mt-3.5 text-[clamp(1.9rem,4vw,2.8rem)]">Skills I've given away.</h2>
             <p className="mt-3 text-[0.98rem] leading-relaxed text-brown">
-              Free Claude skills that make AI do one job properly — each one designed, tested and
+              Free Claude skills that make AI do one job properly. Each one designed, tested and
               documented like a product. MIT-licensed; install them in a minute.
             </p>
           </div>
@@ -131,10 +131,7 @@ export function OpenSource() {
           </Reveal>
         )}
 
-        <div
-          className="-mx-[clamp(20px,4vw,56px)] mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(20px,4vw,56px)] pb-3 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0"
-          data-lenis-prevent
-        >
+        <div className="-mx-[clamp(20px,4vw,56px)] mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(20px,4vw,56px)] pb-3 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0">
           {rest.map((s, i) => (
             <Reveal key={s.name} delay={i * 70} className="w-[84%] shrink-0 snap-start md:w-auto">
               <a

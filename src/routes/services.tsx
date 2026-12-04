@@ -5,7 +5,7 @@ import { LuffyPet } from "@/components/LuffyPet";
 import { getVisitorCountry } from "@/lib/country.functions";
 
 const SITE = "https://sumanthdev.me";
-const TITLE = "Services for local businesses — Sumanth Chary";
+const TITLE = "Services for local businesses · Sumanth Chary";
 const DESCRIPTION =
   "Websites that bring calls, missed calls answered by text in a minute, reviews and rebooking on autopilot. Fixed prices, month-to-month, a free Leak Report first.";
 

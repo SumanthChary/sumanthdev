@@ -26,9 +26,9 @@ import { HeroStage } from "@/components/HeroStage";
 
 const SITE = "https://sumanthdev.me";
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
-const TITLE = "Sumanth Chary — Indie AI Product Builder";
+const TITLE = "Sumanth Chary · Indie Hacker & AI Product Builder";
 const DESCRIPTION =
-  "Founder who ships AI products end to end — design, code, payments, growth. Built & sold LegalDeep AI, runs PostPro AI, ships client stores. See the work and case studies.";
+  "Founder who ships AI products end to end: design, code, payments, growth. Built & sold LegalDeep AI, runs PostPro AI, ships client stores. See the work and case studies.";
 
 export const Route = createFileRoute("/")({
   // runs on the server for the first request, so the pricing renders in the right currency
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Sumanth Chary — Indie AI Product Builder" },
+      { property: "og:image:alt", content: "Sumanth Chary · Indie Hacker & AI Product Builder" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@SumanthChary07" },
       { name: "twitter:creator", content: "@SumanthChary07" },
@@ -124,7 +124,7 @@ export const Route = createFileRoute("/")({
             {
               "@type": "ProfessionalService",
               "@id": `${SITE}/#service`,
-              name: "Sumanth Chary — web & AI product studio (solo)",
+              name: "Sumanth Chary · web & AI product studio (solo)",
               url: `${SITE}/`,
               provider: { "@id": `${SITE}/#person` },
               areaServed: ["IN", "US"],
@@ -186,7 +186,7 @@ function Dot({ live }: { live: boolean }) {
   );
 }
 
-/** the cartoon face — used as a small friendly accent throughout */
+/** the cartoon face, used as a small friendly accent throughout */
 function FaceBadge({ className }: { className?: string }) {
   return (
     <img
@@ -214,7 +214,6 @@ function Home() {
         <OpenSource />
         <BuiltInPublic />
         <About />
-        <Skills />
         <Process />
         <WorkWithMe country={country} />
         <Faq />
@@ -227,7 +226,7 @@ function Home() {
   );
 }
 
-/** Live local time — tells a client in another timezone exactly when you're around. */
+/** Live local time, tells a client in another timezone exactly when you're around. */
 function IstClock() {
   const [time, setTime] = useState("");
   useEffect(() => {
@@ -295,7 +294,7 @@ function Hero() {
       ref={sectionRef}
       className="relative flex items-center overflow-hidden pb-12 pt-24 sm:pb-16 sm:pt-28 lg:min-h-[70svh]"
     >
-      {/* ambient light that follows the pointer — cheap: one CSS variable pair, no React state */}
+      {/* ambient light that follows the pointer, cheap: one CSS variable pair, no React state */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -305,13 +304,13 @@ function Hero() {
         }}
       />
       <div className="wrap grid w-full items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
-        {/* headline and CTAs come first on every screen — mobile visitors read before they scroll */}
+        {/* headline and CTAs come first on every screen, mobile visitors read before they scroll */}
         <div>
           <p
             className="animate-fade-rise mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']"
             style={{ animationDelay: "0.05s" }}
           >
-            Designer · Engineer · Founder · 19 · India
+            Indie hacker · Designer · Engineer · 19 · India
           </p>
           <h1 className="mb-7 mt-5 text-[clamp(2.5rem,6vw,4.8rem)] leading-[1.06]">
             {heroWords.map((w) => word(w))}
@@ -323,7 +322,7 @@ function Hero() {
             className="animate-fade-rise mb-9 max-w-[44ch] text-[clamp(1rem,1.5vw,1.12rem)] leading-[1.65] text-brown"
             style={{ animationDelay: "0.5s" }}
           >
-            I design, build and ship AI products end to end — the interface, the backend, payments
+            I design, build and ship AI products end to end: the interface, the backend, payments
             and the first users. I built LegalDeep AI and sold it in October 2026. PostPro AI and
             Galley are live right now.
           </p>
@@ -410,7 +409,7 @@ function Receipts() {
     {
       label: "Open source",
       title: "Open source",
-      note: "Claude skills, browser games and experiments — all readable.",
+      note: "Claude skills, browser games and experiments, all readable.",
       cta: "github.com/SumanthChary ↗",
       href: GITHUB_URL,
       live: true,
@@ -432,7 +431,7 @@ function Receipts() {
     <section aria-label="Proof you can check" className="border-y border-border">
       <div className="wrap">
         <p className="mono-label flex items-center gap-2.5 pb-1 pt-6 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-          Receipts — I'd rather be verified than believed
+          Receipts · I'd rather be verified than believed
         </p>
         <ul className="m-0 grid list-none p-0 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it) => (
@@ -480,86 +479,17 @@ function Receipts() {
   );
 }
 
-const skillGroups = [
-  {
-    label: "Design",
-    items: ["UI/UX design", "Design systems", "Brand identity", "Motion"],
-  },
-  {
-    label: "Build",
-    items: [
-      "SaaS products",
-      "AI agents & automations",
-      "Frontend engineering",
-      "Payments & API integration",
-    ],
-  },
-  {
-    label: "Product",
-    items: ["Product management", "Business analysis", "Data analysis"],
-  },
-  {
-    label: "Growth",
-    items: [
-      "SEO",
-      "Generative engine optimization (GEO)",
-      "Landing pages that convert",
-      "Analytics",
-    ],
-  },
-];
-
-function Skills() {
-  return (
-    <section id="skills" className="py-[clamp(64px,9vw,110px)]">
-      <div className="wrap">
-        <Reveal className="mb-10">
-          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            Capabilities
-          </p>
-          <h2 className="mt-3.5 text-[clamp(1.9rem,4vw,3rem)]">What I do — and have shipped</h2>
-        </Reveal>
-
-        <Reveal className="border-t border-border-strong">
-          {skillGroups.map((g) => (
-            <div
-              key={g.label}
-              className="grid gap-3 border-b border-border py-7 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-8 sm:py-8"
-            >
-              <h3 className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-brown-soft sm:pt-1">
-                {g.label}
-              </h3>
-              <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-4 p-0 text-[1rem] leading-snug text-foreground sm:gap-x-4 sm:text-[1.08rem]">
-                {g.items.map((s, idx) => (
-                  <li key={s} className="flex items-center gap-3 sm:gap-4">
-                    {s}
-                    {idx < g.items.length - 1 && (
-                      <span aria-hidden="true" className="hidden text-brown-soft/60 sm:inline">
-                        /
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 const steps = [
   [
     "01",
     "A free Leak Report",
-    "One page: what I saw on your site or listing, why it costs you customers, and the exact fix steps — in 24 hours.",
+    "One page: what I saw on your site or listing, why it costs you customers, and the exact fix steps, in 24 hours.",
   ],
   ["02", "Fixed scope & price", "Written down before anything starts. No hourly surprises."],
   [
     "03",
     "See it, then go live",
-    "50% to start, 50% at go-live — you see the work before the second payment.",
+    "50% to start, 50% at go-live. You see the work before the second payment.",
   ],
   [
     "04",
@@ -761,7 +691,7 @@ function ClientWork() {
             <h2 className="mt-3.5 text-[clamp(2rem,4vw,3rem)]">Businesses I've shipped for</h2>
           </div>
           <p className="m-0 max-w-[38ch] text-[0.95rem] leading-relaxed text-brown">
-            Not mockups. Real businesses with real customers — here's exactly what they got and what
+            Not mockups. Real businesses with real customers. Here's exactly what they got and what
             changed for them.
           </p>
         </Reveal>
@@ -891,7 +821,7 @@ function Playground() {
         <Reveal className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <p className="m-0 max-w-[60ch] text-[0.95rem] leading-relaxed text-brown">
             This is the heart of <span className="text-foreground">AirWrite</span>, a drawing app
-            you control by pointing at your webcam. Same filter, same numbers — running in your
+            you control by pointing at your webcam. Same filter, same numbers, running in your
             browser.
           </p>
           <Link
@@ -917,84 +847,65 @@ const achievements = [
 
 function About() {
   return (
-    <section id="about" className="border-t border-border-strong py-[clamp(80px,10vw,120px)]">
-      <div className="wrap grid items-center gap-12 lg:grid-cols-[0.62fr_1.38fr] lg:gap-[70px]">
-        <Reveal className="relative">
-          <div className="rounded-xl border border-dashed border-border-strong bg-frame p-6">
-            <div className="flex items-center gap-4">
-              <FaceBadge className="size-16" />
-              <div>
-                <p className="m-0 flex items-center gap-1.5 font-serif text-[1.3rem] italic leading-tight text-foreground">
-                  Sumanth Chary
-                </p>
-                <p className="m-0 font-mono text-[0.64rem] uppercase tracking-[0.1em] text-brown-soft">
-                  India
-                </p>
-              </div>
-            </div>
-            <ul className="m-0 mt-6 flex list-none flex-col gap-0 border-t border-border p-0">
-              {[
-                ["Based in", "India · IST"],
-                ["Obsessed with", "Building & designing stuff"],
-                ["Works", "End to end, solo"],
-                ["Ships in", "Weeks, not quarters"],
-                ["You talk to", "Me. Always."],
-              ].map(([k, v]) => (
-                <li key={k} className="border-b border-border py-3 last:border-b-0">
-                  <span className="block font-mono text-[0.6rem] uppercase tracking-[0.14em] text-brown-soft">
-                    {k}
-                  </span>
-                  <span className="mt-1 block text-[0.95rem] text-foreground">{v}</span>
-                </li>
-              ))}
-            </ul>
+    <section id="about" className="border-t border-border-strong py-[clamp(80px,10vw,130px)]">
+      <div className="wrap">
+        <Reveal className="mx-auto max-w-[760px]">
+          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
+            Why I build
+          </p>
+          <p className="mb-0 mt-6 font-serif text-[clamp(2rem,4.6vw,3.4rem)] italic leading-[1.12] text-foreground">
+            “I'd rather ship something real than plan something perfect.”
+          </p>
+          <div className="mt-8 flex items-center gap-4">
+            <FaceBadge className="size-12 shrink-0" />
+            <p className="m-0 text-[1.05rem] leading-[1.75] text-brown">
+              I'm Sumanth, 19, an indie hacker from India. I build products end to end: design the
+              interface, wire up the backend, connect payments, then find the people who'll use
+              them. LegalDeep AI sold. PostPro AI and Galley are live. Client work gets the same
+              habits.
+            </p>
           </div>
         </Reveal>
 
-        <Reveal delay={120}>
-          <p className="mono-label mb-4 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            Why I build
-          </p>
-          <p className="mb-6 max-w-[22ch] font-serif text-[clamp(1.7rem,3vw,2.2rem)] italic leading-[1.3] text-foreground">
-            “I'd rather ship something real than plan something perfect.”
-          </p>
-          <p className="max-w-[58ch] text-[1.02rem] leading-[1.75] text-brown">
-            I'm 19 and I've been shipping since before anyone asked me to. I build AI-powered
-            products end to end — design the interface, wire up the backend, connect payments, then
-            go find the people who'll actually use them. One of them, LegalDeep AI, sold. Two more
-            are live. The client work runs on the same habits.
-          </p>
-          <ul className="m-0 mt-8 grid max-w-[60ch] list-none gap-5 p-0 sm:grid-cols-3">
-            {[
-              ["Ship the real thing", "A live link early, not a Figma file at the end."],
-              [
-                "Own the whole pipeline",
-                "Design, code, payments and launch — one person, no handoffs.",
-              ],
-              ["Be checkable", "Live products, public code, a sale on the record."],
-            ].map(([t, d]) => (
-              <li key={t} className="border-t border-primary/50 pt-3">
-                <span className="block text-[1rem] text-foreground">{t}</span>
-                <span className="mt-1 block text-[0.86rem] leading-snug text-brown">{d}</span>
+        <Reveal
+          className="mx-auto mt-12 grid max-w-[760px] gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3"
+          delay={80}
+        >
+          {[
+            ["Ship the real thing", "A live link early, not a Figma file at the end."],
+            [
+              "Own the whole pipeline",
+              "Design, code, payments and launch. One person, no handoffs.",
+            ],
+            ["Be checkable", "Live products, public code, a sale on the record."],
+          ].map(([t, d], i) => (
+            <div key={t} className="bg-background p-6">
+              <span className="font-mono text-[0.62rem] tracking-[0.14em] text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="mt-2 block font-serif text-[1.3rem] leading-tight text-foreground">
+                {t}
+              </span>
+              <span className="mt-1.5 block text-[0.9rem] leading-snug text-brown">{d}</span>
+            </div>
+          ))}
+        </Reveal>
+
+        <Reveal className="mx-auto mt-8 max-w-[760px]" delay={140}>
+          <p className="mono-label mb-3 text-brown-soft">Recognition</p>
+          <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+            {achievements.map((a) => (
+              <li
+                key={a.title}
+                className="rounded-full border border-border-strong px-4 py-2 text-[0.86rem] leading-snug text-foreground"
+              >
+                {a.title}
+                <span className="ml-2 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-brown-soft">
+                  {a.by}
+                </span>
               </li>
             ))}
           </ul>
-          <div className="mt-8 max-w-[58ch] border-t border-border pt-6">
-            <p className="mono-label mb-3 text-brown-soft">Recognition</p>
-            <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-              {achievements.map((a) => (
-                <li
-                  key={a.title}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 text-[0.95rem] leading-snug text-foreground"
-                >
-                  {a.title}
-                  <span className="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-brown-soft">
-                    {a.by}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </Reveal>
       </div>
     </section>

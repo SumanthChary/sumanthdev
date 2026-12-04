@@ -19,8 +19,8 @@ export const Route = createFileRoute("/work/$slug")({
     const SITE = "https://sumanthdev.me";
     const url = `${SITE}/work/${params.slug}`;
     const title = loaderData
-      ? `${loaderData.title} — ${loaderData.category} case study — Sumanth Chary`
-      : "Case study — Sumanth Chary";
+      ? `${loaderData.title} · ${loaderData.category} case study · Sumanth Chary`
+      : "Case study · Sumanth Chary";
     const description = loaderData?.description ?? "Case study by Sumanth Chary.";
     const image = loaderData ? `${SITE}/og/${params.slug}.jpg` : `${SITE}/og-cover.jpg`;
     return {
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/work/$slug")({
               { property: "og:image:height", content: "630" },
               {
                 property: "og:image:alt",
-                content: `${loaderData?.title ?? "Case study"} — case study by Sumanth Chary`,
+                content: `${loaderData?.title ?? "Case study"}: case study by Sumanth Chary`,
               },
               { name: "twitter:image", content: image },
             ]
@@ -109,7 +109,7 @@ function CaseStudy() {
       <main id="main" className="mx-auto max-w-[1100px] px-[clamp(20px,4vw,56px)]">
         <div className="pb-10 pt-12">
           <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            Case study — {p.index} / {String(projects.length).padStart(2, "0")}
+            Case study · {p.index} / {String(projects.length).padStart(2, "0")}
           </p>
           <h1 className="mt-4 text-[clamp(2.6rem,6vw,5rem)] leading-[1.05]">
             {p.titleLead} <em className="italic text-primary">{p.titleAccent}</em>
@@ -164,7 +164,7 @@ function CaseStudy() {
             <ReelVideo
               src={p.video}
               poster={p.hero ?? p.concept?.src}
-              label={`${p.title} — demo`}
+              label={`${p.title} · demo`}
             />
             <p className="mt-3 flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-brown-soft">
               <span className="size-1.5 rounded-full bg-primary" /> {p.title}, in motion
@@ -176,9 +176,9 @@ function CaseStudy() {
           <Reveal className="mt-10 sm:mt-12">
             <Tilt>
               <ImageFrame
-                label={`${p.title} — product hero`}
+                label={`${p.title} · product hero`}
                 src={p.hero}
-                alt={`${p.title} — product hero`}
+                alt={`${p.title} · product hero`}
                 loading="eager"
                 auto={!!p.hero}
                 className="w-full"
@@ -198,7 +198,7 @@ function CaseStudy() {
               <ImageFrame
                 label={p.concept.caption}
                 src={p.concept.src}
-                alt={`${p.title} — concept illustration`}
+                alt={`${p.title} · concept illustration`}
                 loading="eager"
                 auto
                 className="w-full"
@@ -217,8 +217,8 @@ function CaseStudy() {
 
         <Reveal className="grid gap-8 py-12 md:grid-cols-3 md:gap-10 md:py-16">
           {[
-            ["01 — The problem", p.brief],
-            ["02 — What I built", p.approach],
+            ["01 · The problem", p.brief],
+            ["02 · What I built", p.approach],
           ].map(([k, v]) => (
             <div key={k}>
               <h4 className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary">
@@ -229,7 +229,7 @@ function CaseStudy() {
           ))}
           <div className="rounded-xl border border-primary/40 bg-frame/60 p-6">
             <h4 className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-primary">
-              03 — The result
+              03 · The result
             </h4>
             <p className="font-serif text-[1.35rem] leading-snug text-foreground">{p.result}</p>
           </div>
@@ -244,7 +244,7 @@ function CaseStudy() {
               <ImageFrame
                 label={p.concept.caption}
                 src={p.concept.src}
-                alt={`${p.title} — concept illustration`}
+                alt={`${p.title} · concept illustration`}
                 auto
                 className="w-full"
               />
@@ -307,7 +307,7 @@ function CaseStudy() {
             <ImageFrame
               label={p.closing.caption}
               src={p.closing.src}
-              alt={`${p.title} — ${p.closing.caption}`}
+              alt={`${p.title} · ${p.closing.caption}`}
               fit="contain"
               className="max-h-[70svh] w-full bg-frame p-3 sm:p-6"
             />
@@ -348,7 +348,7 @@ function CaseStudy() {
         {p.scope && (
           <Reveal className="mt-16 sm:mt-20">
             <p className="mono-label m-0 text-brown-soft">
-              Scope — written down before work started
+              Scope · written down before work started
             </p>
             <h2 className="mt-3 text-[clamp(1.7rem,3.4vw,2.5rem)] leading-tight">
               What was in scope, and what wasn't
@@ -374,7 +374,7 @@ function CaseStudy() {
             </div>
             <div className="mt-5 rounded-xl border border-dashed border-border-strong p-6">
               <p className="m-0 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-brown-soft">
-                Not included — available separately, whenever the client is ready
+                Not included · available separately, whenever the client is ready
               </p>
               <ul className="m-0 mt-4 grid list-none gap-x-8 gap-y-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
                 {p.scope.separate.map((s) => (

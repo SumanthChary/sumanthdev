@@ -1,5 +1,5 @@
 /**
- * Single source of truth for the things people act on — offers, answers, availability.
+ * Single source of truth for the things people act on, offers, answers, availability.
  * The page, the structured data (SEO/GEO), the ⌘K palette and llms.txt all read from here.
  */
 
@@ -29,9 +29,9 @@ export type Offer = {
   time?: string;
   /** a short caveat shown after the price, e.g. "Ad budget separate" */
   footnote?: string;
-  /** only sold in India — hidden from visitors elsewhere */
+  /** only sold in India, hidden from visitors elsewhere */
   indiaOnly?: boolean;
-  /** what's included — shown when the row is opened */
+  /** what's included, shown when the row is opened */
   includes: string[];
 };
 
@@ -93,7 +93,7 @@ export const offers: Offer[] = [
     includes: [
       "Missed call → an instant text back within a minute, with your booking link",
       "Website chat and WhatsApp answer common questions (prices, hours, area, services) from your own information",
-      "Collects name, need and urgency, then alerts you — urgent jobs ring through",
+      "Collects name, need and urgency, then alerts you. Urgent jobs ring through",
       "A weekly one-line report: “This week: 14 enquiries handled, 5 after hours, 3 booked.”",
     ],
   },
@@ -107,7 +107,7 @@ export const offers: Offer[] = [
     includes: [
       "Everything in Never-Miss Front Desk",
       "A voice assistant that answers calls when your team is busy or closed, books or takes details, and forwards emergencies",
-      "Backup for your team — never a replacement",
+      "Backup for your team, never a replacement",
     ],
   },
   {
@@ -119,7 +119,7 @@ export const offers: Offer[] = [
     time: "3–5 days",
     includes: [
       "After each job: a friendly text asking happy customers for a Google review",
-      "Appointment reminder texts (cuts no-shows) and “time for your next service” messages — AC tune-up, cleaning, haircut, check-up",
+      "Appointment reminder texts (cuts no-shows) and “time for your next service” messages: AC tune-up, cleaning, haircut, check-up",
       "A win-back message to customers who haven't come back in 6–12 months",
     ],
   },
@@ -154,7 +154,7 @@ export const offers: Offer[] = [
   {
     slug: "custom-builds",
     name: "Custom builds",
-    tagline: "Scoped per project. Fixed price per milestone — never hourly.",
+    tagline: "Scoped per project. Fixed price per milestone, never hourly.",
     price: { USD: r(1500), INR: r(40000) },
     includes: [
       "AI agents that do real work: quote drafting, document intake, order handling",
@@ -245,7 +245,7 @@ export const freebies = [
     slug: "homepage-preview",
     name: "Homepage preview",
     time: "For selected businesses",
-    note: "A real mock-up of your homepage in your name, your colours and your published photos — so you see it before you decide.",
+    note: "A real mock-up of your homepage in your name, your colours and your published photos, so you see it before you decide.",
     cta: "Ask for a preview",
   },
 ];
@@ -266,18 +266,18 @@ export const assurances = [
   },
   {
     title: "Do the maths first",
-    note: "Work out what one extra job a month is worth to you. If one or two would cover the cost, it's worth it — if not, I'll say so.",
+    note: "Work out what one extra job a month is worth to you. If one or two would cover the cost, it's worth it. If not, I'll say so.",
   },
   {
     title: "You own everything",
-    note: "Your domain, your site and your customer list are in your name — not held hostage.",
+    note: "Your domain, your site and your customer list are in your name, not held hostage.",
   },
 ];
 
 export const faqs: [string, string][] = [
   [
     "Why one person instead of an agency?",
-    "Because nothing gets lost in translation. The person who hears your idea is the one designing it, coding it — and you can message me directly.",
+    "Because nothing gets lost in translation. The person who hears your idea is the one designing it, coding it, and you can message me directly.",
   ],
   [
     "I'm not technical. Is that a problem?",
@@ -289,10 +289,10 @@ export const faqs: [string, string][] = [
   ],
   [
     "Can you also get me customers?",
-    "I stop the customers you already get from slipping away: missed calls get a text back within a minute, happy customers are asked for reviews, and every enquiry is followed up. For clinics in India I also run the ads. I never promise revenue or a number of customers — I'll tell you honestly what's likely to help.",
+    "I stop the customers you already get from slipping away: missed calls get a text back within a minute, happy customers are asked for reviews, and every enquiry is followed up. For clinics in India I also run the ads. I never promise revenue or a number of customers, I'll tell you honestly what's likely to help.",
   ],
   [
     "How do we start?",
-    "Ask for the free Leak Report: one page on what's costing you customers and exactly how to fix it, in 24 hours. Or book a 30-minute call — you'll leave with a scope, a price and a date, no obligation.",
+    "Ask for the free Leak Report: one page on what's costing you customers and exactly how to fix it, in 24 hours. Or book a 30-minute call: you'll leave with a scope, a price and a date, no obligation.",
   ],
 ];

@@ -15,15 +15,15 @@ import { CALENDLY, EMAIL, RESUME_URL, whatsappLink } from "@/components/SiteChro
 const sections = [
   ["work", "Work"],
   ["client-work", "Client work"],
-  ["lab", "GitHub — every repo and commit day"],
+  ["lab", "GitHub · every repo and commit day"],
   ["process", "How it works"],
   ["about", "About"],
-  ["playground", "Playground — try the smoothing"],
+  ["playground", "Playground · try the smoothing"],
   ["faq", "FAQ"],
   ["contact", "Contact"],
 ] as const;
 
-/** ⌘K / Ctrl+K — jump anywhere, or take the action that matters without hunting for it. */
+/** ⌘K / Ctrl+K, jump anywhere, or take the action that matters without hunting for it. */
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -66,7 +66,7 @@ export function CommandPalette() {
     <CommandDialog open={open} onOpenChange={setOpen}>
       <CommandInput placeholder="Jump to a section, project or action…" />
       <CommandList>
-        <CommandEmpty>Nothing here — try “work”, “pricing” or “call”.</CommandEmpty>
+        <CommandEmpty>Nothing here. Try “work”, “pricing” or “call”.</CommandEmpty>
         <CommandGroup heading="Talk to me">
           <CommandItem onSelect={() => external(CALENDLY)}>Book a 30-minute call</CommandItem>
           <CommandItem
@@ -89,7 +89,7 @@ export function CommandPalette() {
               })
             }
           >
-            {copied ? "Email copied ✓" : `Copy email — ${EMAIL}`}
+            {copied ? "Email copied ✓" : `Copy email · ${EMAIL}`}
           </CommandItem>
           <CommandItem onSelect={() => run(() => navigate({ to: "/services" }))}>
             Services & prices for local businesses
