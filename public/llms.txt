@@ -31,6 +31,12 @@ Terms: 50% to start, 50% at go-live; if the first version isn't loved it is revi
 ## Not included in builds (offered separately, month to month)
 - Marketing (Instagram/Facebook ads), ongoing SEO, GEO (AI-search optimisation), monthly maintenance
 
+## Open source and playable
+- Claude skills (MIT): typeset-resume (the free skill behind Galley), launch-check, pitch-pack, india-mode, exam-mode — https://github.com/SumanthChary
+- Glass Smash — webcam hand-tracking game: https://glass-smash.vercel.app
+- Do Nothing Sloth — 3D browser game: https://lazy-sloth.vercel.app
+- Services and prices for local businesses: https://sumanthdev.me/services
+
 ## Verify
 - GitHub (public repos): https://github.com/SumanthChary
 - X: https://x.com/SumanthChary07 · LinkedIn: https://www.linkedin.com/in/sumanthchary

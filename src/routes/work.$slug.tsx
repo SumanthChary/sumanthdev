@@ -5,6 +5,7 @@ import { ShareRow } from "@/components/ShareRow";
 import { Tilt } from "@/components/Tilt";
 import { CaseGallery } from "@/components/CaseGallery";
 import { SmoothingDemo } from "@/components/SmoothingDemo";
+import { ReelVideo } from "@/components/ReelVideo";
 import { CALENDLY, Wordmark, whatsappLink } from "@/components/SiteChrome";
 import { getProject, projects } from "@/data/projects";
 
@@ -158,7 +159,20 @@ function CaseStudy() {
           </div>
         )}
 
-        {p.hero && (
+        {p.video && (
+          <Reveal className="mt-10 sm:mt-12">
+            <ReelVideo
+              src={p.video}
+              poster={p.hero ?? p.concept?.src}
+              label={`${p.title} — demo`}
+            />
+            <p className="mt-3 flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-brown-soft">
+              <span className="size-1.5 rounded-full bg-primary" /> {p.title}, in motion
+            </p>
+          </Reveal>
+        )}
+
+        {p.hero && !p.video && (
           <Reveal className="mt-10 sm:mt-12">
             <Tilt>
               <ImageFrame
@@ -178,7 +192,7 @@ function CaseStudy() {
           </Reveal>
         )}
 
-        {!p.hero && p.concept && (
+        {!p.hero && !p.video && p.concept && (
           <Reveal className="mt-10 sm:mt-12">
             <Tilt>
               <ImageFrame

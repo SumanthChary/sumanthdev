@@ -13,10 +13,13 @@ import {
 } from "@/components/SiteChrome";
 import { getProject, projects } from "@/data/projects";
 import { AVAILABILITY, faqs, offers } from "@/data/site";
-import { PricingSection } from "@/components/PricingSection";
+import { BuiltInPublic } from "@/components/github/BuiltInPublic";
+import { SmoothingDemo } from "@/components/SmoothingDemo";
+import { WorkWithMe } from "@/components/WorkWithMe";
 import { formatMoney, startingAmount } from "@/lib/currency";
 import { getVisitorCountry } from "@/lib/country.functions";
-import { GITHUB_URL, featuredRepos, langColor, repos } from "@/data/github";
+import { GITHUB_URL } from "@/data/github";
+import { OpenSource, PlayShelf } from "@/components/Shelves";
 import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
 import { HeroStage } from "@/components/HeroStage";
@@ -207,11 +210,13 @@ function Home() {
         <Receipts />
         <Work />
         <ClientWork />
-        <Lab />
-        <Skills />
+        <Playground />
+        <OpenSource />
+        <BuiltInPublic />
         <About />
+        <Skills />
         <Process />
-        <PricingSection country={country} />
+        <WorkWithMe country={country} />
         <Faq />
         <ContactSection />
       </main>
@@ -306,7 +311,7 @@ function Hero() {
             className="animate-fade-rise mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']"
             style={{ animationDelay: "0.05s" }}
           >
-            Indie AI Product Builder · 19 · India
+            Designer · Engineer · Founder · 19 · India
           </p>
           <h1 className="mb-7 mt-5 text-[clamp(2.5rem,6vw,4.8rem)] leading-[1.06]">
             {heroWords.map((w) => word(w))}
@@ -318,8 +323,9 @@ function Hero() {
             className="animate-fade-rise mb-9 max-w-[44ch] text-[clamp(1rem,1.5vw,1.12rem)] leading-[1.65] text-brown"
             style={{ animationDelay: "0.5s" }}
           >
-            Solo-built AI products and client stores — design, code, payments, growth. Founded,
-            built and sold LegalDeep AI. One person, the whole pipeline.
+            I design, build and ship AI products end to end — the interface, the backend, payments
+            and the first users. I built LegalDeep AI and sold it in October 2026. PostPro AI and
+            Galley are live right now.
           </p>
           <p
             className="animate-fade-rise mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-brown"
@@ -404,7 +410,7 @@ function Receipts() {
     {
       label: "Open source",
       title: "Open source",
-      note: "Agents, automations and experiments — all readable.",
+      note: "Claude skills, browser games and experiments — all readable.",
       cta: "github.com/SumanthChary ↗",
       href: GITHUB_URL,
       live: true,
@@ -876,69 +882,27 @@ function ClientWork() {
   );
 }
 
-/** A curated slice of the public repos — the rest are one click away. */
-function Lab() {
+/** The "touch it" moment: a live piece of AirWrite's engine, right on the home page. */
+function Playground() {
   return (
-    <section id="lab" className="border-t border-border-strong py-[clamp(72px,10vw,110px)]">
+    <section id="playground" className="border-t border-border-strong py-[clamp(64px,9vw,100px)]">
       <div className="wrap">
-        <Reveal className="mb-9 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-              The lab
-            </p>
-            <h2 className="mt-3.5 text-[clamp(1.9rem,4vw,2.8rem)]">Built in public</h2>
-            <p className="mt-3 max-w-[48ch] text-[0.95rem] leading-relaxed text-brown">
-              Agents, automations and experiments — a selection. The rest are on GitHub.
-            </p>
-          </div>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tap-area border-b border-border-strong pb-1 font-mono text-[0.74rem] uppercase tracking-[0.05em] text-foreground transition-colors hover:border-primary hover:text-primary"
+        <SmoothingDemo />
+        <Reveal className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <p className="m-0 max-w-[60ch] text-[0.95rem] leading-relaxed text-brown">
+            This is the heart of <span className="text-foreground">AirWrite</span>, a drawing app
+            you control by pointing at your webcam. Same filter, same numbers — running in your
+            browser.
+          </p>
+          <Link
+            to="/work/$slug"
+            params={{ slug: "airwrite" }}
+            className="tap-area border-b border-border-strong pb-1 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-foreground transition-colors hover:border-primary hover:text-primary"
           >
-            github.com/SumanthChary ↗
-          </a>
+            See how AirWrite works →
+          </Link>
         </Reveal>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredRepos.map((r) => (
-            <a
-              key={r.name}
-              href={`${GITHUB_URL}/${r.name}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glow-card group flex flex-col rounded-xl border border-border bg-frame/40 p-5 transition-colors duration-300 hover:border-primary hover:bg-frame"
-            >
-              <span className="flex items-center justify-between gap-3">
-                <span className="truncate font-mono text-[0.88rem] text-foreground transition-colors group-hover:text-primary">
-                  {r.name}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-brown-soft transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-primary"
-                >
-                  ↗
-                </span>
-              </span>
-              <span className="mt-2 block flex-1 text-[0.86rem] leading-snug text-brown">
-                {r.blurb}
-              </span>
-              <span className="mt-4 flex items-center gap-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brown-soft">
-                {r.language && (
-                  <span className="flex items-center gap-1.5">
-                    <span
-                      className="size-[7px] rounded-full"
-                      style={{ backgroundColor: langColor(r.language) ?? "var(--color-primary)" }}
-                    />
-                    {r.language}
-                  </span>
-                )}
-                <span className="rounded-full border border-border px-2.5 py-0.5">{r.kind}</span>
-              </span>
-            </a>
-          ))}
-        </div>
+        <PlayShelf />
       </div>
     </section>
   );
@@ -989,17 +953,32 @@ function About() {
 
         <Reveal delay={120}>
           <p className="mono-label mb-4 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            About
+            Why I build
           </p>
-          <p className="mb-6 max-w-[20ch] font-serif text-[1.7rem] italic leading-[1.4] text-foreground">
+          <p className="mb-6 max-w-[22ch] font-serif text-[clamp(1.7rem,3vw,2.2rem)] italic leading-[1.3] text-foreground">
             “I'd rather ship something real than plan something perfect.”
           </p>
           <p className="max-w-[58ch] text-[1.02rem] leading-[1.75] text-brown">
-            I'm 19, from India, and I build AI-powered products end to end — design the interface,
-            wire up the backend, connect payments, then go find the people who'll actually use it. I
-            founded, built and sold LegalDeep AI, run PostPro AI as a live product, and ship client
-            storefronts with Shopify doing the heavy lifting behind a custom front end.
+            I'm 19 and I've been shipping since before anyone asked me to. I build AI-powered
+            products end to end — design the interface, wire up the backend, connect payments, then
+            go find the people who'll actually use them. One of them, LegalDeep AI, sold. Two more
+            are live. The client work runs on the same habits.
           </p>
+          <ul className="m-0 mt-8 grid max-w-[60ch] list-none gap-5 p-0 sm:grid-cols-3">
+            {[
+              ["Ship the real thing", "A live link early, not a Figma file at the end."],
+              [
+                "Own the whole pipeline",
+                "Design, code, payments and launch — one person, no handoffs.",
+              ],
+              ["Be checkable", "Live products, public code, a sale on the record."],
+            ].map(([t, d]) => (
+              <li key={t} className="border-t border-primary/50 pt-3">
+                <span className="block text-[1rem] text-foreground">{t}</span>
+                <span className="mt-1 block text-[0.86rem] leading-snug text-brown">{d}</span>
+              </li>
+            ))}
+          </ul>
           <div className="mt-8 max-w-[58ch] border-t border-border pt-6">
             <p className="mono-label mb-3 text-brown-soft">Recognition</p>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0">

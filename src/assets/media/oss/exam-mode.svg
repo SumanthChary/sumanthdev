@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="exam-mode — Answers written the way Indian examiners mark them.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14110F"/><stop offset="1" stop-color="#1E1915"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#F87171"/></linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#bar)"/>
+  <g transform="translate(960 70)" opacity="0.9"><rect width="250" height="290" rx="10" fill="#F5F1E8" opacity="0.06" stroke="#3A3029"/><line x1="40" y1="0" x2="40" y2="290" stroke="#F87171" opacity="0.5"/><g stroke="#CFC6B8" opacity="0.25"><line x1="55" y1="60" x2="225" y2="60"/><line x1="55" y1="95" x2="210" y2="95"/><line x1="55" y1="130" x2="225" y2="130"/><line x1="55" y1="165" x2="190" y2="165"/><line x1="55" y1="200" x2="225" y2="200"/></g><text x="150" y="262" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#FBBF24" transform="rotate(-8 150 250)">10/10</text></g>
+  <text x="80" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#FBBF24" letter-spacing="2">A CLAUDE SKILL</text>
+  <text x="80" y="232" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="800" fill="#F5F1E8">exam-mode</text>
+  <text x="80" y="285" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#CFC6B8">Answers written the way Indian examiners mark them.</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#F5F1E8">
+    <rect x="80" y="320" rx="18" width="111" height="40" fill="#24201C" stroke="#3A3029"/><text x="93" y="347">2 marks</text><rect x="203" y="320" rx="18" width="111" height="40" fill="#24201C" stroke="#3A3029"/><text x="216" y="347">5 marks</text><rect x="326" y="320" rx="18" width="123" height="40" fill="#24201C" stroke="#3A3029"/><text x="339" y="347">10 marks</text><rect x="461" y="320" rx="18" width="111" height="40" fill="#24201C" stroke="#3A3029"/><text x="474" y="347">diagram</text><rect x="584" y="320" rx="18" width="87" height="40" fill="#24201C" stroke="#3A3029"/><text x="597" y="347">PYQ 🔥</text><rect x="683" y="320" rx="18" width="74" height="40" fill="#24201C" stroke="#3A3029"/><text x="696" y="347">viva</text>
+  </g>
+</svg>

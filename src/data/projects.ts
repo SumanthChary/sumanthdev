@@ -37,6 +37,22 @@ const vastrikaNotIncluded = [
   { name: "Monthly care", note: "Product updates, small fixes, store upkeep" },
 ];
 
+/**
+ * Demo reels: drop "<slug>-reel.mp4" (or .webm) into src/assets/media and that case study opens
+ * with it playing — muted, looping, poster = the hero image. No code change needed.
+ */
+const reels: Record<string, string> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob("../assets/media/*-reel.{mp4,webm}", { eager: true, import: "default" }),
+  ).map(([path, url]) => [
+    path
+      .split("/")
+      .pop()!
+      .replace(/-reel\.(mp4|webm)$/, ""),
+    url as string,
+  ]),
+);
+
 export type GalleryItem = { label: string; size: string; src?: string; fit?: "cover" | "contain" };
 
 export type Project = {
@@ -74,6 +90,8 @@ export type Project = {
   concept?: { src: string; caption: string; heading?: string };
   /** optional closing full-width image */
   closing?: { src: string; caption: string };
+  /** demo video for the case-study hero (filled from *-reel files) */
+  video?: string;
   /** a real line from the client — shown on the home page and the case study */
   testimonial?: { quote: string; by: string; /** screenshot of the real message */ proof?: string };
   /** what was in scope, and what was deliberately left out (client work) */
@@ -248,13 +266,14 @@ export const projects: Project[] = [
     live: true,
     tint: "--cover-galley",
     role: "Design, development",
-    stack: "Web app · AI editing · Claude skill",
+    stack: "Web app · AI editing · open-source Claude skill",
+    repo: "https://github.com/SumanthChary/typeset-resume",
     statusLong: "Launched — free to try, $9 once or $29 for life",
     category: "SaaS product",
     brief:
       "Galley started with one frustration: I couldn't find a resume builder with taste. So I made one good design, and an AI that edits it with you.",
     approach:
-      "One template, on purpose. Instead of a gallery of mediocre layouts, the design effort went into a single page — well typeset, so it looks like someone cared. The AI works alongside you rather than writing for you, and a free ATS check shows how a resume reads to applicant-tracking systems before you send it.",
+      "One template, on purpose. The same typesetting is also free and open source as typeset-resume, a Claude skill — the product and the skill share one design.  Instead of a gallery of mediocre layouts, the design effort went into a single page — well typeset, so it looks like someone cared. The AI works alongside you rather than writing for you, and a free ATS check shows how a resume reads to applicant-tracking systems before you send it.",
     result:
       "Launched with simple pricing: free to try with no account, then $9 once or $29 for life. No subscription.",
     quote: "A resume should look like someone cared.",
@@ -403,5 +422,10 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+for (const p of projects) {
+  const reel = reels[p.slug];
+  if (reel) p.video = reel;
+}
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

@@ -15,10 +15,10 @@ import { CALENDLY, EMAIL, RESUME_URL, whatsappLink } from "@/components/SiteChro
 const sections = [
   ["work", "Work"],
   ["client-work", "Client work"],
-  ["lab", "The lab — public repos"],
+  ["lab", "GitHub — every repo and commit day"],
   ["process", "How it works"],
   ["about", "About"],
-  ["investment", "Pricing"],
+  ["playground", "Playground — try the smoothing"],
   ["faq", "FAQ"],
   ["contact", "Contact"],
 ] as const;
@@ -90,6 +90,9 @@ export function CommandPalette() {
             }
           >
             {copied ? "Email copied ✓" : `Copy email — ${EMAIL}`}
+          </CommandItem>
+          <CommandItem onSelect={() => run(() => navigate({ to: "/services" }))}>
+            Services & prices for local businesses
           </CommandItem>
           <CommandItem onSelect={() => run(() => window.location.assign(RESUME_URL))}>
             Download resume

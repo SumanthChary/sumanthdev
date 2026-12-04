@@ -59,3 +59,14 @@
 - [ ] Add a case study or proof for the Clinic Patient Funnel (healthcare ads) before claiming experience in it
 - [ ] Confirm the Get Found tier: it says "one-time" while Book-Ready includes a $49–99/month hosting fee
 - **Scroll feel is measured, not guessed.** Lenis is set to a 0.9 s ease-out-quart (half of a wheel tick in ~130 ms; the old 1.15 s cubic needed ~230 ms). Don't add full-width `backdrop-blur` on fixed elements (it re-blurs every scroll frame), and give any new inner scroller `data-lenis-prevent` so the wheel scrolls it and not the page behind.
+
+## Shipped (showcase rebuild)
+- [x] /services holds the local-business offers; home is the showcase with a two-path "Work with me"
+- [x] Live GitHub: /api/github (edge-cached 1 h, optional GITHUB_TOKEN), snapshot fallback, heatmap, stats, all repos with search/filter/sort
+- [x] Playground (live smoothing demo + playable Glass Smash, Do Nothing Sloth, AirWrite) and Open source (5 Claude skills)
+
+## Next — needs material from you
+- [ ] Demo videos: drop `<slug>-reel.mp4` (H.264, muted, 10–20 s, ≤ 4 MB) into `src/assets/media` — e.g. `postpro-ai-reel.mp4`, `galley-resume-reel.mp4`, `flipscan-ai-reel.mp4`. The case study opens with it automatically
+- [ ] Numbers to show: PostPro users/MRR, Galley sales, LegalDeep sale figure (or a range), Sri Vastrika orders
+- [ ] More testimonials (a line from Darren Gill would be the strongest)
+- [ ] Add a GITHUB_TOKEN (read-only, no scopes) in Vercel env vars to lift GitHub's 60-requests/hour limit

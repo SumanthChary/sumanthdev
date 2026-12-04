@@ -27,9 +27,10 @@ export const PEERLIST = "peerlist.io/sumanthdev";
 const navLinks = [
   { href: "/#work", label: "Work" },
   { href: "/#client-work", label: "Clients" },
-  { href: "/#lab", label: "Lab" },
+  { href: "/#playground", label: "Play" },
+  { href: "/#lab", label: "GitHub" },
   { href: "/#about", label: "About" },
-  { href: "/#investment", label: "Pricing" },
+  { href: "/services", label: "Services" },
 ];
 
 /** Tracks which home-page section is under the header so the nav can highlight it. */
@@ -52,7 +53,7 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-const navIds = navLinks.map((l) => l.href.replace("/#", ""));
+const navIds = navLinks.filter((l) => l.href.startsWith("/#")).map((l) => l.href.replace("/#", ""));
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
