@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 
 export type Currency = "INR" | "USD";
 
-const STORAGE_KEY = "currency";
-
 export function formatMoney(amount: number, currency: Currency): string {
   return new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
     style: "currency",
@@ -12,11 +10,14 @@ export function formatMoney(amount: number, currency: Currency): string {
   }).format(amount);
 }
 
+/** India sees rupees, everyone else dollars. */
+export const currencyForCountry = (country: string): Currency => (country === "IN" ? "INR" : "USD");
+
 /**
- * Best guess at "is this visitor in India?" without an IP lookup, so it works on any host:
- * an Indian timezone, or an Indian language region (en-IN, hi-IN, te-IN …).
+ * Fallback when the host sends no country header (local dev, an unknown host): an Indian
+ * timezone or an Indian language region (en-IN, hi-IN …) means India.
  */
-export function detectCurrency(): Currency {
+function guessCurrencyFromBrowser(): Currency {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return "INR";
@@ -29,30 +30,14 @@ export function detectCurrency(): Currency {
 }
 
 /**
- * [currency, setCurrency]. Server render and first client render are both USD, so hydration
- * always matches; right after mount it switches to the visitor's saved choice, or the detected one.
+ * The visitor's currency. With a country from the server it is decided immediately — in the
+ * server-rendered HTML too, so there is no flash. Without one it starts as USD (so hydration
+ * matches) and corrects itself right after mount from the browser's timezone/language.
  */
-export function useCurrency(): [Currency, (c: Currency) => void] {
-  const [currency, setState] = useState<Currency>("USD");
-
+export function useCurrency(country: string | null): Currency {
+  const [guess, setGuess] = useState<Currency>("USD");
   useEffect(() => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem(STORAGE_KEY);
-    } catch {
-      /* storage can be blocked */
-    }
-    setState(saved === "INR" || saved === "USD" ? saved : detectCurrency());
-  }, []);
-
-  const setCurrency = (c: Currency) => {
-    setState(c);
-    try {
-      localStorage.setItem(STORAGE_KEY, c);
-    } catch {
-      /* ignore */
-    }
-  };
-
-  return [currency, setCurrency];
+    if (!country) setGuess(guessCurrencyFromBrowser());
+  }, [country]);
+  return country ? currencyForCountry(country) : guess;
 }

@@ -13,7 +13,8 @@ import {
 } from "@/components/SiteChrome";
 import { getProject, projects } from "@/data/projects";
 import { AVAILABILITY, addOns, faqs, packages } from "@/data/site";
-import { formatMoney, useCurrency, type Currency } from "@/lib/currency";
+import { formatMoney, useCurrency } from "@/lib/currency";
+import { getVisitorCountry } from "@/lib/country.functions";
 import { GITHUB_URL, featuredRepos, langColor, repos } from "@/data/github";
 import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
@@ -26,6 +27,9 @@ const DESCRIPTION =
   "Founder who ships AI products end to end — design, code, payments, growth. Built & sold LegalDeep AI, runs PostPro AI, ships client stores. See the work and case studies.";
 
 export const Route = createFileRoute("/")({
+  // runs on the server for the first request, so the pricing renders in the right currency
+  loader: () => getVisitorCountry(),
+  staleTime: Infinity,
   head: () => ({
     meta: [
       { title: TITLE },
@@ -1011,50 +1015,9 @@ function About() {
 }
 
 /** Money talk, up front — the section most freelancers hide. */
-/** Small ₹ / $ switch for the pricing section — detected from the visitor, changeable by them. */
-function CurrencyToggle({
-  currency,
-  onChange,
-}: {
-  currency: Currency;
-  onChange: (c: Currency) => void;
-}) {
-  const options: { value: Currency; label: string }[] = [
-    { value: "INR", label: "₹ INR" },
-    { value: "USD", label: "$ USD" },
-  ];
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-3">
-      <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-brown-soft">
-        Show prices in
-      </span>
-      <div
-        role="group"
-        aria-label="Currency"
-        className="inline-flex rounded-full border border-border-strong p-0.5"
-      >
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            aria-pressed={currency === o.value}
-            onClick={() => onChange(o.value)}
-            className={`rounded-full px-3.5 py-1.5 font-mono text-[0.66rem] uppercase tracking-[0.08em] transition-colors duration-300 ${
-              currency === o.value
-                ? "bg-foreground text-background"
-                : "text-brown hover:text-primary"
-            }`}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function Investment() {
-  const [currency, setCurrency] = useCurrency();
+  const { country } = Route.useLoaderData();
+  const currency = useCurrency(country);
   return (
     <section id="investment" className="border-t border-border-strong py-[clamp(64px,9vw,110px)]">
       <div className="wrap">
@@ -1069,7 +1032,6 @@ function Investment() {
             Starting points, so you know in ten seconds whether we're a fit. After one short call
             you get a fixed quote in writing — and that's the price you pay.
           </p>
-          <CurrencyToggle currency={currency} onChange={setCurrency} />
         </Reveal>
 
         <div className="grid gap-5 lg:grid-cols-3">
