@@ -34,6 +34,8 @@ export function PointerFx() {
   }, []);
 
   useEffect(() => {
+    // Chromium/Safari run the bar from a CSS scroll timeline (no JavaScript at all while scrolling)
+    if (typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: scroll()")) return;
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -59,7 +61,7 @@ export function PointerFx() {
     <div
       ref={bar}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-[2px] origin-left bg-primary"
+      className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[55] h-[2px] origin-left bg-primary"
       style={{ transform: "scaleX(0)" }}
     />
   );

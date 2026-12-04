@@ -121,6 +121,18 @@
   html.lenis {
     scroll-behavior: auto;
   }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
 
   section[id] {
     scroll-margin-top: 4.5rem;
@@ -296,6 +308,57 @@
 
   &:active {
     transform: scale(0.97);
+  }
+}
+
+/* Scroll progress bar: driven by the browser's scroll timeline where supported */
+.scroll-progress {
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Scrollbar in the site's colours: paper track, brown thumb that warms to orange on hover.
+   Chrome/Edge/Safari use the pseudo-elements; Firefox (no ::-webkit-scrollbar) gets the standard properties. */
+html {
+  background-color: var(--background);
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+  border-left: 1px solid var(--border);
+}
+::-webkit-scrollbar-thumb {
+  background-color: oklch(0.594 0.049 60 / 0.55);
+  background-clip: padding-box;
+  border: 3px solid var(--background);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: oklch(0.52 0.2 34);
+}
+::-webkit-scrollbar-corner {
+  background: var(--background);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.594 0.049 60 / 0.6) var(--background);
   }
 }
 

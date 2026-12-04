@@ -321,6 +321,12 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
       const frame = (now: number) => {
         raf = 0;
         if (disposed || !inView || document.hidden) return;
+        // the page is gliding: leave the main thread to the scroll, draw again when it settles
+        if (document.documentElement.classList.contains("lenis-scrolling")) {
+          last = now;
+          raf = requestAnimationFrame(frame);
+          return;
+        }
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         const t = (now - t0) / 1000;

@@ -58,3 +58,4 @@
 - **Keep internal notes off the site.** Floors (e.g. voice priced at 3x call cost), who to target, and upsell tactics are strategy, not copy. Homepage previews are described as "for selected businesses", not "your best leads".
 - [ ] Add a case study or proof for the Clinic Patient Funnel (healthcare ads) before claiming experience in it
 - [ ] Confirm the Get Found tier: it says "one-time" while Book-Ready includes a $49–99/month hosting fee
+- **Scroll feel is measured, not guessed.** Lenis is set to a 0.9 s ease-out-quart (half of a wheel tick in ~130 ms; the old 1.15 s cubic needed ~230 ms). Don't add full-width `backdrop-blur` on fixed elements (it re-blurs every scroll frame), and give any new inner scroller `data-lenis-prevent` so the wheel scrolls it and not the page behind.

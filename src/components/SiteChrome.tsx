@@ -85,7 +85,7 @@ export function SiteNav() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
         scrolled || open
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          ? "border-b border-border bg-background/95"
           : "border-b border-transparent bg-transparent",
       )}
     >
@@ -156,6 +156,7 @@ export function SiteNav() {
       {open && (
         <nav
           aria-label="Mobile sections"
+          data-lenis-prevent
           className="flex max-h-[calc(100svh-5rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-border px-[clamp(20px,4vw,56px)] pb-8 pt-4 md:hidden"
         >
           {navLinks.map((l) => (
