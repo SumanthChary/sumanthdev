@@ -328,7 +328,7 @@ function Hero() {
           </div>
         </div>
 
-        <Reveal delay={200}>
+        <Reveal delay={200} className="min-w-0">
           <HeroStage
             chip={
               <div className="group flex items-center gap-3 rounded-full border border-border-strong bg-background/80 py-1.5 pl-1.5 pr-5 shadow-[var(--shadow-float)] backdrop-blur">

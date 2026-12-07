@@ -20,8 +20,16 @@ const cards = projects.map((p) => ({
   title: p.title,
   status: p.status,
   src: (p.hero ?? p.concept?.src) as string,
+  mobileSrc: p.mobileCover,
   concept: !p.hero && !!p.concept,
 }));
+
+/** where a landscape screenshot is cropped when it has to fill a portrait phone card */
+const CROP_FOCUS: Record<string, string> = {
+  "galley-resume": "52% 20%",
+  "legaldeep-ai": "30% 30%",
+  airwrite: "18% 20%",
+};
 
 const CARD_W = 3.2;
 const CARD_H = 1.85;
@@ -110,6 +118,8 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
     if (!wrap || !canvas) return;
     setTouch(window.matchMedia("(hover: none)").matches);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // phones get the swipeable portrait rail instead, so three.js never loads there
+    if (window.matchMedia("(max-width: 639px)").matches) return;
 
     let disposed = false;
     let cleanup = () => {};
@@ -452,90 +462,182 @@ export function HeroStage({ chip }: { chip: ReactNode }) {
   const active = hover !== null ? cards[hover]! : null;
 
   return (
-    <div
-      ref={wrapRef}
-      role="group"
-      aria-label={`Selected work · ${cards.length} case studies`}
-      className="relative h-[390px] w-full select-none sm:h-[520px] lg:h-[600px]"
-    >
-      {/* static stack: server render, reduced motion, no WebGL, and the first paint before three loads */}
+    <>
+      <MobileDeck chip={chip} />
       <div
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-0 grid place-items-center transition-opacity duration-700",
-          ready ? "opacity-0" : "opacity-100",
-        )}
+        ref={wrapRef}
+        role="group"
+        aria-label={`Selected work · ${cards.length} case studies`}
+        className="relative hidden h-[520px] w-full select-none sm:block lg:h-[600px]"
       >
-        <div className="relative aspect-[16/10] w-[74%] max-w-[470px] -translate-y-3">
-          {cards
-            .slice(0, 3)
-            .reverse()
-            .map((c, i) => (
-              <img
+        {/* static stack: server render, reduced motion, no WebGL, and the first paint before three loads */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 grid place-items-center transition-opacity duration-700",
+            ready ? "opacity-0" : "opacity-100",
+          )}
+        >
+          <div className="relative aspect-[16/10] w-[74%] max-w-[470px] -translate-y-3">
+            {cards
+              .slice(0, 3)
+              .reverse()
+              .map((c, i) => (
+                <img
+                  key={c.slug}
+                  src={c.src}
+                  alt=""
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full rounded-xl border border-border-strong object-cover object-top shadow-[var(--shadow-float)]"
+                  style={{ transform: `translate(${(2 - i) * 24}px, ${(i - 2) * 22}px)` }}
+                />
+              ))}
+          </div>
+        </div>
+
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 h-full w-full transition-opacity duration-700",
+            ready ? "opacity-100" : "opacity-0",
+          )}
+        />
+
+        {/* label, follows whatever card is lifted */}
+        <div className="pointer-events-none absolute left-0 top-0 max-w-[80%]">
+          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
+            {active
+              ? `${active.index} · ${active.status}${active.concept ? " · concept" : ""}`
+              : touch
+                ? "Tap a card to open it"
+                : "Hover a card · click to open"}
+          </p>
+          <p
+            key={active?.slug ?? "idle"}
+            className="animate-fade-rise mt-2 font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-none text-foreground"
+          >
+            {active ? active.title : "Selected work"}
+          </p>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+          <div className="pointer-events-auto">{chip}</div>
+          <nav aria-label="Case studies" className="pointer-events-auto flex gap-1.5">
+            {cards.map((c, i) => (
+              <Link
                 key={c.slug}
-                src={c.src}
-                alt=""
-                decoding="async"
-                className="absolute inset-0 h-full w-full rounded-xl border border-border-strong object-cover object-top shadow-[var(--shadow-float)]"
-                style={{ transform: `translate(${(2 - i) * 24}px, ${(i - 2) * 22}px)` }}
-              />
+                to="/work/$slug"
+                params={{ slug: c.slug }}
+                aria-label={`${c.title} case study`}
+                onMouseEnter={() => {
+                  fromCanvas.current = false;
+                  setHover(i);
+                }}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover(i)}
+                onBlur={() => setHover(null)}
+                className={cn(
+                  "grid size-10 place-items-center rounded-full border sm:size-9 font-mono text-[0.62rem] tracking-[0.04em] transition-all duration-300 ease-[var(--ease-out-soft)]",
+                  hover === i
+                    ? "-translate-y-0.5 border-foreground bg-foreground text-background"
+                    : "border-border-strong bg-background/70 text-brown backdrop-blur hover:border-primary hover:text-primary",
+                )}
+              >
+                {c.index}
+              </Link>
             ))}
+          </nav>
         </div>
       </div>
+    </>
+  );
+}
 
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-0 h-full w-full transition-opacity duration-700",
-          ready ? "opacity-100" : "opacity-0",
-        )}
-      />
+/**
+ * Phones: a swipeable rail of portrait, phone-format cards. The desktop deck is a wide
+ * perspective scene that shrinks to unreadable on a 390px screen, so it never renders here.
+ */
+function MobileDeck({ chip }: { chip: ReactNode }) {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
 
-      {/* label, follows whatever card is lifted */}
-      <div className="pointer-events-none absolute left-0 top-0 max-w-[80%]">
-        <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-          {active
-            ? `${active.index} · ${active.status}${active.concept ? " · concept" : ""}`
-            : touch
-              ? "Tap a card to open it"
-              : "Hover a card · click to open"}
-        </p>
-        <p
-          key={active?.slug ?? "idle"}
-          className="animate-fade-rise mt-2 font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-none text-foreground"
-        >
-          {active ? active.title : "Selected work"}
+  const onScroll = () => {
+    const el = railRef.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    if (!card) return;
+    const step = card.offsetWidth + 14;
+    setPage(Math.max(0, Math.min(cards.length - 1, Math.round(el.scrollLeft / step))));
+  };
+
+  return (
+    <div
+      className="sm:hidden"
+      role="group"
+      aria-label={`Selected work · ${cards.length} case studies`}
+    >
+      <div className="mb-4 flex items-end justify-between gap-4">
+        <div>
+          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
+            {cards[page]!.index} · {cards[page]!.status}
+          </p>
+          <p
+            key={cards[page]!.slug}
+            className="animate-fade-rise mt-2 font-serif text-[1.7rem] leading-none text-foreground"
+          >
+            {cards[page]!.title}
+          </p>
+        </div>
+        <p className="m-0 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-brown-soft">
+          Swipe →
         </p>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+      <div
+        ref={railRef}
+        onScroll={onScroll}
+        className="-mx-[var(--gutter,1.25rem)] flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-[var(--gutter,1.25rem)] pb-5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ scrollPaddingInline: "var(--gutter, 1.25rem)" }}
+      >
+        {cards.map((c, i) => (
+          <Link
+            key={c.slug}
+            to="/work/$slug"
+            params={{ slug: c.slug }}
+            aria-label={`${c.title} case study`}
+            className="group relative block aspect-[9/17] w-[68vw] max-w-[290px] shrink-0 snap-start overflow-hidden rounded-[30px] border-[5px] border-foreground bg-card shadow-[var(--shadow-float)]"
+          >
+            <img
+              src={c.mobileSrc ?? c.src}
+              alt={`${c.title} preview`}
+              loading={i < 2 ? "eager" : "lazy"}
+              decoding="async"
+              draggable={false}
+              className="h-full w-full object-cover"
+              style={{ objectPosition: c.mobileSrc ? "50% 0%" : (CROP_FOCUS[c.slug] ?? "0% 0%") }}
+            />
+            <span className="absolute left-1/2 top-1.5 h-1.5 w-14 -translate-x-1/2 rounded-full bg-foreground/90" />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/80 to-transparent px-4 pb-4 pt-12 font-mono text-[0.62rem] uppercase tracking-[0.08em] text-background">
+              Open case study ↗
+            </span>
+          </Link>
+        ))}
+      </div>
+
+      <div className="mt-1 flex items-center justify-between gap-4">
         <div className="pointer-events-auto">{chip}</div>
-        <nav aria-label="Case studies" className="pointer-events-auto flex gap-1.5">
+        <div className="flex gap-1.5" aria-hidden="true">
           {cards.map((c, i) => (
-            <Link
+            <span
               key={c.slug}
-              to="/work/$slug"
-              params={{ slug: c.slug }}
-              aria-label={`${c.title} case study`}
-              onMouseEnter={() => {
-                fromCanvas.current = false;
-                setHover(i);
-              }}
-              onMouseLeave={() => setHover(null)}
-              onFocus={() => setHover(i)}
-              onBlur={() => setHover(null)}
               className={cn(
-                "grid size-10 place-items-center rounded-full border sm:size-9 font-mono text-[0.62rem] tracking-[0.04em] transition-all duration-300 ease-[var(--ease-out-soft)]",
-                hover === i
-                  ? "-translate-y-0.5 border-foreground bg-foreground text-background"
-                  : "border-border-strong bg-background/70 text-brown backdrop-blur hover:border-primary hover:text-primary",
+                "h-1.5 rounded-full transition-all duration-300",
+                i === page ? "w-5 bg-primary" : "w-1.5 bg-border-strong",
               )}
-            >
-              {c.index}
-            </Link>
+            />
           ))}
-        </nav>
+        </div>
       </div>
     </div>
   );

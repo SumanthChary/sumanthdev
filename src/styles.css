@@ -148,8 +148,9 @@
 
 @utility wrap {
   max-width: 1200px;
+  --gutter: clamp(20px, 4vw, 56px);
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 56px);
+  padding-inline: var(--gutter);
 }
 
 /* pastel gradient washes, applied as background-image utilities */

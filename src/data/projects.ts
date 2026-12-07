@@ -107,6 +107,8 @@ export type Project = {
   features?: { title: string; note: string }[];
   /** an interactive, code-built demo shown in the case study */
   demo?: "smoothing";
+  /** portrait, phone-format image used on small screens (hero rail); falls back to a crop of `hero` */
+  mobileCover?: string;
   /** one line under the hero image, e.g. what exactly the screenshot shows */
   heroCaption?: string;
   /** "phones": portrait app screenshots shown at natural size on a device stage */
@@ -250,6 +252,7 @@ export const projects: Project[] = [
       separate: vastrikaNotIncluded,
     },
     hero: vastrikaHome,
+    mobileCover: vastrikaProduct,
     gallery: [
       {
         label: "Product page · Rosewood Rose Kanchipuram",
@@ -438,6 +441,7 @@ export const projects: Project[] = [
     result: "Growing with early users. The estimate flow is live and iterating.",
     quote: "A price is only useful if the person reading it believes where it came from.",
     hero: flipscanHero,
+    mobileCover: flipscanSplash,
     galleryLayout: "phones",
     gallery: [
       { label: "Welcome screen", size: "Scan sneakers. Get instant results.", src: flipscanSplash },
