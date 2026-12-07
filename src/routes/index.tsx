@@ -23,6 +23,9 @@ import { LuffyPet } from "@/components/LuffyPet";
 import { PhoneWall } from "@/components/PhoneWall";
 import { NotSection } from "@/components/NotSection";
 import { Pill } from "@/components/Pill";
+import { FounderNote } from "@/components/FounderNote";
+import { VoiceMatchDemo } from "@/components/playground/VoiceMatchDemo";
+import { ClauseRiskDemo } from "@/components/playground/ClauseRiskDemo";
 
 const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
@@ -757,23 +760,46 @@ function ClientWork() {
 /** The "touch it" moment: a live piece of AirWrite's engine, right on the home page. */
 function Playground() {
   return (
-    <section id="playground" className="border-t border-border-strong py-[clamp(64px,9vw,100px)]">
+    <section id="playground" className="border-t border-border-strong py-[clamp(64px,9vw,110px)]">
       <div className="wrap">
-        <SmoothingDemo />
-        <Reveal className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <p className="m-0 max-w-[60ch] text-[0.95rem] leading-relaxed text-brown">
-            This is the heart of <span className="text-foreground">AirWrite</span>, a drawing app
-            you control by pointing at your webcam. Same filter, same numbers, running in your
-            browser.
+        <Reveal>
+          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
+            Playground
           </p>
-          <Link
-            to="/work/$slug"
-            params={{ slug: "airwrite" }}
-            className="tap-area border-b border-border-strong pb-1 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-foreground transition-colors hover:border-primary hover:text-primary"
-          >
-            See how AirWrite works →
-          </Link>
+          <h2 className="mt-5 text-[clamp(2.6rem,7vw,5rem)] leading-[1.04] tracking-[-0.025em]">
+            Don't read about it. <Pill emoji="👆">Touch it.</Pill>
+          </h2>
+          <p className="mb-0 mt-5 max-w-[44ch] text-[1.05rem] leading-relaxed text-brown">
+            Small versions of real products, running right here. No video, no sign-up. Poke them.
+          </p>
         </Reveal>
+
+        <div className="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-[1.1fr_1fr]">
+          <Reveal className="h-full">
+            <VoiceMatchDemo />
+          </Reveal>
+          <Reveal className="h-full" delay={90}>
+            <ClauseRiskDemo />
+          </Reveal>
+        </div>
+
+        <div className="mt-14">
+          <SmoothingDemo />
+          <Reveal className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p className="m-0 max-w-[60ch] text-[0.95rem] leading-relaxed text-brown">
+              This is the heart of <span className="text-foreground">AirWrite</span>, a drawing app
+              you control by pointing at your webcam. Same filter, same numbers, running in your
+              browser.
+            </p>
+            <Link
+              to="/work/$slug"
+              params={{ slug: "airwrite" }}
+              className="tap-area border-b border-border-strong pb-1 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              See how AirWrite works →
+            </Link>
+          </Reveal>
+        </div>
         <PlayShelf />
       </div>
     </section>
@@ -791,45 +817,14 @@ function About() {
   return (
     <section id="about" className="border-t border-border-strong py-[clamp(80px,10vw,130px)]">
       <div className="wrap">
-        <Reveal className="mx-auto max-w-[760px]">
-          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            Why I build
+        <Reveal>
+          <p className="mono-label mb-6 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
+            A note from the builder
           </p>
-          <p className="mb-0 mt-6 font-serif text-[clamp(2rem,4.6vw,3.4rem)] italic leading-[1.12] text-foreground">
-            “I'd rather ship something real than plan something perfect.”
-          </p>
-          <div className="mt-8 flex items-center gap-4">
-            <FaceBadge className="size-12 shrink-0" />
-            <p className="m-0 text-[1.05rem] leading-[1.75] text-brown">
-              I'm Sumanth, 19, an indie hacker. I build products end to end: design the interface,
-              wire up the backend, connect payments, then find the people who'll use them. LegalDeep
-              AI sold. PostPro AI and Galley Resume are live. Client work gets the same habits.
-            </p>
-          </div>
         </Reveal>
+        <FounderNote />
 
-        <Reveal
-          className="mx-auto mt-12 grid max-w-[760px] gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3"
-          delay={80}
-        >
-          {[
-            ["Ship the real thing", "A live link early, not a Figma file at the end."],
-            ["Own the whole pipeline", "Design, code, payments and launch, end to end."],
-            ["Be checkable", "Live products, public code, a sale on the record."],
-          ].map(([t, d], i) => (
-            <div key={t} className="bg-background p-6">
-              <span className="font-mono text-[0.62rem] tracking-[0.14em] text-primary">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="mt-2 block font-serif text-[1.3rem] leading-tight text-foreground">
-                {t}
-              </span>
-              <span className="mt-1.5 block text-[0.9rem] leading-snug text-brown">{d}</span>
-            </div>
-          ))}
-        </Reveal>
-
-        <Reveal className="mx-auto mt-8 max-w-[760px]" delay={140}>
+        <Reveal className="mt-10" delay={80}>
           <p className="mono-label mb-3 text-brown-soft">Recognition</p>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             {achievements.map((a) => (

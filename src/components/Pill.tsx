@@ -10,6 +10,7 @@ const tones = {
   ink: "border-black bg-gradient-to-b from-[oklch(0.27_0.015_55)] to-foreground text-background shadow-[0_0.08em_0.25em_-0.05em_oklch(0_0_0/0.45)]",
   danger:
     "border-primary/50 bg-gradient-to-b from-[oklch(0.3_0.06_35)] to-[oklch(0.23_0.05_35)] text-[oklch(0.78_0.14_45)] shadow-[0_0_1em_-0.2em_oklch(0.618_0.203_34/0.6)]",
+  glass: "border-background/20 bg-background/10 text-background not-italic shadow-none",
 } as const;
 
 export function Pill({
