@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { projects } from "@/data/projects";
 import face from "@/assets/media/sumanth-face.webp";
 import { Pill } from "@/components/Pill";
+import { useGithub } from "@/components/github/useGithub";
 
 export const RESUME_URL = "/Sumanth-Chary-Resume.pdf";
 export const EMAIL = "sumanthcharyy@gmail.com";
@@ -260,6 +261,9 @@ export function SiteFooter() {
   const link =
     "inline-flex py-1.5 text-[0.92rem] text-on-dark-muted transition-colors hover:text-primary";
   const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+  // every public repo that is not a fork, rounded down to a multiple of 5 so "N+" is always true
+  const repoCount = useGithub().repos.filter((r) => !r.fork).length;
+  const moreRepos = Math.max(5, Math.floor(repoCount / 5) * 5);
   return (
     <footer className="relative overflow-hidden bg-foreground text-on-dark">
       <div className="wrap pt-[clamp(52px,7vw,88px)]">
@@ -293,6 +297,15 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={`https://${GITHUB}?tab=repositories`}
+                    {...ext}
+                    className={`${link} text-primary hover:text-on-dark`}
+                  >
+                    More {moreRepos}+ on GitHub ↗
+                  </a>
+                </li>
               </ul>
             </nav>
 
@@ -351,11 +364,6 @@ export function SiteFooter() {
                 <li>
                   <a href={CALENDLY} {...ext} className={link}>
                     Book a call ↗
-                  </a>
-                </li>
-                <li>
-                  <a href="/llms.txt" className={link}>
-                    llms.txt
                   </a>
                 </li>
               </ul>

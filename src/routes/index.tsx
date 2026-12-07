@@ -366,7 +366,7 @@ function Receipts() {
       label: "Live product",
       title: "PostPro AI",
       note: "Voice-matching LinkedIn writer, running in production.",
-      cta: "postproai.app ↗",
+      cta: "postproai.app",
       href: getProject("postpro-ai")?.liveUrl,
       live: true,
     },
@@ -374,7 +374,7 @@ function Receipts() {
       label: "Live client store",
       title: "Sri Vastrika",
       note: "Custom storefront for a real label, taking real orders.",
-      cta: "srivastrika.store ↗",
+      cta: "srivastrika.store",
       href: getProject("sri-vastrika")?.liveUrl,
       live: true,
     },
@@ -382,7 +382,7 @@ function Receipts() {
       label: "Open source",
       title: "Open source",
       note: "Claude skills, browser games and experiments, all readable.",
-      cta: "github.com/SumanthChary ↗",
+      cta: "github.com/SumanthChary",
       href: GITHUB_URL,
       live: true,
     },
@@ -400,35 +400,51 @@ function Receipts() {
     "mt-4 inline-block w-fit border-b border-border-strong pb-1 font-mono text-[0.66rem] uppercase tracking-[0.05em] text-foreground transition-colors group-hover:border-primary group-hover:text-primary";
 
   return (
-    <section aria-label="Proof you can check" className="border-y border-border">
+    <section aria-label="Proof you can check" className="pb-0 pt-[clamp(36px,5vw,64px)]">
       <div className="wrap">
-        <p className="mono-label flex items-center gap-2.5 pb-1 pt-6 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-          Receipts · I'd rather be verified than believed
-        </p>
-        <ul className="m-0 grid list-none p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((it) => (
-            <li
-              key={it.title}
-              className="border-b border-border last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0"
-            >
-              {(() => {
-                const inner = (
-                  <>
-                    <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-brown-soft">
-                      <Dot live={it.live} />
-                      {it.label}
-                    </span>
-                    <span className="mt-3 block font-serif text-[1.55rem] leading-tight text-foreground transition-colors group-hover:text-primary">
-                      {it.title}
-                    </span>
-                    <span className="mt-2 block flex-1 text-[0.88rem] leading-snug text-brown">
-                      {it.note}
-                    </span>
-                    <span className={linkClass}>{it.cta}</span>
-                  </>
-                );
-                const cls = "glow-card group flex h-full flex-col px-1 py-6 sm:px-6 sm:first:pl-1";
-                return it.to ? (
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <p className="mono-label m-0 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
+            Receipts
+          </p>
+          <p className="m-0 font-serif text-[1.25rem] italic text-brown">
+            I'd rather be verified than believed.
+          </p>
+        </div>
+        <ul className="m-0 grid list-none overflow-hidden rounded-[20px] border border-border-strong bg-card/50 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((it) => {
+            const inner = (
+              <>
+                <span className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-brown-soft">
+                    <Dot live={it.live} />
+                    {it.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-[0.9rem] text-brown-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                  >
+                    ↗
+                  </span>
+                </span>
+                <span className="mt-5 block font-serif text-[1.7rem] leading-none text-foreground">
+                  {it.title}
+                </span>
+                <span className="mt-3 block flex-1 text-[0.9rem] leading-snug text-brown">
+                  {it.note}
+                </span>
+                <span className="mt-6 block font-mono text-[0.64rem] uppercase tracking-[0.06em] text-foreground transition-colors group-hover:text-primary">
+                  {it.cta}
+                </span>
+              </>
+            );
+            const cls =
+              "group flex h-full flex-col p-6 transition-colors duration-300 hover:bg-background/70";
+            return (
+              <li
+                key={it.title}
+                className="border-b border-border-strong last:border-b-0 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0"
+              >
+                {it.to ? (
                   <Link
                     to="/work/$slug"
                     params={{ slug: it.to }}
@@ -441,10 +457,10 @@ function Receipts() {
                   <a href={it.href} target="_blank" rel="noopener noreferrer" className={cls}>
                     {inner}
                   </a>
-                );
-              })()}
-            </li>
-          ))}
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

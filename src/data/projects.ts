@@ -6,6 +6,7 @@ import postproOutput from "@/assets/media/postpro-output.webp";
 import vastrikaHome from "@/assets/media/vastrika-home.webp";
 import vastrikaArrivals from "@/assets/media/vastrika-arrivals.webp";
 import vastrikaProduct from "@/assets/media/vastrika-product.webp";
+import vastrikaMobile from "@/assets/media/vastrika-mobile.webp";
 import vastrikaLogo from "@/assets/media/vastrika-logo.webp";
 import flipscanHero from "@/assets/media/flipscan-hero.webp";
 import flipscanScan from "@/assets/media/flipscan-scan.webp";
@@ -255,7 +256,7 @@ export const projects: Project[] = [
       separate: vastrikaNotIncluded,
     },
     hero: vastrikaHome,
-    mobileCover: vastrikaProduct,
+    mobileCover: vastrikaMobile,
     gallery: [
       {
         label: "Product page · Rosewood Rose Kanchipuram",
