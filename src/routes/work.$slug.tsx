@@ -453,9 +453,9 @@ function CaseStudy() {
 
         <Reveal className="mb-16 flex flex-col gap-5 rounded-xl border border-primary/40 bg-frame/60 p-6 sm:mb-24 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div className="max-w-[48ch]">
-            <p className="mono-label m-0 text-primary">Want something like this?</p>
+            <p className="mono-label m-0 text-primary">Building something like this?</p>
             <p className="m-0 mt-2.5 font-serif text-[clamp(1.4rem,2.6vw,1.8rem)] leading-snug text-foreground">
-              A free Leak Report first. Then a fixed price, written down before we start.
+              Tell me about it. I reply within a day.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

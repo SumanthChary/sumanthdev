@@ -4,8 +4,6 @@ import { ContactSection, SiteFooter, SiteNav } from "@/components/SiteChrome";
 import { LuffyPet } from "@/components/LuffyPet";
 import { getVisitorCountry } from "@/lib/country.functions";
 import { SITE_URL } from "@/lib/site-url";
-import { offers } from "@/data/site";
-import { startingAmount } from "@/lib/currency";
 
 const SITE = SITE_URL;
 const TITLE = "Websites & AI receptionists for local businesses · Sumanth Chary";
@@ -25,38 +23,9 @@ export const Route = createFileRoute("/services")({
       { property: "og:image", content: `${SITE}/og-cover.jpg` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@SumanthChary07" },
-      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "canonical", href: `${SITE}/services` }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: "Sumanth Chary · websites and AI front desks for local businesses",
-          url: `${SITE}/services`,
-          description: DESCRIPTION,
-          areaServed: ["US", "IN", "GB", "AE"],
-          provider: { "@type": "Person", "@id": `${SITE}/#person`, name: "Sumanth Chary" },
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "Fixed-price services",
-            itemListElement: offers.map((o) => ({
-              "@type": "Offer",
-              itemOffered: { "@type": "Service", name: o.name, description: o.tagline },
-              priceSpecification: (["USD", "INR"] as const)
-                .filter((cur) => startingAmount(o, cur) > 0)
-                .map((cur) => ({
-                  "@type": "PriceSpecification",
-                  minPrice: startingAmount(o, cur),
-                  priceCurrency: cur,
-                })),
-            })),
-          },
-        }),
-      },
-    ],
   }),
   component: Services,
 });

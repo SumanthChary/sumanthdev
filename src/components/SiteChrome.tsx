@@ -26,11 +26,9 @@ export const PEERLIST = "peerlist.io/sumanthdev";
 
 const navLinks = [
   { href: "/#work", label: "Work" },
-  { href: "/#client-work", label: "Clients" },
   { href: "/#playground", label: "Play" },
   { href: "/#lab", label: "GitHub" },
   { href: "/#about", label: "About" },
-  { href: "/services", label: "Services" },
 ];
 
 /** Tracks which home-page section is under the header so the nav can highlight it. */
@@ -127,7 +125,7 @@ export function SiteNav() {
             href="/#contact"
             className="rounded-full bg-foreground px-[18px] py-2.5 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-background transition-colors duration-300 hover:bg-primary"
           >
-            Start a project
+            Say hello
           </a>
         </div>
         <button
@@ -175,7 +173,7 @@ export function SiteNav() {
               onClick={() => setOpen(false)}
               className="rounded-full bg-foreground px-6 py-4 text-center font-mono text-[0.74rem] uppercase tracking-[0.05em] text-background"
             >
-              Start a project
+              Say hello
             </a>
           </div>
         </nav>
@@ -196,7 +194,7 @@ export function ContactSection() {
           Get in touch
         </p>
         <h2 className="mb-9 max-w-[15ch] text-[clamp(2.1rem,6vw,4.4rem)] leading-[1.08] text-on-dark">
-          Have something worth shipping?
+          Like what you see? Say hello.
         </h2>
         <p className="mb-8 max-w-[46ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
           Tell me what you want built. Grab a 30-minute call on my calendar, or message me. I reply

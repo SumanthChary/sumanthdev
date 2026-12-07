@@ -75,3 +75,8 @@
 - [ ] Verify the site in Google Search Console and Bing Webmaster Tools, submit /sitemap.xml
 - [ ] Link the site from: GitHub profile + every repo's homepage field, X bio, LinkedIn, Peerlist, the Galley Resume / PostPro footers ("Built by Sumanth Chary"), each Claude skill's README
 - [x] One canonical address (SITE_URL), generated sitemap / robots / llms.txt, per-page titles and descriptions, h1 with name + role, Person / ItemList / Article / WebApplication / ProfessionalService structured data
+
+## Portfolio, not storefront (decision)
+- No prices, packages or service pitches on the portfolio. Pricing anchors you as a vendor and invites comparison; the work should make people ask. Scope and price are agreed in conversation
+- /services still exists but is **unlisted**: not in the nav, sitemap, palette or search (noindex, robots-disallowed). Use it only as a link inside cold outreach to local businesses (e.g. with pitch-pack)
+- Home ends with a single quiet contact section; FAQ, "how it works" and "work with me" were removed

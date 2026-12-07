@@ -12,12 +12,9 @@ import {
   whatsappLink,
 } from "@/components/SiteChrome";
 import { getProject, projects } from "@/data/projects";
-import { AVAILABILITY, faqs, offers } from "@/data/site";
+import { AVAILABILITY } from "@/data/site";
 import { BuiltInPublic } from "@/components/github/BuiltInPublic";
 import { SmoothingDemo } from "@/components/SmoothingDemo";
-import { WorkWithMe } from "@/components/WorkWithMe";
-import { formatMoney, startingAmount } from "@/lib/currency";
-import { getVisitorCountry } from "@/lib/country.functions";
 import { GITHUB_URL } from "@/data/github";
 import { SITE_URL } from "@/lib/site-url";
 import { OpenSource, PlayShelf } from "@/components/Shelves";
@@ -32,9 +29,6 @@ const DESCRIPTION =
   "Indie hacker and AI product builder. I design, build and ship AI products and MVPs end to end. Sold LegalDeep AI; PostPro AI and Galley Resume are live.";
 
 export const Route = createFileRoute("/")({
-  // runs on the server for the first request, so the pricing renders in the right currency
-  loader: () => getVisitorCountry(),
-  staleTime: Infinity,
   head: () => ({
     meta: [
       { title: TITLE },
@@ -125,39 +119,6 @@ export const Route = createFileRoute("/")({
               publisher: { "@id": `${SITE}/#person` },
             },
             {
-              "@type": "ProfessionalService",
-              "@id": `${SITE}/#service`,
-              name: "Sumanth Chary · web & AI product studio (solo)",
-              url: `${SITE}/`,
-              provider: { "@id": `${SITE}/#person` },
-              areaServed: ["IN", "US"],
-              priceRange: `From ${formatMoney(startingAmount(offers[0]!, "USD"), "USD")} / ${formatMoney(startingAmount(offers[0]!, "INR"), "INR")}`,
-              hasOfferCatalog: {
-                "@type": "OfferCatalog",
-                name: "Fixed-price offers",
-                itemListElement: offers.map((o) => ({
-                  "@type": "Offer",
-                  itemOffered: { "@type": "Service", name: o.name, description: o.tagline },
-                  priceSpecification: (["INR", "USD"] as const)
-                    .filter((cur) => startingAmount(o, cur) > 0)
-                    .map((cur) => ({
-                      "@type": "PriceSpecification",
-                      minPrice: startingAmount(o, cur),
-                      priceCurrency: cur,
-                    })),
-                })),
-              },
-            },
-            {
-              "@type": "FAQPage",
-              "@id": `${SITE}/#faq`,
-              mainEntity: faqs.map(([q, a]) => ({
-                "@type": "Question",
-                name: q,
-                acceptedAnswer: { "@type": "Answer", text: a },
-              })),
-            },
-            {
               "@type": "ItemList",
               "@id": `${SITE}/#work`,
               name: "Selected work by Sumanth Chary",
@@ -215,7 +176,6 @@ function FaceBadge({ className }: { className?: string }) {
 }
 
 function Home() {
-  const { country } = Route.useLoaderData();
   return (
     <>
       <SiteNav />
@@ -228,9 +188,6 @@ function Home() {
         <OpenSource />
         <BuiltInPublic />
         <About />
-        <Process />
-        <WorkWithMe country={country} />
-        <Faq />
         <ContactSection />
       </main>
 
@@ -360,7 +317,7 @@ function Hero() {
             style={{ animationDelay: "0.62s" }}
           >
             <MagneticLink href="#contact" className="btn-shine">
-              Start a project
+              Say hello
             </MagneticLink>
             <a
               href="#work"
@@ -488,53 +445,6 @@ function Receipts() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-const steps = [
-  [
-    "01",
-    "A free Leak Report",
-    "One page: what I saw on your site or listing, why it costs you customers, and the exact fix steps, in 24 hours.",
-  ],
-  ["02", "Fixed scope & price", "Written down before anything starts. No hourly surprises."],
-  [
-    "03",
-    "See it, then go live",
-    "50% to start, 50% at go-live. You see the work before the second payment.",
-  ],
-  [
-    "04",
-    "Month-to-month after",
-    "Care and automation plans are month-to-month. Cancel any time and keep your site, domain and data.",
-  ],
-];
-
-function Process() {
-  return (
-    <section id="process" className="border-t border-border-strong py-[clamp(64px,9vw,100px)]">
-      <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <Reveal>
-          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            How it works
-          </p>
-          <h2 className="mt-3.5 text-[clamp(1.9rem,4vw,2.8rem)]">Four steps. One person.</h2>
-        </Reveal>
-        <Reveal delay={100}>
-          <ol className="m-0 grid list-none gap-x-8 gap-y-7 p-0 sm:grid-cols-2">
-            {steps.map(([n, t, d]) => (
-              <li key={n} className="flex gap-3.5 border-t border-border-strong pt-4">
-                <span className="font-mono text-[0.7rem] text-primary">{n}</span>
-                <span>
-                  <span className="block text-[1.05rem] text-foreground">{t}</span>
-                  <span className="mt-1 block text-[0.88rem] leading-snug text-brown">{d}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
       </div>
     </section>
   );
@@ -919,43 +829,6 @@ function About() {
               </li>
             ))}
           </ul>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Faq() {
-  return (
-    <section id="faq" className="border-t border-border-strong py-[clamp(64px,9vw,110px)]">
-      <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <Reveal>
-          <p className="mono-label flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-            Before you message
-          </p>
-          <h2 className="mt-3.5 text-[clamp(1.9rem,4vw,2.6rem)]">The honest answers</h2>
-          <div className="mt-6 flex items-center gap-3">
-            <FaceBadge className="size-11" />
-            <p className="m-0 text-[0.9rem] leading-snug text-brown">
-              Still unsure? Ask me the awkward question directly.
-            </p>
-          </div>
-        </Reveal>
-        <Reveal className="border-t border-border-strong" delay={100}>
-          {faqs.map(([q, a]) => (
-            <details key={q} className="group border-b border-border py-5">
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-[1.05rem] leading-snug text-foreground transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
-                {q}
-                <span
-                  aria-hidden="true"
-                  className="mt-1 shrink-0 font-mono text-primary transition-transform duration-300 group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="m-0 mt-3 max-w-[62ch] text-[0.94rem] leading-relaxed text-brown">{a}</p>
-            </details>
-          ))}
         </Reveal>
       </div>
     </section>

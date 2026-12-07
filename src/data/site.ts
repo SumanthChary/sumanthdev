@@ -6,7 +6,7 @@
 /** Flip `open` to false and the site stops saying you're taking projects. */
 export const AVAILABILITY = {
   open: true,
-  label: "Open for new projects",
+  label: "Open to new projects",
   note: "replies within a day",
 };
 

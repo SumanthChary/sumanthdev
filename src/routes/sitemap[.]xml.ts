@@ -9,7 +9,6 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: () => {
         const urls = [
           { loc: `${SITE_URL}/`, priority: "1.0", freq: "weekly" },
-          { loc: `${SITE_URL}/services`, priority: "0.8", freq: "monthly" },
           ...projects.map((p) => ({
             loc: `${SITE_URL}/work/${p.slug}`,
             priority: "0.8",

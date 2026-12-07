@@ -16,10 +16,8 @@ const sections = [
   ["work", "Work"],
   ["client-work", "Client work"],
   ["lab", "GitHub · every repo and commit day"],
-  ["process", "How it works"],
   ["about", "About"],
   ["playground", "Playground · try the smoothing"],
-  ["faq", "FAQ"],
   ["contact", "Contact"],
 ] as const;
 
@@ -90,9 +88,6 @@ export function CommandPalette() {
             }
           >
             {copied ? "Email copied ✓" : `Copy email · ${EMAIL}`}
-          </CommandItem>
-          <CommandItem onSelect={() => run(() => navigate({ to: "/services" }))}>
-            Services & prices for local businesses
           </CommandItem>
           <CommandItem onSelect={() => run(() => window.location.assign(RESUME_URL))}>
             Download resume
