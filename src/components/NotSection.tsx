@@ -59,14 +59,14 @@ const cards = [
     body: "Built from scratch in code, and the source is public on GitHub. You can read every line.",
   },
   {
-    emoji: "🏢",
-    title: "Not an agency.",
-    body: "One person. No account manager and no handoffs. Whoever you message is who builds it.",
+    emoji: "🖼️",
+    title: "Not a mockup.",
+    body: "Real products you can open and try. Anything that is only a concept says so.",
   },
   {
     emoji: "🎬",
     title: "Not a hype reel.",
-    body: "Real products you can open and try. Anything that is only a concept says so.",
+    body: "Live links, public code and a sale on the record. Check any of it yourself.",
   },
 ];
 
@@ -130,7 +130,7 @@ export function NotSection() {
         <Reveal delay={120}>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 border-t border-background/15 pt-8">
             <p className="m-0 font-serif text-[clamp(1.5rem,3vw,1.9rem)] tracking-[-0.01em]">
-              One person. Real products. <em className="text-primary">A real sale.</em>
+              Real products. Real code. <em className="text-primary">A real sale.</em>
             </p>
             <a
               href="#contact"

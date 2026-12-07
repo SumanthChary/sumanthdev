@@ -22,6 +22,7 @@ import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
 import { HeroStage } from "@/components/HeroStage";
 import { NotSection } from "@/components/NotSection";
+import { Pill } from "@/components/Pill";
 
 const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
@@ -147,7 +148,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const heroWords = ["I", "build", "the", "product."];
+const heroWords = ["I", "build", "the"];
 const heroWords2 = ["Then", "I", "make", "it"];
 
 function Dot({ live }: { live: boolean }) {
@@ -261,6 +262,22 @@ function Hero() {
     );
   };
 
+  const pill = (w: string, emoji: string, tone: "warm" | "ink") => {
+    const delay = 0.12 + i * 0.055;
+    i += 1;
+    return (
+      <span
+        key={w}
+        className="animate-fade-rise inline-block align-baseline"
+        style={{ animationDelay: `${delay}s` }}
+      >
+        <Pill emoji={emoji} tone={tone}>
+          {w}
+        </Pill>
+      </span>
+    );
+  };
+
   return (
     <section
       id="top"
@@ -287,9 +304,10 @@ function Hero() {
           </h1>
           <p className="mb-7 mt-5 font-serif text-[clamp(2.5rem,6vw,4.8rem)] leading-[1.06] tracking-[-0.01em] text-foreground">
             {heroWords.map((w) => word(w))}
+            {pill("product.", "🚀", "warm")}
             <br />
             {heroWords2.map((w) => word(w))}
-            {word("sell.", true)}
+            {pill("sell.", "💸", "ink")}
           </p>
           <p
             className="animate-fade-rise mb-9 max-w-[44ch] text-[clamp(1rem,1.5vw,1.12rem)] leading-[1.65] text-brown"
@@ -798,10 +816,7 @@ function About() {
         >
           {[
             ["Ship the real thing", "A live link early, not a Figma file at the end."],
-            [
-              "Own the whole pipeline",
-              "Design, code, payments and launch. One person, no handoffs.",
-            ],
+            ["Own the whole pipeline", "Design, code, payments and launch, end to end."],
             ["Be checkable", "Live products, public code, a sale on the record."],
           ].map(([t, d], i) => (
             <div key={t} className="bg-background p-6">

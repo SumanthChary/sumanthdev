@@ -198,8 +198,7 @@ export function ContactSection() {
         </h2>
         <p className="mb-8 max-w-[46ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
           Tell me what you want built. Grab a 30-minute call on my calendar, or message me. I reply
-          within a day, usually the same evening IST, and you always talk to me, not an agency
-          account manager.
+          within a day, usually the same evening IST, and you always talk to me directly.
         </p>
         <div className="flex flex-col gap-8 border-t border-on-dark-muted/25 pt-8 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

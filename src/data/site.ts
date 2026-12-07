@@ -276,8 +276,8 @@ export const assurances = [
 
 export const faqs: [string, string][] = [
   [
-    "Why one person instead of an agency?",
-    "Because nothing gets lost in translation. The person who hears your idea is the one designing it, coding it, and you can message me directly.",
+    "Who will I be working with?",
+    "Me, directly. Nothing gets lost in translation: the person who hears your idea is the one designing and coding it, and you can message me any time.",
   ],
   [
     "I'm not technical. Is that a problem?",
