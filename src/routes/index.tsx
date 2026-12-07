@@ -20,7 +20,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { OpenSource, PlayShelf } from "@/components/Shelves";
 import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
-import { HeroStage } from "@/components/HeroStage";
+import { PhoneWall } from "@/components/PhoneWall";
 import { NotSection } from "@/components/NotSection";
 import { Pill } from "@/components/Pill";
 
@@ -279,93 +279,91 @@ function Hero() {
   };
 
   return (
-    <section
-      id="top"
-      ref={sectionRef}
-      className="relative flex items-center overflow-hidden pb-12 pt-24 sm:pb-16 sm:pt-28 lg:min-h-[70svh]"
-    >
+    <section id="top" ref={sectionRef} className="relative overflow-hidden pt-24 sm:pt-28">
       {/* ambient light that follows the pointer, cheap: one CSS variable pair, no React state */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(620px circle at var(--mx, 72%) var(--my, 38%), oklch(0.618 0.203 34 / 0.13), transparent 62%)",
+            "radial-gradient(620px circle at var(--mx, 50%) var(--my, 30%), oklch(0.618 0.203 34 / 0.13), transparent 62%)",
         }}
       />
-      <div className="wrap grid w-full items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
-        {/* headline and CTAs come first on every screen, mobile visitors read before they scroll */}
-        <div>
+      <div className="wrap relative text-left sm:text-center">
+        <div className="flex items-center justify-between gap-4">
           <h1
-            className="animate-fade-rise mono-label m-0 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']"
+            className="animate-fade-rise mono-label m-0 flex items-center gap-2.5 text-left text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']"
             style={{ animationDelay: "0.05s" }}
           >
             Sumanth Chary · Indie hacker · Designer · 19
           </h1>
-          <p className="mb-7 mt-5 font-serif text-[clamp(2.5rem,6vw,4.8rem)] leading-[1.06] tracking-[-0.01em] text-foreground">
-            {heroWords.map((w) => word(w))}
-            {pill("product.", "🚀", "warm")}
-            <br />
-            {heroWords2.map((w) => word(w))}
-            {pill("sell.", "💸", "ink")}
-          </p>
-          <p
-            className="animate-fade-rise mb-9 max-w-[44ch] text-[clamp(1rem,1.5vw,1.12rem)] leading-[1.65] text-brown"
-            style={{ animationDelay: "0.5s" }}
-          >
-            I design, build and ship AI products end to end: the interface, the backend, payments
-            and the first users. I built LegalDeep AI and sold it in October 2026. PostPro AI and
-            Galley Resume are live right now.
-          </p>
-          <p
-            className="animate-fade-rise mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-brown"
-            style={{ animationDelay: "0.56s" }}
-          >
-            {AVAILABILITY.open && (
-              <span className="flex items-center gap-2 text-foreground">
-                <span className="size-2 rounded-full bg-primary" />
-                {AVAILABILITY.label}
-              </span>
-            )}
-            <span className="text-brown-soft">
-              {projects.length} shipped · {projects.filter((p) => p.live && p.liveUrl).length} live
-              · 1 sold
+          <div className="hidden items-center gap-2.5 sm:flex">
+            <FaceBadge className="size-7 shrink-0" />
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-brown-soft">
+              <IstClock />
             </span>
-          </p>
-          <div
-            className="animate-fade-rise flex flex-wrap items-center gap-x-8 gap-y-4"
-            style={{ animationDelay: "0.62s" }}
-          >
-            <MagneticLink href="#contact" className="btn-shine">
-              Say hello
-            </MagneticLink>
-            <a
-              href="#work"
-              className="tap-area border-b border-border-strong pb-1 font-mono text-[0.78rem] uppercase tracking-[0.05em] text-brown transition-colors hover:border-primary hover:text-primary"
-            >
-              View the work
-            </a>
           </div>
         </div>
 
-        <Reveal delay={200} className="min-w-0">
-          <HeroStage
-            chip={
-              <div className="group flex items-center gap-3 rounded-full border border-border-strong bg-background/80 py-1.5 pl-1.5 pr-5 shadow-[var(--shadow-float)] backdrop-blur">
-                <FaceBadge className="size-11 shrink-0 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-[10deg] group-hover:scale-110" />
-                <div className="min-w-0">
-                  <p className="m-0 font-serif text-[1.15rem] italic leading-tight text-foreground">
-                    Sumanth Chary
-                  </p>
-                  <p className="m-0 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-brown-soft">
-                    <IstClock />
-                  </p>
-                </div>
-              </div>
-            }
-          />
-        </Reveal>
+        <p
+          className="animate-fade-rise mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-brown sm:mx-auto sm:mt-10 sm:w-fit sm:rounded-full sm:border sm:border-border-strong sm:bg-card sm:py-2 sm:pl-2.5 sm:pr-5 sm:shadow-[var(--shadow-float)]"
+          style={{ animationDelay: "0.1s" }}
+        >
+          {AVAILABILITY.open && (
+            <span className="flex items-center gap-2 text-foreground">
+              <span className="size-2 rounded-full bg-primary" />
+              {AVAILABILITY.label}
+            </span>
+          )}
+          <span className="text-brown-soft">
+            {projects.length} shipped · {projects.filter((p) => p.live && p.liveUrl).length} live ·
+            1 sold
+          </span>
+        </p>
+
+        <p className="mx-auto mb-6 mt-6 max-w-[17ch] font-serif text-[clamp(2.6rem,7.4vw,5.6rem)] leading-[1.06] tracking-[-0.025em] text-foreground sm:mt-7 sm:max-w-none">
+          {heroWords.map((w) => word(w))}
+          {pill("product.", "🚀", "warm")}
+          <br />
+          {heroWords2.map((w) => word(w))}
+          {pill("sell.", "💸", "ink")}
+        </p>
+        <p
+          className="animate-fade-rise m-0 max-w-[48ch] text-[clamp(1rem,1.5vw,1.15rem)] leading-[1.65] text-brown sm:mx-auto"
+          style={{ animationDelay: "0.5s" }}
+        >
+          I design, build and ship AI products end to end: the interface, the backend, payments and
+          the first users.{" "}
+          <strong className="font-medium text-foreground">
+            I built LegalDeep AI and sold it in October 2026.
+          </strong>{" "}
+          PostPro AI and Galley Resume are live right now. Tap a phone to see how each one works.
+        </p>
+        <div
+          className="animate-fade-rise mt-8 flex flex-wrap items-center gap-3 sm:justify-center"
+          style={{ animationDelay: "0.62s" }}
+        >
+          <MagneticLink href="#contact" className="btn-shine">
+            Say hello
+          </MagneticLink>
+          <a
+            href="#work"
+            className="tap-area inline-flex items-center rounded-full border border-border-strong px-7 py-4 font-mono text-[0.78rem] uppercase tracking-[0.05em] text-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            See all the work
+          </a>
+        </div>
+        <p
+          className="animate-fade-rise m-0 mt-5 font-mono text-[0.66rem] uppercase tracking-[0.08em] text-brown-soft"
+          style={{ animationDelay: "0.7s" }}
+        >
+          Real products · real code · real sale on the record
+        </p>
       </div>
+
+      <Reveal delay={150} className="min-w-0">
+        <PhoneWall />
+      </Reveal>
     </section>
   );
 }

@@ -1,56 +1,6 @@
-import { useEffect, useRef } from "react";
 import { Reveal } from "@/components/Reveal";
 import { Pill } from "@/components/Pill";
-import sheet from "@/assets/media/luffy-sheet.webp";
-
-const FRAME_W = 96;
-const FRAME_H = 104;
-const FLEX_ROW = 8;
-const FLEX_FRAMES = 6;
-
-/** Luffy flexing in the corner. Plays only while visible; still frame for reduced motion. */
-function LuffyFlex({ className }: { className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    let timer = 0;
-    const tick = () => {
-      frame = (frame + 1) % FLEX_FRAMES;
-      el.style.backgroundPosition = `${-frame * FRAME_W}px ${-FLEX_ROW * FRAME_H}px`;
-    };
-    const io = new IntersectionObserver(([e]) => {
-      window.clearInterval(timer);
-      if (e?.isIntersecting) timer = window.setInterval(tick, 1000 / 6);
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      window.clearInterval(timer);
-    };
-  }, []);
-
-  return (
-    <span aria-hidden="true" className={className}>
-      <span
-        ref={ref}
-        className="block origin-top-left"
-        style={{
-          width: FRAME_W,
-          height: FRAME_H,
-          backgroundImage: `url(${sheet})`,
-          backgroundSize: "768px 936px",
-          backgroundPosition: `0px ${-FLEX_ROW * FRAME_H}px`,
-          imageRendering: "pixelated",
-          transform: "scale(var(--luffy-scale, 1.8))",
-        }}
-      />
-    </span>
-  );
-}
+import { LuffySprite } from "@/components/LuffySprite";
 
 const cards = [
   {
@@ -142,7 +92,11 @@ export function NotSection() {
         </Reveal>
       </div>
 
-      <LuffyFlex className="pointer-events-none absolute right-5 top-6 block h-[120px] w-[110px] [--luffy-scale:1.1] sm:right-14 sm:top-8 sm:h-[187px] sm:w-[173px] sm:[--luffy-scale:1.8]" />
+      <LuffySprite
+        row={8}
+        frames={6}
+        className="pointer-events-none absolute right-5 top-6 block h-[120px] w-[110px] [--luffy-scale:1.1] sm:right-14 sm:top-8 sm:h-[187px] sm:w-[173px] sm:[--luffy-scale:1.8]"
+      />
     </section>
   );
 }

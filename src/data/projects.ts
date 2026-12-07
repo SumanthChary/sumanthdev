@@ -441,7 +441,7 @@ export const projects: Project[] = [
     result: "Growing with early users. The estimate flow is live and iterating.",
     quote: "A price is only useful if the person reading it believes where it came from.",
     hero: flipscanHero,
-    mobileCover: flipscanSplash,
+    mobileCover: flipscanScan,
     galleryLayout: "phones",
     gallery: [
       { label: "Welcome screen", size: "Scan sneakers. Get instant results.", src: flipscanSplash },
