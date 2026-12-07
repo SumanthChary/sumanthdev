@@ -11,6 +11,9 @@ import flipscanHero from "@/assets/media/flipscan-hero.webp";
 import flipscanScan from "@/assets/media/flipscan-scan.webp";
 import flipscanSplash from "@/assets/media/flipscan-splash.webp";
 import galleyHero from "@/assets/media/galley-hero.webp";
+import galleyMobile from "@/assets/media/galley-mobile.webp";
+import galleyMobileAts from "@/assets/media/galley-mobile-ats.webp";
+import galleyMobileEdit from "@/assets/media/galley-mobile-edit.webp";
 import legaldeepLanding from "@/assets/media/legaldeep-landing.webp";
 import bhaskarMessage from "@/assets/media/bhaskar-message.webp";
 import legaldeepConcept from "@/assets/media/legaldeep-concept.webp";
@@ -292,11 +295,42 @@ export const projects: Project[] = [
     approach:
       "One template, on purpose. The same typesetting is also free and open source as typeset-resume, a Claude skill. The product and the skill share one design.  Instead of a gallery of mediocre layouts, the design effort went into a single page, well typeset, so it looks like someone cared. The AI works alongside you rather than writing for you, and a free ATS check shows how a resume reads to applicant-tracking systems before you send it.",
     result:
-      "Live at galleyresume.com: free to try with no account, then $9 once or $29 for life. No subscription.",
+      "Live at galleyresume.com: free to try with no account, then $12 once or $29 for life. No subscription. Launched on Peerlist and picked up 75+ upvotes and kind words from builders and students.",
     quote: "A resume should look like someone cared.",
     hero: galleyHero,
+    mobileCover: galleyMobile,
     heroCaption: "galleyresume.com: free to try, no account.",
-    gallery: [],
+    galleryLayout: "phones",
+    gallery: [
+      { label: "Home", size: "A free ATS check and pay-once pricing", src: galleyMobile },
+      {
+        label: "Free ATS check",
+        size: "See what hiring software reads, nothing uploaded",
+        src: galleyMobileAts,
+      },
+      {
+        label: "Tracked changes",
+        size: "Every AI edit shown on the page, you accept or leave it",
+        src: galleyMobileEdit,
+      },
+    ],
+    evidence: [
+      {
+        source: "Indie Hackers",
+        label: "Launch post on Indie Hackers",
+        href: "https://www.indiehackers.com/post/i-was-annoyed-by-24-month-resume-builders-so-i-built-one-you-pay-for-once-DTiPZadXPiTRSar2n57f",
+      },
+      {
+        source: "X",
+        label: "A builder's post about it on X",
+        href: "https://x.com/Joshua_WD/status/2122381548876079113",
+      },
+      {
+        source: "Open source",
+        label: "typeset-resume on GitHub",
+        href: "https://github.com/SumanthChary/typeset-resume",
+      },
+    ],
   },
   {
     slug: "legaldeep-ai",

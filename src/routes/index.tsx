@@ -22,6 +22,7 @@ import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
 import { PhoneWall } from "@/components/PhoneWall";
 import { NotSection } from "@/components/NotSection";
+import { Voices } from "@/components/Voices";
 import { Pill } from "@/components/Pill";
 import { FounderNote } from "@/components/FounderNote";
 import { VoiceMatchDemo } from "@/components/playground/VoiceMatchDemo";
@@ -190,6 +191,7 @@ function Home() {
         <NotSection />
         <Work />
         <ClientWork />
+        <Voices />
         <Playground />
         <OpenSource />
         <BuiltInPublic />

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { projects } from "@/data/projects";
 import { LuffySprite } from "@/components/LuffySprite";
@@ -19,6 +20,38 @@ const phones = WALL.flatMap((w) => {
   const p = projects.find((x) => x.slug === w.slug);
   return p ? [{ ...w, project: p }] : [];
 });
+
+/** A muted demo loop inside the phone: plays only while on screen, never for reduced motion. */
+function PhoneVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) void v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-label={label}
+      className="block h-full w-full rounded-[27px] object-cover"
+    />
+  );
+}
 
 export function PhoneWall() {
   return (
@@ -46,15 +79,19 @@ export function PhoneWall() {
                 aria-label={`${p.title}: open the case study`}
                 className="group relative block aspect-[222/480] w-[66vw] max-w-[270px] rounded-[34px] bg-foreground p-2 shadow-[0_40px_60px_-28px_oklch(0.3_0.04_50/0.55),0_10px_20px_-10px_oklch(0.3_0.04_50/0.3)] transition-transform duration-[600ms] ease-[var(--ease-out-soft)] lg:w-[var(--pw)] lg:max-w-none lg:[transform:translateY(var(--y))_rotate(var(--r))] lg:hover:[transform:translateY(calc(var(--y)_-_18px))_rotate(0deg)]"
               >
-                <img
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="block h-full w-full rounded-[27px] object-cover"
-                  style={{ objectPosition: p.mobileCover ? "50% 0%" : focus }}
-                />
+                {p.video && src ? (
+                  <PhoneVideo src={p.video} poster={src} label={`${p.title} demo`} />
+                ) : (
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="block h-full w-full rounded-[27px] object-cover"
+                    style={{ objectPosition: p.mobileCover ? "50% 0%" : focus }}
+                  />
+                )}
                 <span className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-2 rounded-[14px] bg-foreground/80 px-3 py-2 text-[0.7rem] font-medium text-background backdrop-blur-md">
                   <span className="truncate">{p.title}</span>
                   <em className="shrink-0 font-mono text-[0.56rem] font-medium not-italic uppercase tracking-[0.1em] text-[oklch(0.82_0.1_55)]">
