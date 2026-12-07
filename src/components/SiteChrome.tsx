@@ -185,7 +185,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-foreground py-[clamp(72px,10vw,120px)] text-on-dark"
+      className="relative overflow-hidden bg-foreground pb-[clamp(56px,7vw,88px)] pt-[clamp(72px,10vw,120px)] text-on-dark"
     >
       <div aria-hidden="true" className="night-bloom pointer-events-none absolute inset-0" />
       <div className="wrap">
@@ -199,7 +199,7 @@ export function ContactSection() {
           Tell me what you want built. Grab a 30-minute call on my calendar, or message me. I reply
           within a day, usually the same evening IST, and you always talk to me directly.
         </p>
-        <div className="flex flex-col gap-8 border-t border-on-dark-muted/25 pt-8 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={CALENDLY}
@@ -226,48 +226,6 @@ export function ContactSection() {
               <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className="flex flex-col gap-4 break-words font-mono sm:gap-2.5 text-[0.84rem] sm:text-[0.88rem]">
-            <a
-              href={`https://x.com/${X_HANDLE}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tap-area text-on-dark-muted hover:text-primary"
-            >
-              @{X_HANDLE} · X / Twitter
-            </a>
-            <a
-              href={`https://www.${LINKEDIN}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tap-area text-on-dark-muted hover:text-primary"
-            >
-              {LINKEDIN}
-            </a>
-            <a
-              href={`https://${GITHUB}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tap-area text-on-dark-muted hover:text-primary"
-            >
-              {GITHUB}
-            </a>
-            <a
-              href={`https://${PEERLIST}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tap-area text-on-dark-muted hover:text-primary"
-            >
-              {PEERLIST}
-            </a>
-
-            <a
-              href={RESUME_URL}
-              download="Sumanth-Chary-Resume.pdf"
-              className="tap-area text-on-dark-muted hover:text-primary"
-            >
-              Download resume ↓
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -279,91 +237,72 @@ export function SiteFooter() {
   const link =
     "inline-flex py-1.5 text-[0.92rem] text-on-dark-muted transition-colors hover:text-primary";
   return (
-    <footer className="border-t border-on-dark-muted/20 bg-foreground">
-      <div className="wrap py-[clamp(48px,7vw,80px)]">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10">
-          <div>
-            <Link
-              to="/"
-              className="font-serif text-[clamp(2.6rem,6vw,3.8rem)] italic leading-none text-on-dark"
-            >
-              sumanth<b className="not-italic text-primary">.</b>
-            </Link>
-            <p className="mt-5 max-w-[36ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
-              Indie hacker building AI products end to end. Sold LegalDeep AI in October 2026.
-              PostPro AI and Galley Resume are live.
-            </p>
-            <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-on-dark-muted/25 px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-on-dark">
-              <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-              Open to new projects
-            </p>
-          </div>
+    <footer className="bg-foreground">
+      <div className="wrap pb-8">
+        <div className="border-t border-on-dark-muted/20 pt-[clamp(44px,6vw,72px)]">
+          <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-10">
+            <div>
+              <Link
+                to="/"
+                className="font-serif text-[clamp(2.6rem,6vw,3.8rem)] italic leading-none text-on-dark"
+              >
+                sumanth<b className="not-italic text-primary">.</b>
+              </Link>
+              <p className="mt-5 max-w-[36ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
+                Indie hacker building AI products end to end. Sold LegalDeep AI in October 2026.
+                PostPro AI and Galley Resume are live.
+              </p>
+              <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-on-dark-muted/25 px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-on-dark">
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                Open to new projects
+              </p>
+            </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:contents">
-            <nav aria-label="Work">
-              <p className={col}>Work</p>
-              <ul className="m-0 mt-3 list-none p-0">
-                {projects.map((p) => (
-                  <li key={p.slug}>
-                    <Link to="/work/$slug" params={{ slug: p.slug }} className={link}>
-                      {p.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:contents">
+              <nav aria-label="Work">
+                <p className={col}>Work</p>
+                <ul className="m-0 mt-3 list-none p-0">
+                  {projects.map((p) => (
+                    <li key={p.slug}>
+                      <Link to="/work/$slug" params={{ slug: p.slug }} className={link}>
+                        {p.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
 
-            <nav aria-label="Elsewhere">
-              <p className={col}>Elsewhere</p>
-              <ul className="m-0 mt-3 list-none p-0">
-                {[
-                  ["GitHub", `https://${GITHUB}`],
-                  ["LinkedIn", `https://www.${LINKEDIN}`],
-                  ["X", `https://x.com/${X_HANDLE}`],
-                  ["Peerlist", `https://${PEERLIST}`],
-                ].map(([label, href]) => (
-                  <li key={label}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
-                      {label} ↗
+              <nav aria-label="Elsewhere">
+                <p className={col}>Elsewhere</p>
+                <ul className="m-0 mt-3 list-none p-0">
+                  {[
+                    ["GitHub", `https://${GITHUB}`],
+                    ["LinkedIn", `https://www.${LINKEDIN}`],
+                    ["X", `https://x.com/${X_HANDLE}`],
+                    ["Peerlist", `https://${PEERLIST}`],
+                  ].map(([label, href]) => (
+                    <li key={label}>
+                      <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+                        {label} ↗
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a href={RESUME_URL} download="Sumanth-Chary-Resume.pdf" className={link}>
+                      Resume ↓
                     </a>
                   </li>
-                ))}
-              </ul>
-            </nav>
-
-            <nav aria-label="Contact">
-              <p className={col}>Contact</p>
-              <ul className="m-0 mt-3 list-none p-0">
-                <li>
-                  <a href={`mailto:${EMAIL}`} className={link}>
-                    Email
-                  </a>
-                </li>
-                <li>
-                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={link}>
-                    WhatsApp ↗
-                  </a>
-                </li>
-                <li>
-                  <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className={link}>
-                    Book a call ↗
-                  </a>
-                </li>
-                <li>
-                  <a href={RESUME_URL} className={link}>
-                    Resume
-                  </a>
-                </li>
-              </ul>
-            </nav>
+                </ul>
+              </nav>
+            </div>
           </div>
-        </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-on-dark-muted/20 pt-6 font-mono text-[0.68rem] tracking-[0.04em] text-on-dark-muted max-sm:pb-12 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Sumanth Chary · Hyderabad, India</span>
-          <a href="#top" className="py-2 transition-colors hover:text-primary sm:py-0">
-            Back to top ↑
-          </a>
+          <div className="mt-14 flex flex-col gap-3 border-t border-on-dark-muted/20 pt-6 font-mono text-[0.68rem] tracking-[0.04em] text-on-dark-muted max-sm:pb-12 sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} Sumanth Chary · Hyderabad, India</span>
+            <a href="#top" className="py-2 transition-colors hover:text-primary sm:py-0">
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>
