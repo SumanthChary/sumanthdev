@@ -85,7 +85,7 @@ export function SiteNav() {
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
         scrolled || open
           ? "border-b border-border bg-background/95"
-          : "border-b border-transparent bg-transparent",
+          : "border-b border-border bg-background/90 backdrop-blur-sm",
       )}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-[clamp(20px,4vw,56px)] py-5 md:flex md:justify-between md:py-6">

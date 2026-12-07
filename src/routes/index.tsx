@@ -24,6 +24,7 @@ import { PhoneWall } from "@/components/PhoneWall";
 import { NotSection } from "@/components/NotSection";
 import { Voices } from "@/components/Voices";
 import { Pill } from "@/components/Pill";
+import { Hatch, PageFrame } from "@/components/PageFrame";
 import { FounderNote } from "@/components/FounderNote";
 import { VoiceMatchDemo } from "@/components/playground/VoiceMatchDemo";
 import { ClauseRiskDemo } from "@/components/playground/ClauseRiskDemo";
@@ -184,17 +185,21 @@ function FaceBadge({ className }: { className?: string }) {
 function Home() {
   return (
     <>
+      <PageFrame />
       <SiteNav />
       <main id="main">
         <Hero />
+        <Hatch />
         <Receipts />
         <NotSection />
         <Work />
         <ClientWork />
         <Voices />
+        <Hatch />
         <Playground />
         <OpenSource />
         <BuiltInPublic />
+        <Hatch />
         <About />
         <ContactSection />
       </main>
@@ -342,7 +347,7 @@ function Hero() {
           <strong className="font-medium text-foreground">
             I built LegalDeep AI and sold it in October 2026.
           </strong>{" "}
-          PostPro AI and Galley Resume are live right now. Tap a phone to see how each one works.
+          PostPro AI and Galley Resume are live right now. Open any one to see how it works.
         </p>
         <div
           className="animate-fade-rise mt-8 flex flex-wrap items-center gap-3 sm:justify-center"

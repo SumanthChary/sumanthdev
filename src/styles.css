@@ -117,9 +117,12 @@
     scroll-margin-top: 4.5rem;
   }
 
+  html {
+    background-color: var(--color-background);
+  }
+
   body {
     margin: 0;
-    background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -446,4 +449,20 @@ html {
     opacity: 1;
     transform: none;
   }
+}
+
+/* drafting-board page: a faint grid behind everything and thin rails marking the content column */
+@utility draft-grid {
+  background-image:
+    linear-gradient(oklch(0.3 0.04 50 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.3 0.04 50 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+}
+@utility draft-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    oklch(0.3 0.04 50 / 0.16) 0 1px,
+    transparent 1px 7px
+  );
 }

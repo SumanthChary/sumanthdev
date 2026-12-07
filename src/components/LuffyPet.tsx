@@ -49,12 +49,6 @@ const STORAGE_KEY = "luffy-pet-on";
 
 export function LuffyPet() {
   const [on, setOn] = useState(false);
-  // the label shows briefly so the toggle is discoverable, then tucks away
-  const [hint, setHint] = useState(true);
-  useEffect(() => {
-    const id = window.setTimeout(() => setHint(false), 6000);
-    return () => window.clearTimeout(id);
-  }, []);
   const spriteRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -230,7 +224,7 @@ export function LuffyPet() {
         onClick={toggle}
         aria-pressed={on}
         aria-label={on ? "Send Luffy home" : "Summon Luffy"}
-        className="luffy-toggle group fixed bottom-4 left-4 z-40 flex items-center gap-3 sm:bottom-5 sm:left-5"
+        className="luffy-toggle group fixed bottom-3 left-3 z-40 flex origin-bottom-left items-center gap-3 max-sm:scale-[0.78] sm:bottom-5 sm:left-5"
       >
         <span className="relative block size-14 transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1 group-hover:-rotate-6 group-active:scale-95">
           <span className="block size-full overflow-hidden rounded-full border border-border-strong bg-background shadow-[var(--shadow-float)]">
@@ -246,11 +240,7 @@ export function LuffyPet() {
             {on ? "✕" : "✦"}
           </span>
         </span>
-        <span
-          className={`pointer-events-none whitespace-nowrap rounded-full border border-border-strong bg-background/90 px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-brown backdrop-blur transition-all duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 ${
-            hint ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
-          }`}
-        >
+        <span className="pointer-events-none hidden -translate-x-2 whitespace-nowrap rounded-full border border-border-strong bg-background/90 px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-brown backdrop-blur opacity-0 transition-all duration-500 ease-[var(--ease-out-soft)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 sm:block">
           {on ? "Send Luffy home" : "Summon Luffy"}
         </span>
       </button>
