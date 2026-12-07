@@ -21,6 +21,7 @@ import { OpenSource, PlayShelf } from "@/components/Shelves";
 import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
 import { HeroStage } from "@/components/HeroStage";
+import { NotSection } from "@/components/NotSection";
 
 const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
@@ -182,6 +183,7 @@ function Home() {
       <main id="main">
         <Hero />
         <Receipts />
+        <NotSection />
         <Work />
         <ClientWork />
         <Playground />
