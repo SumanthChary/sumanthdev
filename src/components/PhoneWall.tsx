@@ -10,19 +10,14 @@ import { LuffySprite } from "@/components/LuffySprite";
  */
 const WALL: {
   slug: string;
-  /** false = phone rail only (FlipScan has no desktop screenshot) */
-  desktop?: boolean;
   /** crop focus for the phone (narrow) crop */
   focus: string;
-  /** vertical offset and tilt of the browser card, for a relaxed staggered row */
-  y: number;
-  r: number;
 }[] = [
-  { slug: "flipscan-ai", desktop: false, focus: "50% 0%", y: 0, r: 0 },
-  { slug: "postpro-ai", focus: "8% 20%", y: 20, r: -1.2 },
-  { slug: "galley-resume", focus: "50% 0%", y: 0, r: -0.4 },
-  { slug: "sri-vastrika", focus: "50% 0%", y: 0, r: 0.4 },
-  { slug: "legaldeep-ai", focus: "50% 0%", y: 20, r: 1.2 },
+  { slug: "flipscan-ai", focus: "50% 0%" },
+  { slug: "postpro-ai", focus: "8% 20%" },
+  { slug: "galley-resume", focus: "50% 0%" },
+  { slug: "sri-vastrika", focus: "50% 0%" },
+  { slug: "legaldeep-ai", focus: "50% 0%" },
 ];
 
 const phones = WALL.flatMap((w) => {
@@ -30,7 +25,17 @@ const phones = WALL.flatMap((w) => {
   return p ? [{ ...w, project: p }] : [];
 });
 
-const desktopCards = phones.filter((w) => w.desktop !== false);
+/** The desktop row: full desktop-format screenshots, in this order. */
+const DESKTOP: { slug: string; y: number; r: number }[] = [
+  { slug: "postpro-ai", y: 20, r: -1.2 },
+  { slug: "galley-resume", y: 0, r: -0.4 },
+  { slug: "flipscan-ai", y: 0, r: 0.4 },
+  { slug: "legaldeep-ai", y: 20, r: 1.2 },
+];
+const desktopCards = DESKTOP.flatMap((d) => {
+  const project = projects.find((x) => x.slug === d.slug);
+  return project ? [{ ...d, project }] : [];
+});
 
 /** A muted demo loop inside the phone: plays only while on screen, never for reduced motion. */
 function PhoneVideo({

@@ -278,7 +278,7 @@ function Hero() {
             className="animate-fade-rise mono-label m-0 flex items-center gap-2.5 text-left text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']"
             style={{ animationDelay: "0.05s" }}
           >
-            Sumanth Chary · Indie hacker · Designer · 19
+            Indie hacker · Designer · 19
           </h1>
           <div className="hidden items-center gap-2.5 sm:flex">
             <FaceBadge className="size-7 shrink-0" />

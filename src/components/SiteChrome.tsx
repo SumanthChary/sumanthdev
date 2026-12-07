@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { projects } from "@/data/projects";
+import face from "@/assets/media/sumanth-face.webp";
+import { Pill } from "@/components/Pill";
 
 export const RESUME_URL = "/Sumanth-Chary-Resume.pdf";
 export const EMAIL = "sumanthcharyy@gmail.com";
@@ -121,10 +123,12 @@ export function SiteNav() {
             <kbd className="rounded border border-border-strong px-1.5 py-px text-[0.6rem]">⌘K</kbd>
           </button>
           <a
-            href="/#contact"
-            className="rounded-full bg-foreground px-[18px] py-2.5 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-background transition-colors duration-300 hover:bg-primary"
+            href={RESUME_URL}
+            download="Sumanth-Chary-Resume.pdf"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-[18px] py-2.5 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-primary-foreground shadow-[0_8px_20px_-10px_oklch(0.618_0.203_34/0.8)] transition-colors duration-300 hover:bg-foreground"
           >
-            Say hello
+            Resume
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
         <button
@@ -168,11 +172,12 @@ export function SiteNav() {
           ))}
           <div className="mt-5 flex flex-col gap-3">
             <a
-              href="/#contact"
+              href={RESUME_URL}
+              download="Sumanth-Chary-Resume.pdf"
               onClick={() => setOpen(false)}
-              className="rounded-full bg-foreground px-6 py-4 text-center font-mono text-[0.74rem] uppercase tracking-[0.05em] text-background"
+              className="rounded-full bg-primary px-6 py-4 text-center font-mono text-[0.74rem] uppercase tracking-[0.05em] text-primary-foreground"
             >
-              Say hello
+              Resume ↓
             </a>
           </div>
         </nav>
@@ -183,48 +188,63 @@ export function SiteNav() {
 
 export function ContactSection() {
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden bg-foreground pb-[clamp(56px,7vw,88px)] pt-[clamp(72px,10vw,120px)] text-on-dark"
-    >
-      <div aria-hidden="true" className="night-bloom pointer-events-none absolute inset-0" />
+    <section id="contact" className="py-[clamp(64px,9vw,112px)]">
       <div className="wrap">
-        <p className="mono-label mb-4 flex items-center gap-2.5 text-primary before:h-px before:w-3.5 before:bg-primary before:content-['']">
-          Get in touch
-        </p>
-        <h2 className="mb-9 max-w-[15ch] text-[clamp(2.1rem,6vw,4.4rem)] leading-[1.08] text-on-dark">
-          Like what you see? Say hello.
-        </h2>
-        <p className="mb-8 max-w-[46ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
-          Tell me what you want built. Grab a 30-minute call on my calendar, or message me. I reply
-          within a day, usually the same evening IST, and you always talk to me directly.
-        </p>
-        <div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href={CALENDLY}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-center font-mono text-[0.78rem] uppercase tracking-[0.05em] text-foreground transition-colors duration-300 hover:bg-on-dark"
+        <div className="bloom-peach relative grid items-center gap-8 overflow-hidden rounded-[28px] border border-primary/25 px-[clamp(24px,5vw,64px)] py-[clamp(36px,6vw,72px)] shadow-[var(--shadow-float)] md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
+          <div className="relative mx-auto md:mx-0">
+            <img
+              src={face}
+              alt="Illustration of Sumanth"
+              width={512}
+              height={512}
+              loading="lazy"
+              className="size-[clamp(120px,18vw,200px)] rounded-full border border-primary/25 bg-background shadow-[0_24px_50px_-26px_oklch(0.45_0.12_40/0.55)]"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -right-1 -top-1 grid size-11 place-items-center rounded-full bg-background text-xl shadow-[var(--shadow-float)] md:size-12 md:text-2xl"
             >
-              Book a 30-min call
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              className="inline-block rounded-full border border-on-dark-muted/40 px-7 py-4 text-center font-mono text-[0.78rem] uppercase tracking-[0.05em] text-on-dark transition-colors duration-300 hover:border-primary hover:text-primary"
-            >
-              Email me
-            </a>
-            <a
-              href={WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-on-dark-muted/40 px-7 py-4 font-mono text-[0.78rem] uppercase tracking-[0.05em] text-on-dark transition-colors duration-300 hover:border-primary hover:text-primary"
-            >
-              WhatsApp me
-              <span aria-hidden="true">↗</span>
-            </a>
+              👋
+            </span>
+          </div>
+          <div className="text-center md:text-left">
+            <p className="mono-label mb-4 flex items-center justify-center gap-2.5 text-primary before:h-px before:w-3.5 before:bg-primary before:content-[''] md:justify-start">
+              Let's build something
+            </p>
+            <h2 className="m-0 text-[clamp(2.3rem,6.4vw,4.6rem)] leading-[1.08]">
+              Want to <Pill emoji="🤝">collab?</Pill>
+            </h2>
+            <p className="mx-auto mb-8 mt-5 max-w-[48ch] text-[1rem] leading-relaxed text-brown md:mx-0">
+              Got an idea, a product to ship, or something to make together? Tell me what you have.
+              I reply within a day, usually the same evening IST, and you always talk to me
+              directly.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap md:justify-start">
+              <a
+                href={CALENDLY}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 font-mono text-[0.78rem] uppercase tracking-[0.05em] text-background transition-colors duration-300 hover:bg-primary"
+              >
+                Book a 30-min call
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="inline-flex items-center justify-center rounded-full border border-border-strong bg-background/60 px-7 py-4 font-mono text-[0.78rem] uppercase tracking-[0.05em] text-foreground transition-colors duration-300 hover:border-primary hover:text-primary"
+              >
+                Email me
+              </a>
+              <a
+                href={WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-border-strong bg-background/60 px-7 py-4 font-mono text-[0.78rem] uppercase tracking-[0.05em] text-foreground transition-colors duration-300 hover:border-primary hover:text-primary"
+              >
+                WhatsApp me
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -232,79 +252,132 @@ export function ContactSection() {
   );
 }
 
+const IH_POST =
+  "https://www.indiehackers.com/post/i-was-annoyed-by-24-month-resume-builders-so-i-built-one-you-pay-for-once-DTiPZadXPiTRSar2n57f";
+
 export function SiteFooter() {
   const col = "font-mono text-[0.64rem] uppercase tracking-[0.12em] text-on-dark-muted/70";
   const link =
     "inline-flex py-1.5 text-[0.92rem] text-on-dark-muted transition-colors hover:text-primary";
+  const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
   return (
-    <footer className="bg-foreground">
-      <div className="wrap pb-8">
-        <div className="border-t border-on-dark-muted/20 pt-[clamp(44px,6vw,72px)]">
-          <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-10">
-            <div>
-              <Link
-                to="/"
-                className="font-serif text-[clamp(2.6rem,6vw,3.8rem)] italic leading-none text-on-dark"
-              >
-                sumanth<b className="not-italic text-primary">.</b>
-              </Link>
-              <p className="mt-5 max-w-[36ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
-                Indie hacker building AI products end to end. Sold LegalDeep AI in October 2026.
-                PostPro AI and Galley Resume are live.
-              </p>
-              <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-on-dark-muted/25 px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-on-dark">
-                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-                Open to new projects
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:contents">
-              <nav aria-label="Work">
-                <p className={col}>Work</p>
-                <ul className="m-0 mt-3 list-none p-0">
-                  {projects.map((p) => (
-                    <li key={p.slug}>
-                      <Link to="/work/$slug" params={{ slug: p.slug }} className={link}>
-                        {p.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-
-              <nav aria-label="Elsewhere">
-                <p className={col}>Elsewhere</p>
-                <ul className="m-0 mt-3 list-none p-0">
-                  {[
-                    ["GitHub", `https://${GITHUB}`],
-                    ["LinkedIn", `https://www.${LINKEDIN}`],
-                    ["X", `https://x.com/${X_HANDLE}`],
-                    ["Peerlist", `https://${PEERLIST}`],
-                  ].map(([label, href]) => (
-                    <li key={label}>
-                      <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
-                        {label} ↗
-                      </a>
-                    </li>
-                  ))}
-                  <li>
-                    <a href={RESUME_URL} download="Sumanth-Chary-Resume.pdf" className={link}>
-                      Resume ↓
-                    </a>
-                  </li>
-                </ul>
-              </nav>
-            </div>
-          </div>
-
-          <div className="mt-14 flex flex-col gap-3 border-t border-on-dark-muted/20 pt-6 font-mono text-[0.68rem] tracking-[0.04em] text-on-dark-muted max-sm:pb-12 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {new Date().getFullYear()} Sumanth Chary · Hyderabad, India</span>
-            <a href="#top" className="py-2 transition-colors hover:text-primary sm:py-0">
-              Back to top ↑
+    <footer className="relative overflow-hidden bg-foreground text-on-dark">
+      <div className="wrap pt-[clamp(52px,7vw,88px)]">
+        <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:gap-8">
+          <div className="lg:pr-6">
+            <Link to="/" className="font-serif text-[2.4rem] italic leading-none text-on-dark">
+              sumanth<b className="not-italic text-primary">.</b>
+            </Link>
+            <p className="mt-5 max-w-[26ch] font-serif text-[1.55rem] leading-[1.2] text-on-dark">
+              I'm obsessed with building and design. Fast enough to{" "}
+              <em className="text-primary">ship.</em>
+            </p>
+            <a
+              href={RESUME_URL}
+              download="Sumanth-Chary-Resume.pdf"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-mono text-[0.7rem] uppercase tracking-[0.05em] text-primary-foreground transition-colors hover:bg-on-dark hover:text-foreground"
+            >
+              Download resume
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
+
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:contents">
+            <nav aria-label="Work">
+              <p className={col}>Work</p>
+              <ul className="m-0 mt-3 list-none p-0">
+                {projects.map((p) => (
+                  <li key={p.slug}>
+                    <Link to="/work/$slug" params={{ slug: p.slug }} className={link}>
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Explore">
+              <p className={col}>Explore</p>
+              <ul className="m-0 mt-3 list-none p-0">
+                {[
+                  ["Selected work", "/#work"],
+                  ["Playground", "/#playground"],
+                  ["Open source", "/#lab"],
+                  ["About", "/#about"],
+                  ["Kind words", "/#voices"],
+                  ["Collab", "/#contact"],
+                ].map(([label, href]) => (
+                  <li key={label}>
+                    <a href={href} className={link}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Elsewhere">
+              <p className={col}>Elsewhere</p>
+              <ul className="m-0 mt-3 list-none p-0">
+                {[
+                  ["GitHub", `https://${GITHUB}`],
+                  ["LinkedIn", `https://www.${LINKEDIN}`],
+                  ["X", `https://x.com/${X_HANDLE}`],
+                  ["Peerlist", `https://${PEERLIST}`],
+                  ["Indie Hackers", IH_POST],
+                ].map(([label, href]) => (
+                  <li key={label}>
+                    <a href={href} {...ext} className={link}>
+                      {label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Contact">
+              <p className={col}>Contact</p>
+              <ul className="m-0 mt-3 list-none p-0">
+                <li>
+                  <a href={`mailto:${EMAIL}`} className={link}>
+                    Email
+                  </a>
+                </li>
+                <li>
+                  <a href={WHATSAPP} {...ext} className={link}>
+                    WhatsApp ↗
+                  </a>
+                </li>
+                <li>
+                  <a href={CALENDLY} {...ext} className={link}>
+                    Book a call ↗
+                  </a>
+                </li>
+                <li>
+                  <a href="/llms.txt" className={link}>
+                    llms.txt
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-3 border-t border-on-dark-muted/20 pt-6 font-mono text-[0.68rem] tracking-[0.04em] text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Sumanth Chary · Hyderabad, India</span>
+          <a href="#top" className="py-2 transition-colors hover:text-primary sm:py-0">
+            Back to top ↑
+          </a>
         </div>
       </div>
+
+      {/* the name, huge and quiet, cropped by the page edge */}
+      <p
+        aria-hidden="true"
+        className="pointer-events-none m-0 mt-6 select-none text-center font-serif uppercase leading-[0.78] tracking-[-0.02em] text-[min(25vw,340px)] text-on-dark/[0.08] [mask-image:linear-gradient(to_bottom,black_35%,transparent_95%)]"
+      >
+        Sumanth
+      </p>
     </footer>
   );
 }
