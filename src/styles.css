@@ -345,29 +345,8 @@ html {
   }
 }
 
-/* soft light that follows the cursor, position is set by PointerFx */
 @utility glow-card {
   position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s var(--ease-out-soft);
-    background: radial-gradient(
-      340px circle at var(--gx, 50%) var(--gy, 50%),
-      oklch(0.618 0.203 34 / 0.1),
-      transparent 65%
-    );
-  }
-
-  &:hover::before {
-    opacity: 1;
-  }
 }
 
 /* Luffy's toggle: a pixel head that wakes up when you hover it */
@@ -451,14 +430,7 @@ html {
   }
 }
 
-/* drafting-board page: a faint grid behind everything and thin rails marking the content column */
-@utility draft-grid {
-  background-image:
-    linear-gradient(oklch(0.3 0.04 50 / 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(0.3 0.04 50 / 0.055) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: -1px -1px;
-}
+/* drafting-board page: thin rails mark the content column, hatched strips mark section breaks */
 @utility draft-hatch {
   background-image: repeating-linear-gradient(
     135deg,

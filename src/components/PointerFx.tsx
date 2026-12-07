@@ -1,37 +1,10 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Two page-wide micro-interactions, both free of React state:
- * - `.glow-card` elements get a soft light that follows the cursor
- * - a hairline progress bar at the very top tracks how far you've read
+ * A hairline progress bar at the very top that tracks how far you've read, free of React state
  */
 export function PointerFx() {
   const bar = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    let raf = 0;
-    let last: PointerEvent | null = null;
-    const apply = () => {
-      raf = 0;
-      const e = last;
-      if (!e) return;
-      const el = (e.target as Element | null)?.closest?.<HTMLElement>(".glow-card");
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--gx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--gy", `${e.clientY - r.top}px`);
-    };
-    const onMove = (e: PointerEvent) => {
-      last = e;
-      if (!raf) raf = requestAnimationFrame(apply);
-    };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      document.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
 
   useEffect(() => {
     // Chromium/Safari run the bar from a CSS scroll timeline (no JavaScript at all while scrolling)

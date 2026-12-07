@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { projects } from "@/data/projects";
 
 export const RESUME_URL = "/Sumanth-Chary-Resume.pdf";
 export const EMAIL = "sumanthcharyy@gmail.com";
@@ -82,13 +83,11 @@ export function SiteNav() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
-        scrolled || open
-          ? "border-b border-border bg-background/95"
-          : "border-b border-border bg-background/90 backdrop-blur-sm",
+        "fixed inset-x-0 top-0 z-50 border-b border-border-strong bg-background transition-shadow duration-500",
+        scrolled || open ? "shadow-[0_10px_30px_-24px_oklch(0.3_0.04_50/0.5)]" : "shadow-none",
       )}
     >
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-[clamp(20px,4vw,56px)] py-5 md:flex md:justify-between md:py-6">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-[clamp(20px,3vw,36px)] py-2.5 min-[1280px]:border-x min-[1280px]:border-border-strong md:flex md:justify-between md:py-3.5">
         <Wordmark />
         <nav aria-label="Sections" className="hidden gap-7 lg:gap-9 md:flex">
           {navLinks.map((l) => (
@@ -155,7 +154,7 @@ export function SiteNav() {
       {open && (
         <nav
           aria-label="Mobile sections"
-          className="flex max-h-[calc(100svh-5rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-border px-[clamp(20px,4vw,56px)] pb-8 pt-4 md:hidden"
+          className="mx-auto flex max-h-[calc(100svh-4.5rem)] max-w-[1200px] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-border px-[clamp(20px,4vw,56px)] pb-8 pt-4 md:hidden"
         >
           {navLinks.map((l) => (
             <a
@@ -276,42 +275,96 @@ export function ContactSection() {
 }
 
 export function SiteFooter() {
+  const col = "font-mono text-[0.64rem] uppercase tracking-[0.12em] text-on-dark-muted/70";
+  const link =
+    "inline-flex py-1.5 text-[0.92rem] text-on-dark-muted transition-colors hover:text-primary";
   return (
-    <footer className="border-t border-on-dark-muted/20 bg-foreground py-8">
-      <div className="wrap flex flex-col gap-5 font-mono text-[0.7rem] tracking-[0.03em] text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
-        <span>© {new Date().getFullYear()} Sumanth Chary. Built solo.</span>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-0 sm:gap-y-2">
-          <a href={`mailto:${EMAIL}`} className="py-3 hover:text-primary sm:py-0">
-            Email
-          </a>
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-3 hover:text-primary sm:py-0"
-          >
-            WhatsApp
-          </a>
-          <a
-            href={`https://${GITHUB}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-3 hover:text-primary sm:py-0"
-          >
-            GitHub
-          </a>
-          <a
-            href={`https://www.${LINKEDIN}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-3 hover:text-primary sm:py-0"
-          >
-            LinkedIn
-          </a>
-          <a href="#top" className="py-3 hover:text-primary sm:py-0">
+    <footer className="border-t border-on-dark-muted/20 bg-foreground">
+      <div className="wrap py-[clamp(48px,7vw,80px)]">
+        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10">
+          <div>
+            <Link
+              to="/"
+              className="font-serif text-[clamp(2.6rem,6vw,3.8rem)] italic leading-none text-on-dark"
+            >
+              sumanth<b className="not-italic text-primary">.</b>
+            </Link>
+            <p className="mt-5 max-w-[36ch] text-[0.95rem] leading-relaxed text-on-dark-muted">
+              Indie hacker building AI products end to end. Sold LegalDeep AI in October 2026.
+              PostPro AI and Galley Resume are live.
+            </p>
+            <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-on-dark-muted/25 px-3.5 py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] text-on-dark">
+              <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+              Open to new projects
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:contents">
+            <nav aria-label="Work">
+              <p className={col}>Work</p>
+              <ul className="m-0 mt-3 list-none p-0">
+                {projects.map((p) => (
+                  <li key={p.slug}>
+                    <Link to="/work/$slug" params={{ slug: p.slug }} className={link}>
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Elsewhere">
+              <p className={col}>Elsewhere</p>
+              <ul className="m-0 mt-3 list-none p-0">
+                {[
+                  ["GitHub", `https://${GITHUB}`],
+                  ["LinkedIn", `https://www.${LINKEDIN}`],
+                  ["X", `https://x.com/${X_HANDLE}`],
+                  ["Peerlist", `https://${PEERLIST}`],
+                ].map(([label, href]) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+                      {label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Contact">
+              <p className={col}>Contact</p>
+              <ul className="m-0 mt-3 list-none p-0">
+                <li>
+                  <a href={`mailto:${EMAIL}`} className={link}>
+                    Email
+                  </a>
+                </li>
+                <li>
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={link}>
+                    WhatsApp ↗
+                  </a>
+                </li>
+                <li>
+                  <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className={link}>
+                    Book a call ↗
+                  </a>
+                </li>
+                <li>
+                  <a href={RESUME_URL} className={link}>
+                    Resume
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-3 border-t border-on-dark-muted/20 pt-6 font-mono text-[0.68rem] tracking-[0.04em] text-on-dark-muted max-sm:pb-12 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Sumanth Chary · Hyderabad, India</span>
+          <a href="#top" className="py-2 transition-colors hover:text-primary sm:py-0">
             Back to top ↑
           </a>
-        </nav>
+        </div>
       </div>
     </footer>
   );

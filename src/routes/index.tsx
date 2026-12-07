@@ -21,7 +21,6 @@ import { OpenSource, PlayShelf } from "@/components/Shelves";
 import face from "@/assets/media/sumanth-face.webp";
 import { LuffyPet } from "@/components/LuffyPet";
 import { PhoneWall } from "@/components/PhoneWall";
-import { NotSection } from "@/components/NotSection";
 import { Voices } from "@/components/Voices";
 import { Pill } from "@/components/Pill";
 import { Hatch, PageFrame } from "@/components/PageFrame";
@@ -191,7 +190,6 @@ function Home() {
         <Hero />
         <Hatch />
         <Receipts />
-        <NotSection />
         <Work />
         <ClientWork />
         <Voices />
@@ -229,31 +227,6 @@ function IstClock() {
 }
 
 function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || !window.matchMedia("(hover: hover)").matches) return;
-    let raf = 0;
-    let x = 0;
-    let y = 0;
-    const apply = () => {
-      raf = 0;
-      el.style.setProperty("--mx", `${x}px`);
-      el.style.setProperty("--my", `${y}px`);
-    };
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      x = e.clientX - r.left;
-      y = e.clientY - r.top;
-      if (!raf) raf = requestAnimationFrame(apply);
-    };
-    el.addEventListener("pointermove", onMove);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
   let i = 0;
   const word = (w: string, accent = false) => {
     const delay = 0.12 + i * 0.055;
@@ -289,14 +262,14 @@ function Hero() {
   };
 
   return (
-    <section id="top" ref={sectionRef} className="relative overflow-hidden pt-24 sm:pt-28">
-      {/* ambient light that follows the pointer, cheap: one CSS variable pair, no React state */}
+    <section id="top" className="relative overflow-hidden pt-24 sm:pt-28">
+      {/* a still, soft warm light behind the headline */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(620px circle at var(--mx, 50%) var(--my, 30%), oklch(0.618 0.203 34 / 0.13), transparent 62%)",
+            "radial-gradient(620px circle at 50% 34%, oklch(0.618 0.203 34 / 0.1), transparent 62%)",
         }}
       />
       <div className="wrap relative text-left sm:text-center">
