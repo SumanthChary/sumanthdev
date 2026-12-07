@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Solo AI products shipped end-to-end: design, code and payments. Founded, built and sold LegalDeep AI. Available for client work.",
+          "AI products shipped end to end: design, code and payments. Founded, built and sold LegalDeep AI. Available for client work.",
       },
       { name: "author", content: "Sumanth Chary" },
       { name: "theme-color", content: "#FAFAF7" },

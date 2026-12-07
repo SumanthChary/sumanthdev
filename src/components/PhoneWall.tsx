@@ -13,11 +13,11 @@ const WALL: {
   /** crop focus for the phone (narrow) crop */
   focus: string;
 }[] = [
-  { slug: "flipscan-ai", focus: "50% 0%" },
-  { slug: "postpro-ai", focus: "8% 20%" },
   { slug: "galley-resume", focus: "50% 0%" },
   { slug: "sri-vastrika", focus: "50% 0%" },
   { slug: "legaldeep-ai", focus: "50% 0%" },
+  { slug: "postpro-ai", focus: "8% 20%" },
+  { slug: "flipscan-ai", focus: "50% 0%" },
 ];
 
 const phones = WALL.flatMap((w) => {

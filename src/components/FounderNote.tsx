@@ -12,9 +12,9 @@ const NOTE: Seg[] = [
   { pill: "open", emoji: "🖐️" },
   { t: ", try and keep. I shipped LegalDeep AI and" },
   { pill: "sold it", emoji: "🏷️" },
-  { t: ". PostPro AI and Galley Resume are live, and you can" },
+  { t: ". Galley Resume is live and I'm still building it, and you can" },
   { pill: "check", emoji: "👀" },
-  { t: "every one of them. I'd rather ship something real than plan something perfect." },
+  { t: "all of it. I'd rather ship something real than plan something perfect." },
 ];
 
 type Word = { kind: "w"; w: string } | { kind: "p"; w: string; emoji: string };

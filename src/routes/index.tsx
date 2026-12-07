@@ -32,7 +32,7 @@ const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
 const TITLE = "Sumanth Chary · Indie Hacker & AI Product Builder";
 const DESCRIPTION =
-  "Indie hacker and AI product builder. I design, build and ship AI products and MVPs end to end. Sold LegalDeep AI; PostPro AI and Galley Resume are live.";
+  "Indie hacker and AI product builder. I design, build and ship AI products and MVPs end to end. Sold LegalDeep AI; Galley Resume is live and still being built.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -320,7 +320,7 @@ function Hero() {
           <strong className="font-medium text-foreground">
             I built LegalDeep AI and sold it in October 2026.
           </strong>{" "}
-          PostPro AI and Galley Resume are live right now. Open any one to see how it works.
+          Galley Resume is live and still being built. Open any project to see how it works.
         </p>
         <div
           className="animate-fade-rise mt-8 flex flex-wrap items-center gap-3 sm:justify-center"
@@ -364,10 +364,10 @@ function Receipts() {
   }[] = [
     {
       label: "Live product",
-      title: "PostPro AI",
-      note: "Voice-matching LinkedIn writer, running in production.",
-      cta: "postproai.app",
-      href: getProject("postpro-ai")?.liveUrl,
+      title: "Galley Resume",
+      note: "A resume builder you can try free with no account. Live, and still being built.",
+      cta: "galleyresume.com",
+      href: getProject("galley-resume")?.liveUrl,
       live: true,
     },
     {

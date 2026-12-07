@@ -139,26 +139,26 @@ export const projects: Project[] = [
     slug: "postpro-ai",
     seoTitle: "PostPro AI: AI LinkedIn post writer that sounds like you",
     seoDescription:
-      "How Sumanth Chary designed, built and runs PostPro AI, an AI LinkedIn post generator that matches your writing voice. Live at postproai.app.",
+      "How Sumanth Chary designed and built PostPro AI, an AI LinkedIn post generator that matches your writing voice. No longer active.",
     index: "01",
     title: "PostPro AI",
     titleLead: "PostPro",
     titleAccent: "AI",
-    description: "LinkedIn content & voice-matching tool. Cinematic UI, live at postproai.app.",
+    description: "LinkedIn content & voice-matching tool with a cinematic UI. No longer active.",
     tag: "SaaS Product",
-    status: "Live",
-    live: true,
+    status: "Not active",
+    live: false,
     tint: "--cover-postpro",
     role: "Design, development, growth",
     stack: "Lovable · Supabase · Dodo Payments",
-    statusLong: "Live at postproai.app",
-    liveUrl: "https://postproai.app",
+    statusLong: "Not active",
     category: "SaaS product",
     brief:
       "LinkedIn rewards consistent, well-written posts, but most people don't have the time or the voice for it. PostPro AI needed to sound like the person using it, not like a template generator, and needed the landing page itself to prove that in the first ten seconds.",
     approach:
       "Kept the interactive hero rather than swapping it for a static image: an animated voice-match score does more convincing than a screenshot ever could. Everything behind it is deliberately plain: one accent colour, one typeface pairing, and a pricing page that answers the only two questions people actually have.",
-    result: "Live at postproai.app. Designed, built and run end to end.",
+    result:
+      "Designed and built end to end. The product is no longer active; the case study stays up as a record of the work.",
     quote:
       "The product had to sound like you before it could sell itself. Everything else was in service of that.",
     hero: postproHero,
@@ -462,18 +462,19 @@ export const projects: Project[] = [
     description:
       "Sneaker resale price estimator for the US market: scan a pair, get an instant estimate.",
     tag: "SaaS Product",
-    status: "Growing",
+    status: "Not active",
     live: false,
     tint: "--cover-flipscan",
     role: "Design, development, growth",
     stack: "Lovable · Supabase · Dodo Payments",
-    statusLong: "Growing · early users",
+    statusLong: "Not active",
     category: "SaaS product",
     brief:
       "Resellers guess at pricing constantly, and a wrong guess costs either the sale or the margin. FlipScan needed to turn a photo and a few details into a defensible number, fast enough to use while standing in a thrift aisle.",
     approach:
       "Built the scan flow mobile-first with a single input step, then layered comparable listings underneath the estimate so the number always shows its work. The whole flow was designed for one-handed use in the real world, not for a demo desk.",
-    result: "Growing with early users. The estimate flow is live and iterating.",
+    result:
+      "Designed and built end to end and put in front of early users. No longer active; kept here as a record of the work.",
     quote: "A price is only useful if the person reading it believes where it came from.",
     hero: flipscanHero,
     mobileCover: flipscanScan,
