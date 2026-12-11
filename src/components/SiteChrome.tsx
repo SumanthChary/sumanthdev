@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { projects } from "@/data/projects";
+import { services } from "@/data/services";
 import face from "@/assets/media/sumanth-face.webp";
 import { Pill } from "@/components/Pill";
 import { useGithub } from "@/components/github/useGithub";
@@ -57,9 +58,120 @@ function useActiveSection(ids: string[]) {
 
 const navIds = navLinks.filter((l) => l.href.startsWith("/#")).map((l) => l.href.replace("/#", ""));
 
+/** The "Services" header item: opens on hover, click or keyboard, closes on Escape / outside click. */
+function ServicesMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  const hold = () => {
+    clearTimeout(timer.current);
+    setOpen(true);
+  };
+  const release = () => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(false), 140);
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={hold}
+      onMouseLeave={release}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls="services-menu"
+        onClick={() => setOpen((v) => !v)}
+        className={cn(
+          "group relative flex items-center gap-1.5 pb-1 font-mono text-[0.74rem] uppercase tracking-[0.06em] transition-colors hover:text-foreground",
+          open ? "text-foreground" : "text-brown",
+        )}
+      >
+        Services
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 10 6"
+          className={cn("size-2 transition-transform duration-300", open && "rotate-180")}
+        >
+          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+        <span
+          className={cn(
+            "absolute inset-x-0 bottom-0 h-px bg-primary transition-[width] duration-300 ease-[var(--ease-out-soft)]",
+            open ? "w-full" : "w-0",
+          )}
+        />
+      </button>
+
+      <div
+        id="services-menu"
+        hidden={!open}
+        className="absolute left-1/2 top-full z-50 w-[min(600px,calc(100vw-48px))] -translate-x-1/2 pt-4"
+      >
+        <div className="animate-fade-rise overflow-hidden rounded-2xl border border-border-strong bg-background shadow-[0_30px_70px_-30px_oklch(0.3_0.04_50/0.55)]">
+          <ul className="m-0 grid list-none grid-cols-2 gap-px bg-border p-0">
+            {services.map((sv) => (
+              <li key={sv.slug} className="bg-background">
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: sv.slug }}
+                  onClick={() => setOpen(false)}
+                  className="group/item flex h-full flex-col gap-1.5 p-5 transition-colors hover:bg-[oklch(0.975_0.02_70)]"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="text-xl" aria-hidden="true">
+                      {sv.emoji}
+                    </span>
+                    <span className="font-mono text-[0.56rem] uppercase tracking-[0.1em] text-primary">
+                      from {sv.from.usd}
+                    </span>
+                  </span>
+                  <span className="font-serif text-[1.18rem] leading-tight text-foreground transition-colors group-hover/item:text-primary">
+                    {sv.name}
+                  </span>
+                  <span className="text-[0.8rem] leading-snug text-brown">{sv.short}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            to="/services"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-between border-t border-border-strong bg-card/70 px-5 py-3 font-mono text-[0.66rem] uppercase tracking-[0.07em] text-brown transition-colors hover:text-primary"
+          >
+            Compare all four services <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [svcOpen, setSvcOpen] = useState(false);
   const active = useActiveSection(navIds);
 
   useEffect(() => {
@@ -92,25 +204,27 @@ export function SiteNav() {
     >
       <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-[clamp(20px,3vw,36px)] py-2.5 min-[1280px]:border-x min-[1280px]:border-border-strong md:flex md:justify-between md:py-3.5">
         <Wordmark />
-        <nav aria-label="Sections" className="hidden gap-7 lg:gap-9 md:flex">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              aria-current={active === l.href.replace("/#", "") ? "location" : undefined}
-              className={cn(
-                "group relative pb-1 font-mono text-[0.74rem] uppercase tracking-[0.06em] transition-colors hover:text-foreground",
-                active === l.href.replace("/#", "") ? "text-foreground" : "text-brown",
-              )}
-            >
-              {l.label}
-              <span
+        <nav aria-label="Sections" className="hidden items-center gap-7 lg:gap-9 md:flex">
+          {navLinks.map((l, i) => (
+            <Fragment key={l.href}>
+              {i === 1 && <ServicesMenu />}
+              <a
+                href={l.href}
+                aria-current={active === l.href.replace("/#", "") ? "location" : undefined}
                 className={cn(
-                  "absolute inset-x-0 bottom-0 h-px bg-primary transition-[width] duration-300 ease-[var(--ease-out-soft)] group-hover:w-full",
-                  active === l.href.replace("/#", "") ? "w-full" : "w-0",
+                  "group relative pb-1 font-mono text-[0.74rem] uppercase tracking-[0.06em] transition-colors hover:text-foreground",
+                  active === l.href.replace("/#", "") ? "text-foreground" : "text-brown",
                 )}
-              />
-            </a>
+              >
+                {l.label}
+                <span
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 h-px bg-primary transition-[width] duration-300 ease-[var(--ease-out-soft)] group-hover:w-full",
+                    active === l.href.replace("/#", "") ? "w-full" : "w-0",
+                  )}
+                />
+              </a>
+            </Fragment>
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
@@ -161,15 +275,73 @@ export function SiteNav() {
           aria-label="Mobile sections"
           className="mx-auto flex max-h-[calc(100svh-4.5rem)] max-w-[1200px] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-border px-[clamp(20px,4vw,56px)] pb-8 pt-4 md:hidden"
         >
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="border-b border-border py-3.5 font-serif text-2xl text-foreground"
-            >
-              {l.label}
-            </a>
+          {navLinks.map((l, i) => (
+            <Fragment key={l.href}>
+              {i === 1 && (
+                <div className="border-b border-border">
+                  <button
+                    type="button"
+                    aria-expanded={svcOpen}
+                    onClick={() => setSvcOpen((v) => !v)}
+                    className="flex w-full items-center justify-between py-3.5 text-left font-serif text-2xl text-foreground"
+                  >
+                    Services
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 10 6"
+                      className={cn(
+                        "size-3 transition-transform duration-300",
+                        svcOpen && "rotate-180",
+                      )}
+                    >
+                      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                    </svg>
+                  </button>
+                  {svcOpen && (
+                    <ul className="m-0 mb-3 grid list-none gap-1 p-0">
+                      {services.map((sv) => (
+                        <li key={sv.slug}>
+                          <Link
+                            to="/services/$slug"
+                            params={{ slug: sv.slug }}
+                            onClick={() => setOpen(false)}
+                            className="flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-card"
+                          >
+                            <span className="text-xl" aria-hidden="true">
+                              {sv.emoji}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-serif text-[1.15rem] leading-tight text-foreground">
+                                {sv.name}
+                              </span>
+                              <span className="block font-mono text-[0.58rem] uppercase tracking-[0.08em] text-primary">
+                                from {sv.from.usd}
+                              </span>
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                      <li>
+                        <Link
+                          to="/services"
+                          onClick={() => setOpen(false)}
+                          className="block px-3 py-2 font-mono text-[0.66rem] uppercase tracking-[0.07em] text-brown"
+                        >
+                          Compare all four →
+                        </Link>
+                      </li>
+                    </ul>
+                  )}
+                </div>
+              )}
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="border-b border-border py-3.5 font-serif text-2xl text-foreground"
+              >
+                {l.label}
+              </a>
+            </Fragment>
           ))}
           <div className="mt-5 flex flex-col gap-3">
             <a
@@ -313,6 +485,7 @@ export function SiteFooter() {
               <p className={col}>Explore</p>
               <ul className="m-0 mt-3 list-none p-0">
                 {[
+                  ["Services", "/services"],
                   ["Selected work", "/#work"],
                   ["Playground", "/#playground"],
                   ["Open source", "/#lab"],

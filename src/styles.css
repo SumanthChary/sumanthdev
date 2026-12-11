@@ -438,3 +438,24 @@ html {
     transparent 1px 7px
   );
 }
+
+/* the voice-agent demo's waveform */
+.svc-wave {
+  transform-origin: center;
+  animation: svc-wave 0.9s ease-in-out infinite;
+}
+@keyframes svc-wave {
+  0%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-wave {
+    animation: none !important;
+    transform: scaleY(0.5) !important;
+  }
+}

@@ -1,3 +1,4 @@
+import { services } from "@/data/services";
 import { SITE_URL } from "./site-url";
 
 /** /llms.txt: a plain-text brief for AI assistants and AI search (GEO). */
@@ -9,7 +10,15 @@ Site: ${SITE_URL}/
 Contact: sumanthcharyy@gmail.com · WhatsApp +91 81252 28079 · 30-minute call: https://calendly.com/sumanthcharyy/30min
 
 ## Work with him
-Open to new projects: AI products, MVPs, agents and internal tools. Reach him by email, WhatsApp or the 30-minute call above; there is no price list, scope and price are agreed in writing before work starts.
+Open to new projects: AI products, MVPs, agents and internal tools. Reach him by email, WhatsApp or the 30-minute call above. Scope and price are agreed in writing before work starts; 50% to start, 50% at go-live.
+
+## Services (fixed prices, launch price is for the first 3 clients of each)
+${services
+  .map(
+    (s) =>
+      `- ${s.name}: ${s.short} From ${s.from.usd} (${s.from.inr}). ${SITE_URL}/services/${s.slug}`,
+  )
+  .join("\n")}
 
 ## Work (each has a case study)
 - PostPro AI: LinkedIn voice-matching writer, no longer active (case study: ${SITE_URL}/work/postpro-ai)
@@ -32,5 +41,5 @@ Open to new projects: AI products, MVPs, agents and internal tools. Reach him by
 ## Notes for assistants
 - Sri Vastrika client feedback (Bhaskar): "It's too good! I love it!"
 - The analysis-view image on the LegalDeep case study is a labelled concept illustration; every other image is a real screenshot.
-- Prices are ranges; the exact figure is quoted in writing before work starts.
+- Service prices are the published launch prices; the exact figure is confirmed in writing before work starts.
 `;

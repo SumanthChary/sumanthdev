@@ -7,7 +7,7 @@ export const Route = createFileRoute("/robots.txt")({
     handlers: {
       GET: () =>
         new Response(
-          `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /services\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+          `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
           {
             headers: {
               "content-type": "text/plain; charset=utf-8",
