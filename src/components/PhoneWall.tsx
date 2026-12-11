@@ -13,11 +13,9 @@ const WALL: {
   /** crop focus for the phone (narrow) crop */
   focus: string;
 }[] = [
+  { slug: "flipscan-ai", focus: "50% 0%" },
   { slug: "galley-resume", focus: "50% 0%" },
   { slug: "sri-vastrika", focus: "50% 0%" },
-  { slug: "legaldeep-ai", focus: "50% 0%" },
-  { slug: "postpro-ai", focus: "8% 20%" },
-  { slug: "flipscan-ai", focus: "50% 0%" },
 ];
 
 const phones = WALL.flatMap((w) => {
@@ -26,11 +24,11 @@ const phones = WALL.flatMap((w) => {
 });
 
 /** The desktop row: full desktop-format screenshots, in this order. */
-const DESKTOP: { slug: string; y: number; r: number }[] = [
-  { slug: "postpro-ai", y: 20, r: -1.2 },
-  { slug: "galley-resume", y: 0, r: -0.4 },
-  { slug: "flipscan-ai", y: 0, r: 0.4 },
-  { slug: "legaldeep-ai", y: 20, r: 1.2 },
+const DESKTOP: { slug: string; y: number; r: number; focus: string }[] = [
+  { slug: "postpro-ai", y: 20, r: -1.2, focus: "50% 0%" },
+  { slug: "galley-resume", y: 0, r: -0.4, focus: "50% 0%" },
+  { slug: "flipscan-ai", y: 0, r: 0.4, focus: "55% 22%" },
+  { slug: "legaldeep-ai", y: 20, r: 1.2, focus: "50% 0%" },
 ];
 const desktopCards = DESKTOP.flatMap((d) => {
   const project = projects.find((x) => x.slug === d.slug);
@@ -135,7 +133,7 @@ export function PhoneWall() {
 
       {/* lg up: a row of browser windows showing each full desktop screenshot, uncropped */}
       <ul className="absolute inset-x-0 bottom-0 m-0 hidden list-none items-end justify-center gap-[18px] p-0 pb-7 lg:flex">
-        {desktopCards.map(({ project: p, y, r }) => {
+        {desktopCards.map(({ project: p, y, r, focus }) => {
           const src = p.hero ?? p.concept?.src;
           return (
             <li
@@ -167,7 +165,7 @@ export function PhoneWall() {
                     src={p.video}
                     poster={src}
                     label={`${p.title} demo`}
-                    className="block h-auto w-full"
+                    className="block aspect-[15/8] w-full object-cover"
                   />
                 ) : (
                   <img
@@ -176,7 +174,8 @@ export function PhoneWall() {
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="block h-auto w-full"
+                    className="block aspect-[15/8] w-full object-cover"
+                    style={{ objectPosition: focus }}
                   />
                 )}
               </Link>
