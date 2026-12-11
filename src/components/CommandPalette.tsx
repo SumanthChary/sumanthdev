@@ -13,11 +13,11 @@ import { projects } from "@/data/projects";
 import { CALENDLY, EMAIL, RESUME_URL, whatsappLink } from "@/components/SiteChrome";
 
 const sections = [
+  ["highlights", "Highlights"],
   ["work", "Work"],
-  ["client-work", "Client work"],
   ["lab", "GitHub · every repo and commit day"],
-  ["about", "About"],
-  ["playground", "Playground · try the smoothing"],
+  ["skills", "Skills"],
+  ["luffy", "Luffy"],
   ["contact", "Contact"],
 ] as const;
 

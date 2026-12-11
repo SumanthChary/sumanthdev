@@ -205,6 +205,13 @@ export function LuffyPet() {
     };
   }, [on]);
 
+  // other parts of the page can call him in: window.dispatchEvent(new Event("luffy-summon"))
+  useEffect(() => {
+    const summon = () => setOn(true);
+    window.addEventListener("luffy-summon", summon);
+    return () => window.removeEventListener("luffy-summon", summon);
+  }, []);
+
   const toggle = () => {
     setOn((v) => {
       // storage can throw (private windows, blocked cookies), the pet works without it

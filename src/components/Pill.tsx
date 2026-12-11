@@ -15,11 +15,14 @@ const tones = {
 
 export function Pill({
   emoji,
+  icon,
   tone = "warm",
   children,
   className,
 }: {
   emoji?: string;
+  /** a drawn mark instead of an emoji */
+  icon?: ReactNode;
   tone?: keyof typeof tones;
   children: ReactNode;
   className?: string;
@@ -32,7 +35,15 @@ export function Pill({
         className,
       )}
     >
-      {emoji && (
+      {icon && (
+        <span
+          aria-hidden="true"
+          className="inline-flex translate-y-[0.04em] text-[0.86em] not-italic"
+        >
+          {icon}
+        </span>
+      )}
+      {!icon && emoji && (
         <span aria-hidden="true" className="translate-y-[0.02em] text-[0.78em] not-italic">
           {emoji}
         </span>

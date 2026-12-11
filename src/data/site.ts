@@ -296,3 +296,11 @@ export const faqs: [string, string][] = [
     "Ask for the free Leak Report: one page on what's costing you customers and exactly how to fix it, in 24 hours. Or book a 30-minute call: you'll leave with a scope, a price and a date, no obligation.",
   ],
 ];
+
+/** certificates and competitions, shown under Skills and on /about */
+export const achievements = [
+  { title: "Prompt Design in Vertex AI", by: "Google · certificate" },
+  { title: "Machine Learning & AI", by: "Google · certificate, Sep 2026" },
+  { title: "Outlier AI Frontend Hackathon", by: "Finalist · Apr 2025" },
+  { title: "100xEngineers Generative AI Buildathon", by: "Semi-finalist · Jun 2025" },
+];

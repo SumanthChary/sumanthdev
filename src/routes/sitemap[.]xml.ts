@@ -11,6 +11,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = [
           { loc: `${SITE_URL}/`, priority: "1.0", freq: "weekly" },
           { loc: `${SITE_URL}/services`, priority: "0.9", freq: "monthly" },
+          { loc: `${SITE_URL}/demos`, priority: "0.8", freq: "monthly" },
+          { loc: `${SITE_URL}/about`, priority: "0.7", freq: "monthly" },
           ...services.map((s) => ({
             loc: `${SITE_URL}/services/${s.slug}`,
             priority: "0.9",

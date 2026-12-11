@@ -6,6 +6,7 @@ import { services } from "@/data/services";
 import face from "@/assets/media/sumanth-face.webp";
 import { Pill } from "@/components/Pill";
 import { useGithub } from "@/components/github/useGithub";
+import { PixelText } from "@/components/PixelText";
 
 export const RESUME_URL = "/Sumanth-Chary-Resume.pdf";
 export const EMAIL = "sumanthcharyy@gmail.com";
@@ -31,9 +32,10 @@ export const PEERLIST = "peerlist.io/sumanthdev";
 
 const navLinks = [
   { href: "/#work", label: "Work" },
-  { href: "/#playground", label: "Play" },
+  { href: "/demos", label: "Demos" },
   { href: "/#lab", label: "GitHub" },
-  { href: "/#about", label: "About" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/about", label: "About" },
 ];
 
 /** Tracks which home-page section is under the header so the nav can highlight it. */
@@ -486,11 +488,11 @@ export function SiteFooter() {
               <ul className="m-0 mt-3 list-none p-0">
                 {[
                   ["Services", "/services"],
+                  ["Demos", "/demos"],
                   ["Selected work", "/#work"],
-                  ["Playground", "/#playground"],
                   ["Open source", "/#lab"],
-                  ["About", "/#about"],
-                  ["Kind words", "/#voices"],
+                  ["Skills", "/#skills"],
+                  ["About", "/about"],
                   ["Collab", "/#contact"],
                 ].map(([label, href]) => (
                   <li key={label}>
@@ -555,9 +557,9 @@ export function SiteFooter() {
       {/* the name, huge and quiet, cropped by the page edge */}
       <p
         aria-hidden="true"
-        className="pointer-events-none m-0 mt-6 select-none text-center font-serif uppercase leading-[0.78] tracking-[-0.02em] text-[min(25vw,340px)] text-on-dark/[0.08] [mask-image:linear-gradient(to_bottom,black_35%,transparent_95%)]"
+        className="m-0 mt-6 select-none overflow-hidden text-center font-serif uppercase leading-[0.78] tracking-[-0.02em] text-[min(25vw,340px)] text-on-dark/[0.1] [mask-image:linear-gradient(to_bottom,black_40%,transparent_96%)]"
       >
-        Sumanth
+        <PixelText res={36}>Sumanth</PixelText>
       </p>
     </footer>
   );
