@@ -6,6 +6,12 @@ import { Pill } from "@/components/Pill";
 import { Reveal } from "@/components/Reveal";
 import { ChatDemo, SystemDemo, VoiceDemo, WebsiteDemo } from "@/components/services/Demos";
 import { PaybackCalc } from "@/components/services/PaybackCalc";
+import { CallDemo } from "@/components/biz/CallDemo";
+import { ChatPlayground } from "@/components/biz/ChatPlayground";
+import { ClientSpotlight } from "@/components/biz/ClientSpotlight";
+import { TryIt } from "@/components/biz/TryIt";
+import { IntroVideo } from "@/components/IntroVideo";
+import { bizTypes, setBiz, templates, useBiz } from "@/components/biz/biz";
 import {
   CALENDLY,
   EMAIL,
@@ -51,6 +57,55 @@ export function SectionHead({
       <h2 className="m-0 text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.08]">{children}</h2>
       {sub && <p className="m-0 mt-4 max-w-[56ch] text-[1rem] leading-relaxed text-brown">{sub}</p>}
     </div>
+  );
+}
+
+function LiveDemo({
+  label,
+  title,
+  body,
+  children,
+}: {
+  label: string;
+  title: ReactNode;
+  body: string;
+  children: ReactNode;
+}) {
+  const b = useBiz();
+  return (
+    <section className={section}>
+      <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+        <Reveal>
+          <SectionHead label={label} sub={body}>
+            {title}
+          </SectionHead>
+          <p className="m-0 mb-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brown-soft">
+            Pick a business
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {bizTypes.map((k) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={b.type === k}
+                onClick={() =>
+                  setBiz({ type: k, ...(b.custom ? {} : { name: templates[k].sampleName }) })
+                }
+                className={`rounded-full border px-3.5 py-2 text-[0.85rem] transition-all active:scale-95 ${b.type === k ? "border-foreground bg-foreground text-background" : "border-border-strong bg-background text-brown hover:border-primary hover:text-primary"}`}
+              >
+                <span aria-hidden="true">{templates[k].emoji}</span> {templates[k].label}
+              </button>
+            ))}
+          </div>
+          <p className="m-0 mt-4 text-[0.8rem] text-brown-soft">
+            A sample in your browser. Nothing is recorded or sent.
+          </p>
+        </Reveal>
+        <Reveal className="min-w-0" delay={90}>
+          {children}
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -140,6 +195,35 @@ export function ServicePage({ s }: { s: Service }) {
           </Reveal>
         </div>
       </section>
+
+      {/* try it live */}
+      {s.slug === "voice-agents" && (
+        <LiveDemo
+          label="Call it yourself"
+          title={
+            <>
+              Hear it pick up. <em className="italic text-primary">Right now.</em>
+            </>
+          }
+          body="Pick a business, press call and play the customer. Book a slot, ask for prices, or say it's an emergency and watch it forward you. Sound on."
+        >
+          <CallDemo />
+        </LiveDemo>
+      )}
+      {s.slug === "chatbots" && (
+        <LiveDemo
+          label="Text it yourself"
+          title={
+            <>
+              Type like a customer. <em className="italic text-primary">It books.</em>
+            </>
+          }
+          body="Pick a business and send anything a customer would: timings, prices, a booking, something urgent. It answers from the business's own info."
+        >
+          <ChatPlayground />
+        </LiveDemo>
+      )}
+      {s.slug === "operating-systems" && <TryIt />}
 
       {/* outcomes */}
       <section className={section}>
@@ -312,6 +396,8 @@ export function ServicePage({ s }: { s: Service }) {
           </div>
         </div>
       </section>
+
+      {s.slug === "websites" && <ClientSpotlight />}
 
       {/* trust */}
       <TrustBlock service={s} />
@@ -587,6 +673,10 @@ export function TrustBlock({ service }: { service?: Service }) {
             );
           })}
         </div>
+
+        <Reveal className="mt-8">
+          <IntroVideo className="mx-auto max-w-[860px]" />
+        </Reveal>
 
         <div className="mt-8 grid items-start gap-8 rounded-[24px] border border-border-strong bg-card/60 p-6 sm:p-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
           <div className="flex items-center gap-5">

@@ -395,11 +395,11 @@ export function VoiceDemo() {
               {Array.from({ length: 9 }).map((_, i) => (
                 <i
                   key={i}
-                  className="svc-wave block w-[3px] rounded-full bg-primary"
+                  className={`block w-[3px] rounded-full bg-primary ${speaking ? "svc-wave" : ""}`}
                   style={
                     speaking
                       ? { height: "100%", animationDelay: `${i * 0.09}s` }
-                      : { height: "100%", animation: "none", transform: "scaleY(0.2)" }
+                      : { height: "100%", transform: "scaleY(0.2)" }
                   }
                 />
               ))}

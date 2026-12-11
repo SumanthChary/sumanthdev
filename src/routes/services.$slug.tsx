@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { LuffyPet } from "@/components/LuffyPet";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { ServicePage } from "@/components/services/ServicePage";
 import { SiteFooter, SiteNav } from "@/components/SiteChrome";
 import { getService } from "@/data/services";
@@ -100,6 +101,7 @@ function ServiceRoute() {
         <ServicePage s={service} />
       </main>
       <SiteFooter />
+      <MobileCtaBar message={`Hi Sumanth, I'm interested in ${service.name}. Can we talk?`} />
       <LuffyPet />
     </>
   );

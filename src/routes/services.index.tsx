@@ -11,6 +11,10 @@ import {
 } from "@/components/services/ServicePage";
 import { CALENDLY, SiteFooter, SiteNav, whatsappLink } from "@/components/SiteChrome";
 import { services, type Service } from "@/data/services";
+import { ClientSpotlight } from "@/components/biz/ClientSpotlight";
+import { LeakQuiz } from "@/components/biz/LeakQuiz";
+import { TalkToIt } from "@/components/biz/TalkToIt";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 import { SITE_URL } from "@/lib/site-url";
 
 const TITLE = "Services: websites, AI chatbots, voice agents & systems · Sumanth Chary";
@@ -102,39 +106,49 @@ function ServicesIndex() {
       <SiteNav />
       <main id="main">
         <section className="relative overflow-hidden pb-[clamp(48px,7vw,88px)] pt-28 sm:pt-36">
-          <div className="wrap relative">
-            <p className="animate-fade-rise mono-label m-0 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
-              Services · for local businesses
-            </p>
-            <h1
-              className="animate-fade-rise mt-5 max-w-[18ch] text-[clamp(2.6rem,6.4vw,5.2rem)] leading-[1.03]"
-              style={{ animationDelay: "0.06s" }}
-            >
-              Never miss a customer <em className="italic text-primary">again.</em>
-            </h1>
-            <p
-              className="animate-fade-rise mt-6 max-w-[56ch] text-[clamp(1rem,1.5vw,1.14rem)] leading-[1.65] text-brown"
-              style={{ animationDelay: "0.12s" }}
-            >
-              Four things I build for businesses that live on the phone: a site that makes it ring,
-              a chatbot and an AI receptionist that answer it, and one system that ties it all
-              together. Fixed prices, in dollars and rupees, written down before we start.
-            </p>
-            <div
-              className="animate-fade-rise mt-8 flex flex-col gap-3 sm:flex-row"
-              style={{ animationDelay: "0.18s" }}
-            >
-              <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className={ctaPrimary}>
-                Book a free 30-min call <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={whatsappLink("Hi Sumanth, I'd like to know which service fits my business.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={ctaGhost}
+          <div className="wrap relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+            <div>
+              <p className="animate-fade-rise mono-label m-0 flex items-center gap-2.5 text-brown-soft before:h-px before:w-3.5 before:bg-primary before:content-['']">
+                Services · for local businesses
+              </p>
+              <h1
+                className="animate-fade-rise mt-5 max-w-[14ch] text-[clamp(2.6rem,5.6vw,4.6rem)] leading-[1.03]"
+                style={{ animationDelay: "0.06s" }}
               >
-                Ask on WhatsApp <span aria-hidden="true">↗</span>
-              </a>
+                Never miss a customer <em className="italic text-primary">again.</em>
+              </h1>
+              <p
+                className="animate-fade-rise mt-6 max-w-[56ch] text-[clamp(1rem,1.5vw,1.14rem)] leading-[1.65] text-brown"
+                style={{ animationDelay: "0.12s" }}
+              >
+                Four things I build for businesses that live on the phone: a site that makes it
+                ring, a chatbot and an AI receptionist that answer it, and one system that ties it
+                all together. Fixed prices, in dollars and rupees, written down before we start.
+              </p>
+              <div
+                className="animate-fade-rise mt-8 flex flex-col gap-3 sm:flex-row"
+                style={{ animationDelay: "0.18s" }}
+              >
+                <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className={ctaPrimary}>
+                  Book a free 30-min call <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={whatsappLink(
+                    "Hi Sumanth, I'd like to know which service fits my business.",
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={ctaGhost}
+                >
+                  Ask on WhatsApp <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <div className="animate-fade-rise min-w-0" style={{ animationDelay: "0.24s" }}>
+              <p className="m-0 mb-3 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brown-soft">
+                Not sure which one? Three taps.
+              </p>
+              <LeakQuiz />
             </div>
           </div>
         </section>
@@ -198,6 +212,10 @@ function ServicesIndex() {
           </div>
         </section>
 
+        <TalkToIt label="Try two of them yourself" />
+
+        <ClientSpotlight />
+
         <TrustBlock />
 
         <section className="border-t border-border-strong py-[clamp(48px,7vw,88px)]">
@@ -225,6 +243,7 @@ function ServicesIndex() {
         </section>
       </main>
       <SiteFooter />
+      <MobileCtaBar message="Hi Sumanth, I'm looking at your services. Can we talk?" />
       <LuffyPet />
     </>
   );

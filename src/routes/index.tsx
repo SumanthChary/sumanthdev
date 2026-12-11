@@ -27,6 +27,10 @@ import { Hatch, PageFrame } from "@/components/PageFrame";
 import { FounderNote } from "@/components/FounderNote";
 import { VoiceMatchDemo } from "@/components/playground/VoiceMatchDemo";
 import { ClauseRiskDemo } from "@/components/playground/ClauseRiskDemo";
+import { TryIt } from "@/components/biz/TryIt";
+import { TalkToIt } from "@/components/biz/TalkToIt";
+import { IntroVideo } from "@/components/IntroVideo";
+import { MobileCtaBar } from "@/components/MobileCtaBar";
 
 const SITE = SITE_URL;
 const OG_IMAGE = `${SITE}/og-cover.jpg`;
@@ -189,6 +193,9 @@ function Home() {
       <main id="main">
         <Hero />
         <Hatch />
+        <TryIt />
+        <TalkToIt />
+        <Hatch />
         <Receipts />
         <Work />
         <ClientWork />
@@ -203,6 +210,7 @@ function Home() {
       </main>
 
       <SiteFooter />
+      <MobileCtaBar />
       <LuffyPet />
     </>
   );
@@ -342,6 +350,21 @@ function Hero() {
         >
           Real products · real code · real sale on the record
         </p>
+        <a
+          href="#try"
+          className="animate-fade-rise group mt-6 inline-flex items-center gap-3 rounded-full border border-primary/30 bg-gradient-to-r from-[oklch(0.975_0.025_70)] to-[oklch(0.95_0.045_55)] py-1.5 pl-1.5 pr-5 text-[0.92rem] text-foreground shadow-[var(--shadow-float)] transition-transform hover:-translate-y-0.5"
+          style={{ animationDelay: "0.78s" }}
+        >
+          <span className="grid size-8 place-items-center rounded-full bg-background text-base">
+            🏪
+          </span>
+          <span className="text-left">
+            Own a business? <strong className="font-medium">See it working on yours</strong>
+          </span>
+          <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">
+            ↓
+          </span>
+        </a>
       </div>
 
       <Reveal delay={150} className="min-w-0">
@@ -819,6 +842,10 @@ function About() {
           </p>
         </Reveal>
         <FounderNote />
+
+        <Reveal className="mt-10 max-w-[760px]" delay={60}>
+          <IntroVideo />
+        </Reveal>
 
         <Reveal className="mt-10" delay={80}>
           <p className="mono-label mb-3 text-brown-soft">Recognition</p>
