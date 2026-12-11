@@ -163,7 +163,7 @@ function Demos() {
                 return (
                   <Reveal as="li" key={p.slug} delay={(i % 3) * 70}>
                     <figure className="m-0 overflow-hidden rounded-[20px] border border-border-strong bg-card">
-                      <div className="relative aspect-video overflow-hidden bg-foreground">
+                      <div className="relative aspect-video overflow-hidden bg-ink">
                         {p.video ? (
                           <video
                             src={p.video}
@@ -188,7 +188,7 @@ function Demos() {
                                 <span className="grid size-12 place-items-center rounded-full bg-background/90 text-foreground">
                                   ▶
                                 </span>
-                                <span className="rounded-full bg-foreground/80 px-3 py-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-background">
+                                <span className="rounded-full bg-ink/80 px-3 py-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-on-dark">
                                   Recording soon
                                 </span>
                               </span>

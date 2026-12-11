@@ -45,7 +45,7 @@ export function ImageFrame({
         )}
       >
         {concept && (
-          <span className="absolute bottom-1 left-1 z-10 rounded-sm bg-foreground/80 px-1 py-px font-mono text-[0.42rem] uppercase leading-none tracking-[0.1em] text-on-dark">
+          <span className="absolute bottom-1 left-1 z-10 rounded-sm bg-ink/80 px-1 py-px font-mono text-[0.42rem] uppercase leading-none tracking-[0.1em] text-on-dark">
             Concept
           </span>
         )}

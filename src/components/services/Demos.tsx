@@ -137,7 +137,7 @@ export function WebsiteDemo() {
         </div>
       }
     >
-      <div className="grid place-items-center bg-[oklch(0.955_0.02_80)] px-4 py-7">
+      <div className="grid place-items-center bg-[oklch(0.955_0.02_80)] dark:bg-[oklch(0.2_0.012_80)] px-4 py-7">
         <div className="relative h-[430px] w-[220px] overflow-hidden rounded-[30px] border-[7px] border-foreground bg-background shadow-[0_30px_50px_-28px_oklch(0.3_0.04_50/0.6)]">
           {good ? (
             <div className="flex h-full flex-col">
@@ -248,7 +248,7 @@ export function ChatDemo() {
           />
         }
       >
-        <div className="flex h-[400px] flex-col justify-end gap-2 bg-[oklch(0.955_0.02_100)] px-4 py-4">
+        <div className="flex h-[400px] flex-col justify-end gap-2 bg-[oklch(0.955_0.02_100)] dark:bg-[oklch(0.2_0.012_100)] px-4 py-4">
           {CHAT.slice(0, s.step + 1).map((m, i) => {
             if (m.from === "system")
               return (

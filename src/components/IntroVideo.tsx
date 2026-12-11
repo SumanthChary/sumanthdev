@@ -24,7 +24,7 @@ export function IntroVideo({ className }: { className?: string }) {
   if (src) {
     return (
       <figure
-        className={`m-0 overflow-hidden rounded-[24px] border border-border-strong bg-foreground ${className ?? ""}`}
+        className={`m-0 overflow-hidden rounded-[24px] border border-border-strong bg-ink ${className ?? ""}`}
       >
         <video
           src={src}
@@ -61,7 +61,7 @@ export function IntroVideo({ className }: { className?: string }) {
           </span>
         </span>
       </div>
-      <figcaption className="flex flex-wrap items-center justify-between gap-3 bg-foreground px-5 py-4 text-on-dark">
+      <figcaption className="flex flex-wrap items-center justify-between gap-3 bg-ink px-5 py-4 text-on-dark">
         <span>
           <span className="block font-serif text-[1.3rem] leading-tight">
             60 seconds with Sumanth

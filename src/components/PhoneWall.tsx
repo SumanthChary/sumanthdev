@@ -98,7 +98,7 @@ export function PhoneWall() {
                   to="/work/$slug"
                   params={{ slug: p.slug }}
                   aria-label={`${p.title}: open the case study`}
-                  className="relative block aspect-[222/480] w-[66vw] max-w-[270px] rounded-[34px] bg-foreground p-2 shadow-[0_40px_60px_-28px_oklch(0.3_0.04_50/0.55),0_10px_20px_-10px_oklch(0.3_0.04_50/0.3)]"
+                  className="relative block aspect-[222/480] w-[66vw] max-w-[270px] rounded-[34px] bg-ink p-2 shadow-[0_40px_60px_-28px_oklch(0.3_0.04_50/0.55),0_10px_20px_-10px_oklch(0.3_0.04_50/0.3)]"
                 >
                   {p.video && src ? (
                     <PhoneVideo
@@ -118,7 +118,7 @@ export function PhoneWall() {
                       style={{ objectPosition: p.mobileCover ? "50% 0%" : focus }}
                     />
                   )}
-                  <span className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-2 rounded-[14px] bg-foreground/80 px-3 py-2 text-[0.7rem] font-medium text-background backdrop-blur-md">
+                  <span className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between gap-2 rounded-[14px] bg-ink/80 px-3 py-2 text-[0.7rem] font-medium text-on-dark backdrop-blur-md">
                     <span className="truncate">{p.title}</span>
                     <em className="shrink-0 font-mono text-[0.56rem] font-medium not-italic uppercase tracking-[0.1em] text-[oklch(0.82_0.1_55)]">
                       {p.status}

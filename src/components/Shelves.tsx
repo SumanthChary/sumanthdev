@@ -21,7 +21,7 @@ export function PlayShelf() {
           const inner = (
             <>
               <Tilt max={4} className="overflow-hidden rounded-xl">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-foreground">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-ink">
                   <img
                     src={g.image}
                     alt={`${g.name} · screenshot`}
@@ -30,7 +30,7 @@ export function PlayShelf() {
                     className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
                   />
                   {g.external && (
-                    <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-foreground/85 px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-on-dark backdrop-blur">
+                    <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-ink/85 px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.12em] text-on-dark backdrop-blur">
                       <span className="size-1.5 animate-pulse rounded-full bg-[oklch(0.75_0.18_145)]" />{" "}
                       Live
                     </span>

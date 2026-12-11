@@ -71,7 +71,7 @@ export function FounderNote() {
       <div
         ref={ref}
         style={{ "--p": 0 } as CSSProperties}
-        className="relative grid gap-8 overflow-hidden rounded-[30px] bg-foreground px-6 pb-10 pt-12 text-background sm:px-12 sm:pt-14 lg:grid-cols-[1fr_auto] lg:gap-10 lg:px-[72px] lg:pb-14 lg:pt-16"
+        className="relative grid gap-8 overflow-hidden rounded-[30px] bg-ink px-6 pb-10 pt-12 text-on-dark dark:ring-1 dark:ring-border-strong sm:px-12 sm:pt-14 lg:grid-cols-[1fr_auto] lg:gap-10 lg:px-[72px] lg:pb-14 lg:pt-16"
       >
         <div
           aria-hidden="true"
@@ -115,11 +115,11 @@ export function FounderNote() {
               alt=""
               loading="lazy"
               decoding="async"
-              className="size-12 rounded-full border border-background/30 bg-background object-cover"
+              className="size-12 rounded-full border border-on-dark/30 bg-on-dark object-cover"
             />
             <p className="m-0 text-[0.98rem] font-medium">
               Sumanth Chary
-              <span className="mt-0.5 block text-[0.8rem] font-normal text-background/55">
+              <span className="mt-0.5 block text-[0.8rem] font-normal text-on-dark/55">
                 Indie hacker · 19
               </span>
             </p>

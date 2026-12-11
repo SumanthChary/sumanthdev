@@ -44,7 +44,7 @@ export function ClientSpotlight() {
               )}
             </div>
             {p.mobileCover && (
-              <div className="absolute bottom-0 right-0 w-[30%] min-w-[110px] rounded-[26px] bg-foreground p-1.5 shadow-[0_30px_50px_-24px_oklch(0.3_0.04_50/0.7)]">
+              <div className="absolute bottom-0 right-0 w-[30%] min-w-[110px] rounded-[26px] bg-ink p-1.5 shadow-[0_30px_50px_-24px_oklch(0.3_0.04_50/0.7)]">
                 <img
                   src={p.mobileCover}
                   alt="Sri Vastrika storefront on a phone"

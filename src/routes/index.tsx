@@ -320,7 +320,7 @@ function Hero() {
         </p>
         <a
           href="/demos#business"
-          className="animate-fade-rise group mt-6 inline-flex items-center gap-3 rounded-full border border-primary/30 bg-gradient-to-r from-[oklch(0.975_0.025_70)] to-[oklch(0.95_0.045_55)] py-1.5 pl-1.5 pr-5 text-[0.92rem] text-foreground shadow-[var(--shadow-float)] transition-transform hover:-translate-y-0.5"
+          className="animate-fade-rise group mt-6 inline-flex items-center gap-3 rounded-full border border-primary/30 bg-gradient-to-r from-[oklch(0.975_0.025_70)] to-[oklch(0.95_0.045_55)] dark:from-[oklch(0.27_0.045_48)] dark:to-[oklch(0.22_0.03_45)] py-1.5 pl-1.5 pr-5 text-[0.92rem] text-foreground shadow-[var(--shadow-float)] transition-transform hover:-translate-y-0.5"
           style={{ animationDelay: "0.78s" }}
         >
           <span className="grid size-8 place-items-center rounded-full bg-background text-base">

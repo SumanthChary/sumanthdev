@@ -345,7 +345,7 @@ export function TryIt() {
           </div>
         </div>
 
-        <Reveal className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[26px] border border-primary/30 bg-gradient-to-br from-[oklch(0.975_0.025_70)] to-[oklch(0.94_0.045_60)] p-6 sm:p-8 md:flex-row md:items-center">
+        <Reveal className="mt-14 flex flex-col items-start justify-between gap-6 rounded-[26px] border border-primary/30 bg-gradient-to-br from-[oklch(0.975_0.025_70)] to-[oklch(0.94_0.045_60)] dark:from-[oklch(0.27_0.045_48)] dark:to-[oklch(0.22_0.03_45)] p-6 sm:p-8 md:flex-row md:items-center">
           <div>
             <p className="m-0 font-serif text-[clamp(1.6rem,3vw,2.3rem)] leading-tight">
               Want this for real at <em className="italic text-primary">{b.name}</em>?

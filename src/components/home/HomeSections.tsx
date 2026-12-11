@@ -145,7 +145,7 @@ export function Highlights() {
             </div>
           </Reveal>
           <Reveal className="h-full" delay={90}>
-            <div className="relative flex h-full flex-col overflow-hidden rounded-[24px] bg-foreground p-7 text-on-dark sm:p-9">
+            <div className="relative flex h-full flex-col overflow-hidden rounded-[24px] bg-ink p-7 text-on-dark dark:ring-1 dark:ring-border-strong sm:p-9">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-primary/30 blur-3xl"
@@ -228,7 +228,7 @@ function WorkCard({
           />
         )}
         {big && p.mobileCover && (
-          <span className="absolute bottom-[-6%] right-[5%] hidden w-[22%] rotate-[4deg] rounded-[22px] bg-foreground p-1.5 shadow-[0_30px_50px_-20px_oklch(0.2_0.03_50/0.7)] transition-transform duration-700 group-hover:-translate-y-3 group-hover:rotate-0 sm:block">
+          <span className="absolute bottom-[-6%] right-[5%] hidden w-[22%] rotate-[4deg] rounded-[22px] bg-ink p-1.5 shadow-[0_30px_50px_-20px_oklch(0.2_0.03_50/0.7)] transition-transform duration-700 group-hover:-translate-y-3 group-hover:rotate-0 sm:block">
             <img
               src={p.mobileCover}
               alt=""
@@ -238,7 +238,7 @@ function WorkCard({
           </span>
         )}
         <span
-          className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] backdrop-blur ${live ? "bg-foreground/85 text-background" : "bg-background/85 text-brown"}`}
+          className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[0.56rem] uppercase tracking-[0.1em] backdrop-blur ${live ? "bg-ink/85 text-on-dark" : "bg-background/85 text-brown"}`}
         >
           <span
             className={`size-1.5 rounded-full ${live ? "animate-pulse bg-[#4ade80]" : "border border-brown-soft"}`}
@@ -444,11 +444,11 @@ export function LuffyBand() {
   return (
     <section
       id="luffy"
-      className="relative overflow-hidden border-t border-border-strong bg-[oklch(0.955_0.03_70)] py-[clamp(64px,8vw,104px)]"
+      className="relative overflow-hidden border-t border-border-strong bg-[oklch(0.955_0.03_70)] dark:bg-[oklch(0.19_0.018_55)] py-[clamp(64px,8vw,104px)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(oklch(0.85_0.04_60)_1px,transparent_1px),linear-gradient(90deg,oklch(0.85_0.04_60)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.35] dark:opacity-[0.12] [background-image:linear-gradient(oklch(0.85_0.04_60)_1px,transparent_1px),linear-gradient(90deg,oklch(0.85_0.04_60)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
       />
       <div className="wrap relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Reveal>

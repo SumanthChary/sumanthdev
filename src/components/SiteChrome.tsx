@@ -7,6 +7,7 @@ import face from "@/assets/media/sumanth-face.webp";
 import { Pill } from "@/components/Pill";
 import { useGithub } from "@/components/github/useGithub";
 import { PixelText } from "@/components/PixelText";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const RESUME_URL = "/Sumanth-Chary-Resume.pdf";
 export const EMAIL = "sumanthcharyy@gmail.com";
@@ -139,7 +140,7 @@ function ServicesMenu() {
                   to="/services/$slug"
                   params={{ slug: sv.slug }}
                   onClick={() => setOpen(false)}
-                  className="group/item flex h-full flex-col gap-1.5 p-5 transition-colors hover:bg-[oklch(0.975_0.02_70)]"
+                  className="group/item flex h-full flex-col gap-1.5 p-5 transition-colors hover:bg-[oklch(0.975_0.02_70)] dark:hover:bg-[oklch(0.24_0.02_60)]"
                 >
                   <span className="flex items-center justify-between">
                     <span className="text-xl" aria-hidden="true">
@@ -230,6 +231,7 @@ export function SiteNav() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
@@ -248,28 +250,31 @@ export function SiteNav() {
             <span aria-hidden="true">↓</span>
           </a>
         </div>
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border-strong text-foreground md:hidden"
-        >
-          <span className="relative block h-3 w-4">
-            <span
-              className={cn(
-                "absolute inset-x-0 top-0 h-px bg-current transition-transform duration-300",
-                open && "top-1/2 rotate-45",
-              )}
-            />
-            <span
-              className={cn(
-                "absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-300",
-                open && "bottom-1/2 -rotate-45",
-              )}
-            />
-          </span>
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle className="size-11" />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border-strong text-foreground md:hidden"
+          >
+            <span className="relative block h-3 w-4">
+              <span
+                className={cn(
+                  "absolute inset-x-0 top-0 h-px bg-current transition-transform duration-300",
+                  open && "top-1/2 rotate-45",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute inset-x-0 bottom-0 h-px bg-current transition-transform duration-300",
+                  open && "bottom-1/2 -rotate-45",
+                )}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -439,7 +444,7 @@ export function SiteFooter() {
   const repoCount = useGithub().repos.filter((r) => !r.fork).length;
   const moreRepos = Math.max(5, Math.floor(repoCount / 5) * 5);
   return (
-    <footer className="relative overflow-hidden bg-foreground text-on-dark">
+    <footer className="relative overflow-hidden border-t border-border bg-ink text-on-dark">
       <div className="wrap pt-[clamp(52px,7vw,88px)]">
         <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:gap-8">
           <div className="lg:pr-6">

@@ -2,6 +2,8 @@
 @source "../src";
 @import "tw-animate-css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Portfolio design system, light, editorial, one orange accent.
  * All colors are oklch tokens. Never hardcode colors in components.
@@ -102,6 +104,51 @@
   --bloom-mint: linear-gradient(150deg, oklch(0.915 0.05 165) 0%, oklch(0.962 0.032 195) 100%);
   --bloom-sky: linear-gradient(150deg, oklch(0.915 0.05 240) 0%, oklch(0.962 0.032 262) 100%);
   --shadow-bloom: 0 24px 55px -26px oklch(0.45 0.09 345 / 0.35);
+}
+
+/* Dark theme: same warm palette, lights off. Panels that are always dark (footer, phones, video)
+   use --ink, which sits one step above the page so they still read as panels. */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.165 0.008 60);
+  --foreground: oklch(0.955 0.008 85);
+  --ink: oklch(0.215 0.011 60);
+  --brown: oklch(0.8 0.035 65);
+  --brown-soft: oklch(0.66 0.035 65);
+  --primary: oklch(0.68 0.19 38);
+  --primary-foreground: oklch(0.165 0.008 60);
+
+  --popover: oklch(0.205 0.01 60);
+  --card: oklch(0.195 0.01 60);
+  --secondary: oklch(0.235 0.012 60);
+  --muted: oklch(0.235 0.012 60);
+  --muted-foreground: var(--brown);
+
+  --border: oklch(0.955 0.008 85 / 0.11);
+  --border-strong: oklch(0.955 0.008 85 / 0.2);
+  --input: oklch(0.955 0.008 85 / 0.16);
+
+  --frame-bg: oklch(0.955 0.008 85 / 0.03);
+  --frame-border: oklch(0.66 0.035 65 / 0.4);
+
+  --shadow-float: 0 30px 60px -20px oklch(0 0 0 / 0.6);
+
+  --bloom-peach: linear-gradient(135deg, oklch(0.3 0.06 40) 0%, oklch(0.23 0.03 60) 100%);
+  --bloom-sun: linear-gradient(135deg, oklch(0.31 0.06 80) 0%, oklch(0.23 0.03 60) 100%);
+  --bloom-rose: linear-gradient(150deg, oklch(0.29 0.06 350) 0%, oklch(0.23 0.03 312) 100%);
+  --bloom-lilac: linear-gradient(150deg, oklch(0.29 0.06 300) 0%, oklch(0.23 0.03 268) 100%);
+  --bloom-mint: linear-gradient(150deg, oklch(0.29 0.05 165) 0%, oklch(0.23 0.03 195) 100%);
+  --bloom-sky: linear-gradient(150deg, oklch(0.29 0.05 240) 0%, oklch(0.23 0.03 262) 100%);
+  --shadow-bloom: 0 24px 55px -26px oklch(0 0 0 / 0.6);
+}
+
+/* theme switch: a short cross-fade, never on first paint */
+html.theme-fading,
+html.theme-fading * {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease !important;
 }
 
 @layer base {

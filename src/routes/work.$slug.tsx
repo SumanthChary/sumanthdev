@@ -481,7 +481,7 @@ function CaseStudy() {
         </Reveal>
       </main>
 
-      <section className="bg-foreground py-24 text-center text-on-dark">
+      <section className="bg-ink py-24 text-center text-on-dark">
         <p className="mono-label mb-4 text-primary">Next project</p>
         <Link
           to="/work/$slug"

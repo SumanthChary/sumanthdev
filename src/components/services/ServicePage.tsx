@@ -152,7 +152,7 @@ export function ServicePage({ s }: { s: Service }) {
             </p>
 
             <div
-              className="animate-fade-rise mt-7 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-primary/30 bg-gradient-to-b from-[oklch(0.975_0.025_70)] to-[oklch(0.94_0.045_60)] px-5 py-3.5"
+              className="animate-fade-rise mt-7 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-2xl border border-primary/30 bg-gradient-to-b from-[oklch(0.975_0.025_70)] to-[oklch(0.94_0.045_60)] dark:from-[oklch(0.27_0.045_48)] dark:to-[oklch(0.22_0.03_45)] px-5 py-3.5"
               style={{ animationDelay: "0.18s" }}
             >
               <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-primary">
@@ -297,7 +297,7 @@ export function ServicePage({ s }: { s: Service }) {
               An honest <em className="italic text-primary">fit check.</em>
             </SectionHead>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[oklch(0.7_0.12_150/0.5)] bg-[oklch(0.97_0.03_150)] p-5">
+              <div className="rounded-2xl border border-[oklch(0.7_0.12_150/0.5)] bg-[oklch(0.97_0.03_150)] dark:bg-[oklch(0.24_0.04_150)] p-5">
                 <p className="m-0 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[oklch(0.4_0.1_150)]">
                   A good fit if
                 </p>
@@ -359,7 +359,7 @@ export function ServicePage({ s }: { s: Service }) {
           </Reveal>
           <div className="grid gap-5 lg:grid-cols-2">
             <Reveal className="h-full">
-              <div className="relative h-full rounded-[24px] border-2 border-primary bg-gradient-to-b from-[oklch(0.985_0.02_70)] to-[oklch(0.95_0.04_60)] p-7 shadow-[var(--shadow-float)]">
+              <div className="relative h-full rounded-[24px] border-2 border-primary bg-gradient-to-b from-[oklch(0.985_0.02_70)] to-[oklch(0.95_0.04_60)] dark:from-[oklch(0.27_0.045_48)] dark:to-[oklch(0.22_0.03_45)] p-7 shadow-[var(--shadow-float)]">
                 <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-primary-foreground">
                   Launch price · first 3 clients
                 </span>
