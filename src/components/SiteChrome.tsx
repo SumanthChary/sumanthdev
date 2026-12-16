@@ -10,8 +10,9 @@ import { PixelText } from "@/components/PixelText";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const RESUME_URL = "/Sumanth-Chary-Resume.pdf";
-export const EMAIL = "sumanthcharyy@gmail.com";
+export const EMAIL = "hello@sumanthchary.com";
 export const X_HANDLE = "SumanthChary07";
+export const INSTAGRAM = "https://www.instagram.com/sumanth.devv/";
 export const LINKEDIN = "linkedin.com/in/sumanthchary";
 export const PHONE = "+91 8125228079";
 export const PHONE_RAW = "+918125228079";
@@ -516,6 +517,7 @@ export function SiteFooter() {
                   ["GitHub", `https://${GITHUB}`],
                   ["LinkedIn", `https://www.${LINKEDIN}`],
                   ["X", `https://x.com/${X_HANDLE}`],
+                  ["Instagram", INSTAGRAM],
                   ["Peerlist", `https://${PEERLIST}`],
                   ["Indie Hackers", IH_POST],
                 ].map(([label, href]) => (

@@ -66,13 +66,13 @@ export const Route = createFileRoute("/")({
               name: "Sumanth Chary",
               url: `${SITE}/`,
               image: OG_IMAGE,
-              email: "mailto:sumanthcharyy@gmail.com",
+              email: "mailto:hello@sumanthchary.com",
               telephone: "+918125228079",
               alternateName: ["Sumanth Dev", "Sumanth"],
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+918125228079",
-                email: "sumanthcharyy@gmail.com",
+                email: "hello@sumanthchary.com",
                 contactType: "business enquiries",
                 areaServed: "IN",
                 availableLanguage: ["English", "Telugu", "Hindi"],
@@ -100,6 +100,7 @@ export const Route = createFileRoute("/")({
               ],
               sameAs: [
                 "https://x.com/SumanthChary07",
+                "https://www.instagram.com/sumanth.devv/",
                 "https://www.linkedin.com/in/sumanthchary",
                 GITHUB_URL,
                 "https://peerlist.io/sumanthdev",

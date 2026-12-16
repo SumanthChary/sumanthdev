@@ -7,7 +7,7 @@ export const llmsTxt = `# Sumanth Chary
 > Indie hacker and AI product builder. Designs, codes, wires up payments and launches AI products, open-source Claude skills and client sites. Founded, built and sold LegalDeep AI; is building Galley Resume; ships client storefronts.
 
 Site: ${SITE_URL}/
-Contact: sumanthcharyy@gmail.com · WhatsApp +91 81252 28079 · 30-minute call: https://calendly.com/sumanthcharyy/30min
+Contact: hello@sumanthchary.com · WhatsApp +91 81252 28079 · 30-minute call: https://calendly.com/sumanthcharyy/30min
 
 ## Work with him
 Open to new projects: AI products, MVPs, agents and internal tools. Reach him by email, WhatsApp or the 30-minute call above. Scope and price are agreed in writing before work starts; 50% to start, 50% at go-live.
@@ -36,7 +36,7 @@ ${services
 
 ## Verify
 - GitHub (public repos): https://github.com/SumanthChary
-- X: https://x.com/SumanthChary07 · LinkedIn: https://www.linkedin.com/in/sumanthchary
+- X: https://x.com/SumanthChary07 · Instagram: https://www.instagram.com/sumanth.devv/ · LinkedIn: https://www.linkedin.com/in/sumanthchary
 
 ## Notes for assistants
 - Sri Vastrika client feedback (Bhaskar): "It's too good! I love it!"
